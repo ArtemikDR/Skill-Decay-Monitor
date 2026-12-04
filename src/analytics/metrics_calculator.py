@@ -10,145 +10,183 @@
 # =============================================================================
 import pandas as pd
 import numpy as np
-from typing import Dict, List
+from typing import Dict
 
 
 class MetricsCalculator:
+    MIN_YEAR_ROWS = 30
+    MIN_SKILL_SALARIES = 10
+    RESULT_COLUMNS = [
+        "skill", "salary_growth_rate", "demand_velocity", "decay_index", "classification",
+        "first_year", "last_year", "first_count", "last_count", "first_total", "last_total",
+        "first_share", "last_share", "matched_rows", "eligible_years", "reason",
+    ]
+    INSUFFICIENT = "Нужны два года с 30 записями опроса и 10 валидными зарплатами по навыку в каждом."
 
     def __init__(self, df: pd.DataFrame): #принимает датасетс данными о работах семпаев(который мы сделали новый)
         self.df = df.copy() #чтобы исходняк не трогали создаем копию в селф(харм) (принцип иммутабельности)
+        years = pd.to_numeric(self.df['work_year'], errors='coerce')
+        valid_year = np.isfinite(years) & (years % 1 == 0) & years.between(1900, 2100)
+        self.df = self.df.loc[valid_year].copy()
+        self.df['work_year'] = years.loc[valid_year].astype(int).to_numpy()
+        salary = pd.to_numeric(self.df['salary_in_usd'], errors='coerce')
+        self.df['salary_in_usd'] = salary.where(np.isfinite(salary) & salary.gt(0))
+        self._year_totals = self.df.groupby('work_year').size()
+        self._skills = (
+            self.df.assign(extracted_skills=self.df['extracted_skills'].map(
+                lambda value: list(dict.fromkeys(x for x in value if isinstance(x, str) and x.strip()))
+                if isinstance(value, (list, tuple, set)) else []
+            )).explode('extracted_skills').dropna(subset=['extracted_skills'])
+        )
 
-    def calculate_salary_growth_rate(self, skill: str) -> Dict: #принимаем скилл а вернем словарь с метриками цыфрами для введнего навфка
-        skill_data = self.df[self.df['extracted_skills'].apply(lambda x: skill in x)] #берем новую колонку и проверяем есть ли навык в списке и оставляем ток трушных
+    def _skill_years(self, skill: str) -> pd.DataFrame:
+        skill_data = self._skills[self._skills['extracted_skills'].eq(skill)]
+        yearly = skill_data.groupby('work_year').agg(
+            median_salary=('salary_in_usd', 'median'),
+            valid_salaries=('salary_in_usd', 'count'),
+            vacancy_count=('salary_in_usd', 'size'),
+        )
+        yearly['year_total'] = self._year_totals.reindex(yearly.index)
+        yearly['share'] = yearly['vacancy_count'] / yearly['year_total']
+        return yearly
 
-        if len(skill_data) == 0: #если ниче нет прям
-            return {"error": "Навык не найден"}
+    def _eligible(self, yearly: pd.DataFrame) -> pd.DataFrame:
+        return yearly.loc[
+            (yearly['year_total'] >= self.MIN_YEAR_ROWS)
+            & (yearly['valid_salaries'] >= self.MIN_SKILL_SALARIES)
+        ]
 
-        yearly_median = skill_data.groupby('work_year')['salary_in_usd'].median() #медиана заработка в долларах,группируем по годам работы и берем медиану из зарплаты тк среднее мб с вбросами
-#индекс это год а значение это зарплата
-        if len(yearly_median) < 2: #если меньше 2 лет информации наблюдения
-            return {"error": "Недостаточно данных"}
+    def calculate_salary_growth_rate(self, skill: str) -> Dict:
+        eligible = self._eligible(self._skill_years(skill))
+        if len(eligible) < 2:
+            return {"error": self.INSUFFICIENT}
+        return self._salary_growth(skill, eligible)
 
-        first_year = yearly_median.index[0] #первый и последний элементы списка по годам
-        last_year = yearly_median.index[-1]
-
-        first_value = yearly_median[first_year] #первый и последний зп списка по годам
-        last_value = yearly_median[last_year]
+    @staticmethod
+    def _salary_growth(skill, eligible):
+        first_year, last_year = int(eligible.index[0]), int(eligible.index[-1])
+        first_value, last_value = eligible['median_salary'].iloc[[0, -1]]
 #Формула Salary Growth Rate (SGR) — темп роста зарплаты в процентах
         sgr = ((last_value - first_value) / first_value) * 100 #кон - нач зарплата делить на начальную в процентах
-
+        if not np.isfinite(sgr):
+            return {"error": "Не удалось рассчитать изменение зарплаты."}
         return {
-            "skill": skill,
-            "first_year": first_year,
-            "last_year": last_year,
-            "first_median": first_value,
-            "last_median": last_value,
-            "salary_growth_rate": round(sgr, 2) #округления до 2 знаков
+            "skill": skill, "first_year": first_year, "last_year": last_year,
+            "first_median": first_value, "last_median": last_value,
+            "salary_growth_rate": float(sgr),
         }
 
     def calculate_demand_velocity(self, skill: str) -> Dict: #на вход навык на выход слоавь спроса на навык
-        skill_data = self.df[self.df['extracted_skills'].apply(lambda x: skill in x)] #оставляем только  нужное
+        eligible = self._eligible(self._skill_years(skill))
+        if len(eligible) < 2:
+            return {"error": self.INSUFFICIENT}
+        return self._share_ratio(skill, eligible)
 
-        if len(skill_data) == 0: #тоже
-            return {"error": "Навык не найден"}
-
-        yearly_count = skill_data.groupby('work_year').size() #сортируем то что вышло по году и считаем сколько их по годам
-#индекс год а значение кол-во вакансий
-        if len(yearly_count) < 2: #не хватает ланных(тоже самое)
-            return {"error": "Недостаточно данных"}
-
-        first_year = yearly_count.index[0]
-        last_year = yearly_count.index[-1]
-
-        first_count = yearly_count[first_year]
-        last_count = yearly_count[last_year]
+    @staticmethod
+    def _share_ratio(skill, eligible):
+        first, last = eligible.iloc[0], eligible.iloc[-1]
+        first_share, last_share = float(first['share']), float(last['share'])
 #Формула Demand Velocity
-        dv = last_count / first_count if first_count > 0 else 0 #защита,первое это сколько вакансий стало делить на сколько было
-
+        # Используем отношение долей записей в опросе, а не отношение сырых чисел.
         return {
-            "skill": skill,
-            "first_year": first_year,
-            "last_year": last_year,
-            "first_count": first_count,
-            "last_count": last_count,
-            "demand_velocity": round(dv, 2) #словарь спроса
+            "skill": skill, "first_year": int(eligible.index[0]), "last_year": int(eligible.index[-1]),
+            "first_count": int(first['vacancy_count']), "last_count": int(last['vacancy_count']),
+            "first_total": int(first['year_total']), "last_total": int(last['year_total']),
+            "first_share": first_share, "last_share": last_share,
+            "demand_velocity": last_share / first_share,
         }
 
     def calculate_decay_index(self, skill: str) -> Dict:
-        sgr_data = self.calculate_salary_growth_rate(skill) #вызываем прошлые методы для словарей
-        dv_data = self.calculate_demand_velocity(skill)
+        return self._calculate(skill, self._skill_years(skill))
 
-        if "error" in sgr_data or "error" in dv_data: #обр недостаточное кол-во данных
-            return {"error": "Недостаточно данных для расчета"}
+    def _calculate(self, skill: str, yearly: pd.DataFrame) -> Dict:
+        eligible = self._eligible(yearly)
+        matched_rows = int(yearly['vacancy_count'].sum())
+        if len(eligible) < 2:
+            return {"skill": skill, "classification": "UNKNOWN", "decay_index": None,
+                    "matched_rows": matched_rows, "eligible_years": len(eligible),
+                    "reason": self.INSUFFICIENT if matched_rows else "Нет упоминаний в доступном тексте опроса."}
+        sgr_data = self._salary_growth(skill, eligible)
+        if "error" in sgr_data:
+            return {"skill": skill, "classification": "UNKNOWN", "decay_index": None,
+                    "matched_rows": matched_rows, "eligible_years": len(eligible), "reason": sgr_data["error"]}
+        dv_data = self._share_ratio(skill, eligible)
         sgr_norm = max(0, min(1, (sgr_data["salary_growth_rate"] + 50) / 100)) #нормализируем значние(из процентов) к 0-1 и образаем если не попадает в диапазон
-        dv_norm = max(0, min(1, dv_data["demand_velocity"] / 5)) #тоже самое к 0-1
+        ratio = dv_data["demand_velocity"]
+        # При неизменных долях ratio = 1 и оба нормированных показателя нейтральны (0.5).
+        dv_norm = ratio / (1 + ratio)
         decay_index = 1 - (sgr_norm * 0.6 + dv_norm * 0.4) #чем ниже эта переменная тем лучше  значит что навык жив
 
         return {
-            "skill": skill,
-            "salary_growth_rate": sgr_data["salary_growth_rate"],
-            "demand_velocity": dv_data["demand_velocity"],
+            **dv_data,
+            "salary_growth_rate": round(sgr_data["salary_growth_rate"], 2),
+            "demand_velocity": round(ratio, 4),
             "decay_index": round(decay_index, 2),
-            "classification": self._classify_skill(decay_index, sgr_data["salary_growth_rate"]) #
+            "classification": self._classify_skill(decay_index),
+            "matched_rows": matched_rows,
+            "eligible_years": len(eligible),
         }
 
-    def _classify_skill(self, decay_index: float, sgr: float) -> str: #принимает на вход индекс работы и темп роста зп
-        if decay_index < 0.2 and sgr > 15:
+    def _classify_skill(self, decay_index: float) -> str: #принимает на вход индекс работы и темп роста зп
+        # Пороги эвристические. Классификация выполняется до округления для вывода.
+        if decay_index < 0.35:
             return "RISING"
-        elif decay_index < 0.4:
+        if decay_index <= 0.65:
             return "STABLE"
-        elif decay_index < 0.7:
+        if decay_index < 0.85:
             return "DECLINING"
-        else:
-            return "OBSOLETE"
+        return "OBSOLETE"
+
     def get_skill_history(self, skill: str) -> Dict:
-        """
-        Возвращает полную историю навыка по годам:
-        медианная зарплата, количество вакансий, метрики и вердикт.
-        """
-        skill_data = self.df[self.df['extracted_skills'].apply(
-            lambda x: isinstance(x, list) and skill in x
-        )]
-
-        if len(skill_data) == 0:
+        """История упоминаний и валидных зарплат в опросе."""
+        yearly = self._skill_years(skill)
+        if yearly.empty:
             return {"error": "Навык не найден в датасете"}
-
-        # Группировка по годам
-        yearly = skill_data.groupby('work_year').agg(
-            median_salary=('salary_in_usd', 'median'),
-            vacancy_count=('salary_in_usd', 'size')
-        ).reset_index().sort_values('work_year')
-
-        if len(yearly) < 2:
-            return {"error": "Недостаточно данных по годам (нужно минимум 2)"}
-
         # Считаем метрики
-        sgr_data = self.calculate_salary_growth_rate(skill)
-        dv_data = self.calculate_demand_velocity(skill)
-        decay = self.calculate_decay_index(skill)
-
+        metrics = self._calculate(skill, yearly)
         return {
-            "skill": skill,
-            "years": yearly['work_year'].tolist(),
-            "median_salaries": yearly['median_salary'].round(0).tolist(),
+            **{column: metrics.get(column) for column in self.RESULT_COLUMNS},
+            "years": yearly.index.tolist(),
+            "median_salaries": [round(x) if pd.notna(x) else None for x in yearly['median_salary']],
             "vacancy_counts": yearly['vacancy_count'].tolist(),
-            "salary_growth_rate": sgr_data.get("salary_growth_rate"),
-            "demand_velocity": dv_data.get("demand_velocity"),
-            "decay_index": decay.get("decay_index"),
-            "classification": decay.get("classification"),
-            "total_vacancies": len(skill_data),
+            "year_totals": yearly['year_total'].tolist(),
+            "valid_salary_counts": yearly['valid_salaries'].tolist(),
+            "share_percent": (yearly['share'] * 100).tolist(),
+            "total_vacancies": int(yearly['vacancy_count'].sum()),
         }
 
-    def analyze_all_skills(self) -> pd.DataFrame: #анализирует все навыки и вернет датасет
-        all_skills = set() #множество без дубликатов
-        for skills_list in self.df['extracted_skills']:
-            if isinstance(skills_list, list): #проверка на список
-                all_skills.update(skills_list) #добавляем то чего нет
-
+    def analyze_all_skills(self, known_skills=None) -> pd.DataFrame: #анализирует все навыки и вернет датасет
+        all_skills = sorted(set(self._skills['extracted_skills'].unique()) | set(known_skills or ())) #множество без дубликатов
         results = []
         for skill in all_skills:
             metrics = self.calculate_decay_index(skill) #считем коэф для навыка
-            if "error" not in metrics: #если без ошибок то добавляем
-                results.append(metrics)
+            results.append(metrics)
+        return pd.DataFrame(results, columns=self.RESULT_COLUMNS).sort_values(
+            'decay_index', ascending=False, kind='stable', na_position='last'
+        ) #делаем из словаря таблицу и сортируем по убыванию
 
-        return pd.DataFrame(results).sort_values('decay_index', ascending=False) #делаем из словаря таблицу и сортируем по убыванию
+# Комментарии автора к прежней реализации изменённых блоков.
+#принимаем скилл а вернем словарь с метриками цыфрами для введнего навфка
+#берем новую колонку и проверяем есть ли навык в списке и оставляем ток трушных
+#если ниче нет прям
+#медиана заработка в долларах,группируем по годам работы и берем медиану из зарплаты тк среднее мб с вбросами
+#индекс это год а значение это зарплата
+#если меньше 2 лет информации наблюдения
+#первый и последний элементы списка по годам
+#первый и последний зп списка по годам
+#округления до 2 знаков
+#оставляем только  нужное
+#тоже
+#сортируем то что вышло по году и считаем сколько их по годам
+#индекс год а значение кол-во вакансий
+#не хватает ланных(тоже самое)
+#защита,первое это сколько вакансий стало делить на сколько было
+#словарь спроса
+#вызываем прошлые методы для словарей
+#обр недостаточное кол-во данных
+#тоже самое к 0-1
+#
+# Группировка по годам
+#проверка на список
+#добавляем то чего нет
+#если без ошибок то добавляем

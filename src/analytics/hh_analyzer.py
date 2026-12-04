@@ -42,6 +42,10 @@ class HHAnalyzer: #класс который собирает статистик
             df_decay = pd.read_csv(self.decay_path) #читаем csv
             if 'skill' in df_decay.columns and 'decay_index' in df_decay.columns:
                 lookup = {} #пустой словарь под навыки и их индексы
+                df_decay['decay_index'] = pd.to_numeric(df_decay['decay_index'], errors='coerce')
+                df_decay = df_decay.dropna(subset=['skill', 'decay_index'])
+                if 'classification' in df_decay.columns:
+                    df_decay = df_decay[df_decay['classification'].ne('UNKNOWN')]
                 for _, row in df_decay.iterrows(): #перебираем строки
                     skill = str(row['skill']).strip().lower() #берем навык, делаем строкой, убираем пробелы по краям и регистр вниз
                     decay = float(row['decay_index'])
@@ -91,9 +95,16 @@ class HHAnalyzer: #класс который собирает статистик
 
         return list(skills.values()) #берем значения словаря и возвращаем обычный список навыков
 
+    @staticmethod
+    def _salary_bound(value):
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            if np.isfinite(value) and value > 0:
+                return value
+        return None
+
     def analyze_profession_with_verdict(self, vacancies_data: Dict, query: str) -> Dict: #основной метод, на вход ответ хх и запрос, обратно вся статистика словарем
         """
-        Анализирует JSON-ответ от API hh.ru и выдаёт вердикт о перспективности.
+        Возвращает срез вакансий hh.ru и справочные исторические индексы отдельных навыков.
 
         Args:
             vacancies_data: JSON-ответ от API hh.ru
@@ -123,26 +134,35 @@ class HHAnalyzer: #класс который собирает статистик
 
             city = (vac.get('area') or {}).get('name', 'Не указан') #город или регион
 
-            salary_obj = vac.get('salary') #зарплаты с границами и валютой
+            salary_obj = vac.get('salary_range') or vac.get('salary') #зарплаты с границами и валютой
             salary_from = None #пока нижняя граница неизвестна
             salary_to = None #верхняя тоже
             salary_display = '—'
 
-            if salary_obj: #если объект зарплаты непустой
-                salary_from = salary_obj.get('from') #нижняя граница вилки
-                salary_to = salary_obj.get('to') #верхняя граница вилки
-                currency = salary_obj.get('currency', 'RUR') #код валюты, если ключа нет берем RUR
+            if isinstance(salary_obj, dict) and salary_obj: #если объект зарплаты непустой
+                salary_from = self._salary_bound(salary_obj.get('from')) #нижняя граница вилки
+                salary_to = self._salary_bound(salary_obj.get('to')) #верхняя граница вилки
+                #код валюты, если ключа нет берем RUR
+                # В расчёте неизвестную валюту больше не считаем рублями.
+                currency = salary_obj.get('currency')
+                is_ruble = currency in ('RUR', 'RUB')
+                currency_label = currency or '(валюта не указана)'
+                if salary_from and salary_to and salary_from > salary_to:
+                    salary_from = salary_to = None
 
                 if salary_from and salary_to: #если обе границы есть
                     median = (salary_from + salary_to) / 2 #середина вилки
-                    salaries.append(median) #кладем это число в список зарплат
-                    salary_display = f"{int(salary_from):,} – {int(salary_to):,} {currency}" #делаем текст диапазона, int убирает дробь а :, разделяет разряды
+                    if is_ruble:
+                        salaries.append(median) #кладем это число в список зарплат
+                    salary_display = f"{int(salary_from):,} – {int(salary_to):,} {currency_label}" #делаем текст диапазона, int убирает дробь а :, разделяет разряды
                 elif salary_from:
-                    salaries.append(salary_from)
-                    salary_display = f"от {int(salary_from):,} {currency}" #подпись от такой-то суммы
+                    if is_ruble:
+                        salaries.append(salary_from)
+                    salary_display = f"от {int(salary_from):,} {currency_label}" #подпись от такой-то суммы
                 elif salary_to:
-                    salaries.append(salary_to)
-                    salary_display = f"до {int(salary_to):,} {currency}" #подпись до такой-то суммы
+                    if is_ruble:
+                        salaries.append(salary_to)
+                    salary_display = f"до {int(salary_to):,} {currency_label}" #подпись до такой-то суммы
 
             experience = (vac.get('experience') or {}).get('name', 'Не указан') #достаем название опыта
             experience_counts[experience] = experience_counts.get(experience, 0) + 1 #берем счетчик этой категории
@@ -195,30 +215,24 @@ class HHAnalyzer: #класс который собирает статистик
             if decay is not None:
                 decay_values.append(decay)
 
-        avg_decay = float(np.mean(decay_values)) if decay_values else None #обычное среднее индексов, каждый навык из топа с индексом вносит один равный вклад
-
-        if avg_decay is None:
-            classification = 'UNKNOWN'
-        elif avg_decay < 0.3: #индекс меньше 0.3
-            classification = 'RISING'
-        elif avg_decay < 0.5: #от 0.3 включительно до 0.5
-            classification = 'STABLE'
-        elif avg_decay < 0.7: #от 0.5 включительно до 0.7
-            classification = 'DECLINING'
-        else: #остались значения от 0.7 включительно
-            classification = 'OBSOLETE'
-
+        # Не усредняем исторические индексы в вердикт о российской профессии.
         return { #собираем весь результат одним словарем и возвращаем на сайт
             "query": query,
             "total_found": total_found,
             "median_salary": int(median_salary) if median_salary else None,
-            "avg_decay_index": round(avg_decay, 3) if avg_decay is not None else None,
+            "salary_sample_size": len(salaries),
             "processed_count": len(items),
             "vacancies_with_skills": vacancies_with_skills,
             "skills_with_index": len(decay_values),
             "top_skills_count": len(top_skills_with_decay),
-            "classification": classification,
             "top_skills": top_skills_with_decay,
             "experience_distribution": experience_counts,
             "vacancies": processed_vacancies
         }
+
+# Комментарии автора к прежней реализации изменённых блоков.
+#обычное среднее индексов, каждый навык из топа с индексом вносит один равный вклад
+#индекс меньше 0.3
+#от 0.3 включительно до 0.5
+#от 0.5 включительно до 0.7
+#остались значения от 0.7 включительно

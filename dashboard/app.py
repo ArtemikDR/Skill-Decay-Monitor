@@ -213,7 +213,7 @@ with tab_us:
 
 
     @st.cache_data
-    def load_us_data():
+    def load_us_data(file_version):
         if not US_DATASET.exists():
             st.error(f"Файл не найден: {US_DATASET}")
             return pd.DataFrame()
@@ -224,9 +224,15 @@ with tab_us:
             st.error("Не удалось прочитать CSV. Проверьте файл данных, его кодировку и права доступа.")
             return pd.DataFrame()
 
+        if not {'salary_in_usd', 'work_year'}.issubset(df.columns):
+            st.error("В зарплатном CSV нет обязательных столбцов.")
+            return pd.DataFrame()
         df['salary_in_usd'] = pd.to_numeric(df['salary_in_usd'], errors='coerce')
         df['work_year'] = pd.to_numeric(df['work_year'], errors='coerce')
-        df = df.dropna(subset=['salary_in_usd'])
+        df = df.loc[df['work_year'].between(1900, 2100) & df['work_year'].mod(1).eq(0)]
+        df['salary_in_usd'] = df['salary_in_usd'].where(
+            df['salary_in_usd'].gt(0) & df['salary_in_usd'].lt(float('inf'))
+        )
 
         extractor = SkillExtractor()
         df = extractor.process_dataframe(df)
@@ -234,7 +240,13 @@ with tab_us:
         return df
 
 
-    df_us = load_us_data()
+    def file_version(path):
+        try:
+            return path.stat().st_mtime_ns
+        except OSError:
+            return None
+
+    df_us = load_us_data(file_version(US_DATASET))
 
     if df_us.empty:
         st.error("Не удалось загрузить зарплатный датасет")
@@ -251,14 +263,14 @@ with tab_us:
         col2.metric("Уникальных навыков", len(all_skills_us))
         col3.metric("Период",
                     f"{int(df_us['work_year'].min())}–{int(df_us['work_year'].max())}")
-        col4.metric("Медианная ЗП",
-                    f"${int(df_us['salary_in_usd'].median()):,}")
+        median_salary_us = df_us['salary_in_usd'].median() if df_us['salary_in_usd'].notna().any() else None
+        col4.metric("Медианная ЗП", f"${int(median_salary_us):,}" if median_salary_us is not None else "Нет данных")
 
         st.markdown("---")
 
         query_us = st.text_input(
-            "Введите навык или профессию:",
-            placeholder="Python, Hadoop, MLOps, Data Scientist..."
+            "Введите навык:",
+            placeholder="Python, Azure, MLOps..."
         )
 
         if query_us:
@@ -278,17 +290,34 @@ with tab_us:
                     "RISING": "🟢 Растущий",
                     "STABLE": "🔵 Стабильный",
                     "DECLINING": "🟠 Угасающий",
-                    "OBSOLETE": "🔴 Устаревший"
+                    "OBSOLETE": "🔴 Сильное снижение в выборке",
+                    "UNKNOWN": "⚪ Недостаточно данных"
                 }
 
                 c1, c2, c3, c4 = st.columns(4)
                 c1.metric("Статус", labels.get(cls, cls))
-                c2.metric("Рост зарплаты",
-                          f"{history['salary_growth_rate']:.1f}%")
-                c3.metric("Изменение числа записей",
-                          f"{history['demand_velocity']:.2f}x")
-                c4.metric("Decay Index",
-                          f"{history['decay_index']:.2f}")
+                def metric_text(value, spec, suffix=""):
+                    return "Нет данных" if value is None else f"{value:{spec}}{suffix}"
+
+                c2.metric("Изменение медианной ЗП",
+                          metric_text(history['salary_growth_rate'], '.1f', '%'))
+                c3.metric("Изменение доли упоминаний",
+                          metric_text(history['demand_velocity'], '.2f', '×'))
+                c4.metric("Decay Index", metric_text(history['decay_index'], '.2f'))
+                if history['reason']:
+                    st.info(history['reason'])
+                else:
+                    st.caption(
+                        f"{history['first_year']}: {history['first_count']} из {history['first_total']}; "
+                        f"{history['last_year']}: {history['last_count']} из {history['last_total']}. "
+                        "Это доли записей зарплатного опроса, а не всего рынка."
+                    )
+                st.dataframe(pd.DataFrame({
+                    'Год': history['years'], 'Упоминаний': history['vacancy_counts'],
+                    'Всего записей за год': history['year_totals'],
+                    'С валидной зарплатой': history['valid_salary_counts'],
+                    'Доля, %': [round(p, 3) for p in history['share_percent']],
+                }), hide_index=True)
 
                 fig = go.Figure()
                 fig.add_trace(go.Scatter(
@@ -302,8 +331,8 @@ with tab_us:
                 ))
                 fig.add_trace(go.Bar(
                     x=history["years"],
-                    y=history["vacancy_counts"],
-                    name="Количество записей",
+                    y=history["share_percent"],
+                    name="Доля записей, %",
                     marker_color="rgba(251, 191, 36, 0.6)",
                     yaxis="y2"
                 ))
@@ -311,7 +340,7 @@ with tab_us:
                     title=f"Динамика навыка «{query_us}»",
                     xaxis=dict(title="Год", dtick=1, color=TEXT_COLOR),
                     yaxis=dict(title="Зарплата, USD", side="left", color=TEXT_COLOR),
-                    yaxis2=dict(title="Количество записей",
+                    yaxis2=dict(title="Доля записей, %",
                                 side="right", overlaying="y", color=TEXT_COLOR),
                     template="plotly_dark" if st.session_state.theme == 'dark' else "plotly_white",
                     height=450,
@@ -322,11 +351,11 @@ with tab_us:
                 st.plotly_chart(fig, use_container_width=True)
 
         with st.expander("📊 Общий рейтинг навыков", expanded=False):
-            results_us = calc_us.analyze_all_skills()
+            results_us = calc_us.analyze_all_skills(SkillExtractor().skills_dict)
             st.dataframe(
                 results_us[[
                     'skill', 'decay_index', 'classification',
-                    'salary_growth_rate', 'demand_velocity'
+                    'salary_growth_rate', 'demand_velocity', 'matched_rows', 'eligible_years', 'reason'
                 ]].sort_values('decay_index', ascending=False),
                 use_container_width=True,
                 hide_index=True
@@ -337,7 +366,7 @@ with tab_ru:
 
 
     @st.cache_resource
-    def load_ru_analyzer():
+    def load_ru_analyzer(file_version):
         return HHAnalyzer()
 
 
@@ -346,7 +375,7 @@ with tab_ru:
         return HHApiClient()
 
 
-    hh_analyzer = load_ru_analyzer()
+    hh_analyzer = load_ru_analyzer(file_version(PROJECT_ROOT / "data/results/skill_decay_results.csv"))
     api_client = load_api_client()
 
     query_ru = st.text_input(
@@ -378,37 +407,15 @@ with tab_ru:
             if vacancies_data.get("from_cache"):
                 st.caption("Показан недавно полученный результат без нового обращения к hh.ru.")
 
-            cls = result['classification']
-            labels = {
-                'RISING': '🟢 Перспективная (RISING)',
-                'STABLE': '🔵 Стабильная (STABLE)',
-                'DECLINING': '🟠 Угасающая (DECLINING)',
-                'OBSOLETE': ' Устаревшая (OBSOLETE)',
-                'UNKNOWN': '⚪ Не определено'
-            }
-
-            st.markdown(f"### Справочная оценка: {labels.get(cls, cls)}")
-            st.caption(
-                "Оценка основана на исторических индексах найденных навыков. "
-                "Она не показывает изменение спроса на профессию в России."
-            )
             st.caption(
                 f"Обработано вакансий: {result['processed_count']}. "
-                f"Навыки найдены в {result['vacancies_with_skills']} из них. "
-                f"Исторический индекс есть для {result['skills_with_index']} "
-                f"из {result['top_skills_count']} навыков в топе."
+                f"Навыки найдены в {result['vacancies_with_skills']} из них."
             )
-            if result['skills_with_index'] == 0:
-                st.info("Для оценки не хватает исторических индексов найденных навыков.")
-            elif result['skills_with_index'] < result['top_skills_count']:
-                st.info("Оценка учитывает только часть навыков из топа. Остальные не имеют индекса.")
-
-            if result['avg_decay_index'] is not None:
-                st.metric("Средний исторический Decay Index", f"{result['avg_decay_index']:.3f}")
             st.metric("Найдено вакансий", result['total_found'])
-            st.metric("Медианная зарплата",
+            st.metric("Медианная оценка зарплаты (только рубли)",
                       f"{result['median_salary']:,} ₽"
-                      if result['median_salary'] else "не указана")
+                      if result['median_salary'] else "Не указана")
+            st.caption(f"В расчёте зарплаты: {result['salary_sample_size']} вакансий.")
 
             st.markdown("---")
 
@@ -418,20 +425,9 @@ with tab_ru:
                 skills_df = pd.DataFrame(result['top_skills'])
 
 
-                def format_decay(val):
-                    if pd.isna(val):
-                        return 'Нет данных'
-                    if val < 0.3:
-                        return f" {val:.3f}"
-                    elif val < 0.5:
-                        return f"🔵 {val:.3f}"
-                    elif val < 0.7:
-                        return f"🟠 {val:.3f}"
-                    else:
-                        return f"🔴 {val:.3f}"
-
-
-                skills_df['Decay Index'] = skills_df['Decay Index'].apply(format_decay)
+                skills_df = skills_df.rename(columns={'Decay Index': 'Исторический DI (опрос)'})
+                st.caption("Исторический DI для отдельных навыков приведён справочно. "
+                           "Он не оценивает динамику российского рынка.")
 
                 st.dataframe(skills_df, use_container_width=True, hide_index=True)
 
