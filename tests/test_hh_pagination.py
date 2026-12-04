@@ -147,6 +147,7 @@ def test_dashboard_shows_partial_results_and_remaining_wait(client, monkeypatch)
     app.run(timeout=20)
     assert not app.exception
     next(field for field in app.text_input if field.label == "Введите профессию или навык:").set_value("аналитик")
+    next(field for field in app.selectbox if field.label == "Регион поиска hh.ru").select("Москва")
     next(button for button in app.button if "Анализировать профессию" in button.label).click()
     app.run(timeout=20)
     assert not app.exception
@@ -154,3 +155,4 @@ def test_dashboard_shows_partial_results_and_remaining_wait(client, monkeypatch)
                for warning in app.warning)
     assert any("Обработано вакансий: 1." in caption.value for caption in app.caption)
     assert fetch.call_count == 2
+    assert all(call.kwargs["params"]["area"] == "1" for call in fetch.call_args_list)

@@ -3,6 +3,7 @@ import pandas as pd
 import plotly.graph_objects as go
 from pathlib import Path
 
+from dashboard.stack_overflow_view import render_stack_overflow
 from src.analytics.skill_extractor import SkillExtractor
 from src.analytics.metrics_calculator import MetricsCalculator
 from src.parsers.hh_api_client import HHApiClient
@@ -203,10 +204,14 @@ US_DATASET = PROJECT_ROOT / 'data' / 'Initial data' / 'ai_jobs_salaries_clean.cs
 st.title(" Skill Decay Monitor")
 st.markdown("### Аналитическая платформа устаревания и роста навыков")
 
-tab_us, tab_ru = st.tabs([
+tab_survey, tab_us, tab_ru = st.tabs([
+    "📊 Stack Overflow: технологии США",
     "🌍 Зарплатная статистика (2020–2025)",
     "🇷🇺 Российский рынок (hh.ru API)"
 ])
+
+with tab_survey:
+    render_stack_overflow()
 
 with tab_us:
     st.header("Зарплатная статистика IT (2020–2025)")
@@ -383,15 +388,19 @@ with tab_ru:
         placeholder="Python разработчик, Data Scientist, DevOps..."
     )
 
+    hh_areas = {"Россия": "113", "Москва": "1", "Санкт-Петербург": "2"}
+    region = st.selectbox("Регион поиска hh.ru", list(hh_areas), key="hh_region")
+
     if st.button("🔍 Анализировать профессию", type="primary") and query_ru:
         with st.spinner("Загружаем страницы hh.ru. Для широкой выдачи это может занять время…"):
-            vacancies_data = api_client.search_vacancies(query_ru)
+            vacancies_data = api_client.search_vacancies(query_ru, area=hh_areas[region])
             result = hh_analyzer.analyze_profession_with_verdict(vacancies_data, query_ru)
 
         if "error" in result:
             st.error(result["error"])
         else:
             st.subheader(f"Результаты анализа: «{result['query']}»")
+            st.caption(f"Регион: {region}. Показанные доли относятся к обработанной выдаче.")
 
             if vacancies_data.get("partial_reason"):
                 if vacancies_data["partial_reason"] == "rate_limit":
@@ -473,7 +482,7 @@ with tab_ru:
             st.subheader("💼 Актуальные вакансии")
             if result['vacancies']:
                 df_vac = pd.DataFrame(result['vacancies'])
-                df_vac['Ссылка'] = df_vac['Ссылка'].apply(
-                    lambda x: f"[Открыть]({x})" if x else '—'
+                st.dataframe(
+                    df_vac, use_container_width=True, hide_index=True,
+                    column_config={"Ссылка": st.column_config.LinkColumn("Вакансия", display_text="Открыть")},
                 )
-                st.dataframe(df_vac, use_container_width=True, hide_index=True)

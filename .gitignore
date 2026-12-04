@@ -12,3 +12,6 @@ venv/
 .coverage.*
 htmlcov/
 coverage.xml
+
+# Local source archives; only aggregates and provenance belong in Git.
+.cache/sdm-survey/

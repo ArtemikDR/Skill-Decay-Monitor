@@ -111,11 +111,8 @@ class MetricsCalculator:
             return {"skill": skill, "classification": "UNKNOWN", "decay_index": None,
                     "matched_rows": matched_rows, "eligible_years": len(eligible), "reason": sgr_data["error"]}
         dv_data = self._share_ratio(skill, eligible)
-        sgr_norm = max(0, min(1, (sgr_data["salary_growth_rate"] + 50) / 100)) #нормализируем значние(из процентов) к 0-1 и образаем если не попадает в диапазон
+        decay_index = self.index_from_changes(sgr_data["salary_growth_rate"], dv_data["demand_velocity"])
         ratio = dv_data["demand_velocity"]
-        # При неизменных долях ratio = 1 и оба нормированных показателя нейтральны (0.5).
-        dv_norm = ratio / (1 + ratio)
-        decay_index = 1 - (sgr_norm * 0.6 + dv_norm * 0.4) #чем ниже эта переменная тем лучше  значит что навык жив
 
         return {
             **dv_data,
@@ -127,7 +124,16 @@ class MetricsCalculator:
             "eligible_years": len(eligible),
         }
 
-    def _classify_skill(self, decay_index: float) -> str: #принимает на вход индекс работы и темп роста зп
+    @staticmethod
+    def index_from_changes(salary_growth, share_ratio, salary_weight=0.6):
+        sgr_norm = max(0, min(1, (salary_growth + 50) / 100)) #нормализируем значние(из процентов) к 0-1 и образаем если не попадает в диапазон
+        # При неизменных долях ratio = 1 и оба нормированных показателя нейтральны (0.5).
+        dv_norm = share_ratio / (1 + share_ratio)
+        #чем ниже эта переменная тем лучше  значит что навык жив
+        return 1 - (sgr_norm * salary_weight + dv_norm * (1 - salary_weight))
+
+    @staticmethod
+    def _classify_skill(decay_index: float) -> str: #принимает на вход индекс работы и темп роста зп
         # Пороги эвристические. Классификация выполняется до округления для вывода.
         if decay_index < 0.35:
             return "RISING"
