@@ -28,6 +28,7 @@ def test_environment_overrides_local_config(monkeypatch):
     client = load_client(monkeypatch, SimpleNamespace(HH_ACCESS_TOKEN="test-local-token", USER_AGENT_EMAIL="local@example.invalid"))
     assert client.headers["Authorization"] == "Bearer test-environment-token"
     assert "test@example.invalid" in client.headers["User-Agent"]
+    assert client.headers["HH-User-Agent"] == client.headers["User-Agent"]
 
 
 def test_empty_environment_disables_local_token(monkeypatch):

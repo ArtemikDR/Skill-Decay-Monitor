@@ -2,6 +2,9 @@
 Модуль hh_api_client.py — клиент для отправки запросов к API hh.ru.
 """
 import os
+from collections import OrderedDict
+from copy import deepcopy
+from threading import Lock
 import math #для округления
 import time #отсчет паузы после запрпоса
 from datetime import datetime, timezone
@@ -19,9 +22,19 @@ from typing import Dict
 
 
 class HHApiClient:
+    MAX_RESULTS = 2000
+    MAX_PER_PAGE = 100
+    MIN_REQUEST_INTERVAL = 1.0  # Локальная пауза, не гарантия лимита со стороны hh.ru.
+    CACHE_TTL = 120
+    PARTIAL_CACHE_TTL = 15
+    CACHE_SIZE = 8
+
     def __init__(self):
         self.base_url = "https://api.hh.ru"#сновной адрес апи
-        self.retry_at = 0.0 #позже содержит время после повторной отпр запроса
+        self.retry_at = 0.0
+        self._next_request_at = 0.0
+        self._search_lock = Lock()
+        self._cache = OrderedDict()
 
 
         self.token = os.environ.get("HH_ACCESS_TOKEN", getattr(local_config, "HH_ACCESS_TOKEN", "")).strip()#получает токен из окружения,если нет то из файла конфига,иначе ниче пусто,
@@ -31,29 +44,117 @@ class HHApiClient:
         user_agent = "SkillDecayMonitor/0.4.0" #версия для заголовка
         if email:
             user_agent += f" ({email})" #+почта
-        self.headers = {"User-Agent": user_agent}
+        self.headers = {"User-Agent": user_agent, "HH-User-Agent": user_agent}
         if self.token:
             self.headers["Authorization"] = f"Bearer {self.token}" #добавляет заголовок авторизации. Слово Bearer обозначает способ передачи токена.
 
-    def search_vacancies(self, query: str, area: str = "113", per_page: int = 20) -> Dict: #
-        """
-        Ищет вакансии по запросу.
-        :param query: Текст поиска (например, "Python разработчик")
-        :param area: ID региона (113 = Россия)
-        :param per_page: Количество вакансий на странице (макс. 100)
-        """
-        url = f"{self.base_url}/vacancies" #формирует адрес
-        params = {
-            "text": query,
-            "area": area,
-            "per_page": per_page,
-            "page": 0,
-            "only_with_salary": True
+    def search_vacancies(self, query: str, area: str = "113") -> Dict:
+        """Собирает выдачу поиска, не превышая доступную глубину и не теряя уже загруженные страницы."""
+        query = query.strip()
+        area = str(area)
+        if not query:
+            return {"error": "Введите профессию или навык.", "error_code": "empty_query"}
+        # Используем размер страницы, позволяющий дойти до предела максимум за 20 запросов.
+        per_page = self.MAX_PER_PAGE
+        key = (query, area, per_page)
+        if not self._search_lock.acquire(blocking=False):
+            return {"error": "Уже выполняется поиск hh.ru. Дождитесь его завершения.",
+                    "error_code": "busy"}
+        try:
+            now = time.monotonic()
+            cached = self._cache.get(key)
+            if cached and cached[0] > now:
+                self._cache.move_to_end(key)
+                data = deepcopy(cached[1])
+                data["from_cache"] = True
+                if data.get("partial_reason") == "rate_limit":
+                    data["retry_after"] = max(0, math.ceil(self.retry_at - now))
+                return data
+            if cached:
+                del self._cache[key]
+
+            data = self._collect_pages(query, area, per_page)
+            if "error" not in data:
+                ttl = self.PARTIAL_CACHE_TTL if data["partial_reason"] else self.CACHE_TTL
+                self._cache[key] = (time.monotonic() + ttl, data)
+                if len(self._cache) > self.CACHE_SIZE:
+                    self._cache.popitem(last=False)
+            return deepcopy(data)
+        finally:
+            self._search_lock.release()
+
+    def _collect_pages(self, query: str, area: str, per_page: int) -> Dict:
+        limit_pages = self.MAX_RESULTS // per_page
+        items, seen_ids = [], set()
+        found, available_pages, pages_fetched = None, limit_pages, 0
+        interruption = {}
+        for page in range(limit_pages):
+            if page >= available_pages:
+                break
+            result = self._fetch_page(query, area, per_page, page)
+            if "error" in result:
+                if not items:
+                    return result
+                interruption = result
+                break
+
+            pages_fetched += 1
+            if found is None:
+                found = self._nonnegative_int(result.get("found"))
+            reported_pages = self._nonnegative_int(result.get("pages"))
+            if reported_pages is not None:
+                available_pages = min(available_pages, reported_pages)
+            elif found is not None:
+                available_pages = min(available_pages, math.ceil(found / per_page))
+
+            page_items = result["items"]
+            if not page_items:
+                if page > 0 or found:
+                    interruption = {"error_code": "empty_page",
+                                    "error": "hh.ru вернул пустую страницу раньше конца выдачи."}
+                break
+            for item in page_items:
+                item_id = item.get("id")
+                if isinstance(item_id, (int, str)) and str(item_id):
+                    item_id = str(item_id)
+                    if item_id in seen_ids:
+                        continue
+                    seen_ids.add(item_id)
+                items.append(item)
+                if len(items) >= self.MAX_RESULTS:
+                    break
+            if len(items) >= self.MAX_RESULTS:
+                break
+            if reported_pages is None and found is None and len(page_items) < per_page:
+                break
+
+        return {
+            "items": items,
+            "found": len(items) if found is None else found,
+            "pages_fetched": pages_fetched,
+            "result_limit": self.MAX_RESULTS,
+            "truncated_by_api": (found is not None and found > self.MAX_RESULTS),
+            "partial_reason": interruption.get("error_code"),
+            "partial_message": interruption.get("error"),
+            "retry_after": interruption.get("retry_after"),
+            "from_cache": False,
         }
 
-        remaining = math.ceil(self.retry_at - time.monotonic()) #вычисление оконч паузы,первая функ округляет вверх
-        if remaining > 0: #проверяет скок сек осталось
+    @staticmethod
+    def _nonnegative_int(value):
+        return value if type(value) is int and value >= 0 else None
+
+    def _fetch_page(self, query: str, area: str, per_page: int, page: int) -> Dict:
+        url = f"{self.base_url}/vacancies"
+        params = {"text": query, "area": area, "per_page": per_page, "page": page,
+                  "only_with_salary": False}
+        remaining = math.ceil(self.retry_at - time.monotonic())
+        if remaining > 0:
             return self._rate_limit_error(remaining)
+        wait = self._next_request_at - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        self._next_request_at = time.monotonic() + self.MIN_REQUEST_INTERVAL
 
         try: #ошибки сетевые сервера
             response = requests.get(url, headers=self.headers, params=params, timeout=(5, 15))#отправка гет запроса оп адресу с заголовком и параметром ,тайм аут в 5 сек и ожид в 15

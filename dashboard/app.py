@@ -355,14 +355,28 @@ with tab_ru:
     )
 
     if st.button("🔍 Анализировать профессию", type="primary") and query_ru:
-        with st.spinner(f"Запрашиваем данные от hh.ru..."):
-            vacancies_data = api_client.search_vacancies(query_ru, per_page=30)
+        with st.spinner("Загружаем страницы hh.ru. Для широкой выдачи это может занять время…"):
+            vacancies_data = api_client.search_vacancies(query_ru)
             result = hh_analyzer.analyze_profession_with_verdict(vacancies_data, query_ru)
 
         if "error" in result:
             st.error(result["error"])
         else:
             st.subheader(f"Результаты анализа: «{result['query']}»")
+
+            if vacancies_data.get("partial_reason"):
+                if vacancies_data["partial_reason"] == "rate_limit":
+                    retry_after = vacancies_data.get("retry_after")
+                    reason = "hh.ru ограничил частоту запросов."
+                    if retry_after:
+                        reason += f" Повтор возможен через {retry_after} сек."
+                else:
+                    reason = vacancies_data["partial_message"]
+                st.warning(f"Показана только полученная часть выдачи. {reason}")
+            if vacancies_data.get("truncated_by_api"):
+                st.info(f"Глубина поиска hh.ru ограничена {vacancies_data['result_limit']} вакансиями на запрос.")
+            if vacancies_data.get("from_cache"):
+                st.caption("Показан недавно полученный результат без нового обращения к hh.ru.")
 
             cls = result['classification']
             labels = {
