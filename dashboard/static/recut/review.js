@@ -43,31 +43,6 @@ on('downloadDecision',()=>{
  ...s.flags,'Парный тест применим при независимости строк; это не вероятность найма. Фиксация работает только в текущей вкладке.'];
  file('srez-kartochka-resheniya.txt',f.join('\n'));
 });
-function showCourses(){
- const input=by('advisorSkills').value;
- const found=RecutCatalog.recommend(input,RecutAdvisorModel),out=by('courseResults');
- out.replaceChildren();
- for(const x of found.list){
-  const a=el('article',undefined,'course-card');
-  a.append(el('p',x.provider+' · '+x.lang+' · '+x.kind,'course-meta'),el('h3',x.title),el('p',x.why));
-  const link=el('a','Открыть у провайдера');link.href=x.url;link.target='_blank';link.rel='noopener noreferrer';a.append(link);out.append(a);
- }
- const matched=found.resolved.filter(x=>x.neural).map(x=>'«'+x.input+'» → '+x.label);
- const messages=[];
- if(matched.length)messages.push('Нейросеть предложила: '+matched.join('; ')+'. Проверь интерпретацию.');
- if(found.unknown.length)messages.push('Каталог не знает: '+found.unknown.map(v=>'«'+v+'»').join(', ')+'.');
- if(!found.list.length&&!found.unknown.length)messages.push('Напиши цель или введи SQL, Python, pandas, Power BI, статистика, Git или визуализация.');
- by('advisorStatus').textContent=messages.join(' ');
- return found;
-}
-on('advisorSearch',showCourses);
-by('advisorSkills').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();showCourses();}});
-on('advisorFromPlan',()=>{
- const v=result?.options[selected];if(!v)throw Error('Сначала выбери вариант программы.');
- const removed=new Set(v.remove.flatMap(x=>x.teaches));const add=[...new Set(v.add.flatMap(x=>x.teaches))].filter(x=>!removed.has(x));
- by('advisorSkills').value=(add.length?add:[...new Set(v.add.flatMap(x=>x.teaches))]).join(' | ').slice(0,160);
- showCourses();
-});
 for(const event of ['recut:clear','recut:render'])window.addEventListener(event,updateReview);
 for(const id of ['minimumRows','minimumGain','maxLoss','independent'])by(id).addEventListener('input',updateReview);
 updateReview();

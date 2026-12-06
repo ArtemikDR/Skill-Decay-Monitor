@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const here=path.dirname(fileURLToPath(import.meta.url));
+const [htmlPath,target]=process.argv.slice(2);
+if(!htmlPath||!target)throw Error('Usage: node build-worker.mjs PAGE.html OUTPUT.js');
+const html=fs.readFileSync(htmlPath,'utf8');
+const api=fs.readFileSync(path.join(here,'course-api.mjs'),'utf8');
+const worker=api+'\nconst page='+JSON.stringify(html)+';\nexport default { async fetch(request){ const p=new URL(request.url).pathname; if(p==="/api/courses")return courseEndpoint(request); if(p==="/"||p==="/index.html")return new Response(page,{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-cache","Referrer-Policy":"strict-origin-when-cross-origin","X-Content-Type-Options":"nosniff"}});return new Response("Not found",{status:404}); }};\n';
+fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,worker);

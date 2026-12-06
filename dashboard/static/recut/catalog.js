@@ -34,9 +34,9 @@ function weights(model){
  if(!decoded.has(model))decoded.set(model,model.arrays.map(([scale,str])=>Float64Array.from(atob(str),ch=>{const x=ch.charCodeAt(0);return scale*(x>127?x-256:x);})));
  return decoded.get(model);
 }
-function classify(s,model){
+function probabilities(s,model){
  const x=new Float64Array(model.d), terms=normalize(s).match(/[a-z0-9а-я]+/g)||[];
- if(terms.length<2)return null;
+ if(!terms.length)return [];
  for(const t of terms){
   const w='^'+t+'$';
   for(let k=0;k<w.length-2;k++){
@@ -51,8 +51,11 @@ function classify(s,model){
  for(let h=0;h<model.h;h++)for(let i=0;i<out.length;i++)out[i]+=Math.tanh(hidden[h])*c[h*out.length+i];
  const max=Math.max(...out), exp=Array.from(out,v=>Math.exp(v-max)), sum=exp.reduce((a,b)=>a+b,0);
  const ranking=exp.map((x,i)=>({label:model.labels[i],score:x/sum})).sort((a,b)=>b.score-a.score);
- const label=ranking[0].label;
- return anchors[label]?.test(terms.join(' '))&&ranking[0].score>=.59&&ranking[0].score-ranking[1].score>=.19?label:null;
+ return ranking;
+}
+function classify(s,model){
+ const list=probabilities(s,model),label=list[0]?.label;
+ return (normalize(s).match(/[a-z0-9а-я]+/g)||[]).length>=2&&anchors[label]?.test(normalize(s))&&list[0].score>=.59&&list[0].score-list[1].score>=.19?label:null;
 }
 function recommend(input,model){
  const typed=[...new Set(input.slice(0,160).split(/[|,;\n]+/).map(normalize).filter(Boolean))].slice(0,8);
@@ -68,5 +71,5 @@ function recommend(input,model){
  }
  return {list,unknown,resolved};
 }
-return {courses,classify,recommend};
+return {courses,classify,recommend,probabilities};
 });
