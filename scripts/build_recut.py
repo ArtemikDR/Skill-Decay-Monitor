@@ -11,7 +11,7 @@ html = html.replace('"mark.svg"', f'"{mark}"')
 style = (source / "style.css").read_text(encoding="utf-8").replace("url(mark.svg)", f"url({mark})")
 html = html.replace('<link rel="stylesheet" href="style.css">', f"<style>{style}</style>")
 scripts = []
-for name in ("engine.js", "workspace.js", "demo.js", "app.js", "studio.js"):
+for name in ("engine.js", "workspace.js", "release.js", "advisor-model.js", "catalog.js", "demo.js", "app.js", "studio.js", "review.js"):
     html = html.replace(f'<script src="{name}" defer></script>', "")
     data = (source / name).read_text(encoding="utf-8")
     assert "</script" not in data.lower()

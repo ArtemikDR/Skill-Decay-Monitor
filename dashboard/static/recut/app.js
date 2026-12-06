@@ -6,9 +6,20 @@ const pair=(n,d)=>d?n+' из '+d:'нет выборки';
 const pp=(a,b,n)=>n?(new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1,signDisplay:'exceptZero'})).format((b-a)*100/n)+' п. п.':'';
 let result=null,selected=0,isDemo=false,activeInputs=null;
 const original=window.RECUT_DEMO;
+const openedReviews=new Map();
+let rawReviewKeys=null;
+function reviewRecord(){return rawReviewKeys&&openedReviews.get(rawReviewKeys.cohort);}
+function primaryReviewed(r,v){
+  const record=reviewRecord();
+  return Boolean(record&&v===r.options[0]&&record.candidate===rawReviewKeys.candidate);
+}
+function canSeeCheck(r,v){return isDemo||primaryReviewed(r,v);}
+function publicOption(r,v){
+  return canSeeCheck(r,v)?v:{...v,checkProof:{total:0,before:0,after:0,gain:[],loss:[],groups:[]}};
+}
 const hasDemo=(p,j)=>p===original.plan||j===original.jobs||/^demo-(fit|check)-/m.test(j);
 function clear(){
-  result=null;activeInputs=null;by('export').disabled=true;by('headline').textContent='';
+  result=null;activeInputs=null;rawReviewKeys=null;by('export').disabled=true;by('headline').textContent='';
   for(const id of ['metrics','options','details'])by(id).replaceChildren();
   if(by('budgetBox'))by('budgetBox').hidden=true;
   window.dispatchEvent(new Event('recut:clear'));
@@ -26,9 +37,14 @@ function run(){
     isDemo=hasDemo(p,j);
     by('mode').textContent=p===original.plan&&j===original.jobs?'ДЕМО · ВЫМЫШЛЕННЫЕ ДАННЫЕ':isDemo?'ЕСТЬ ВЫМЫШЛЕННЫЕ ДАННЫЕ':'ПОЛЬЗОВАТЕЛЬСКИЕ ДАННЫЕ';
     const map=RecutWorkspace.aliases(by('aliases').value);
-    const plan=map.plan(Recut.readPlan(p)),jobs=map.jobs(Recut.readJobs(j));
+    const rawJobs=Recut.readJobs(j);
+    const plan=map.plan(Recut.readPlan(p)),jobs=map.jobs(rawJobs);
     activeInputs={plan,jobs};
     result=Recut.solve(plan,jobs,{budget:by('budget').value,guard:by('guard').checked});
+    if(result.options[0]){
+      const fitKey=JSON.stringify(rawJobs.rows.filter(x=>x.cohort==='fit').map(x=>[x.id,x.group,x.skills]).sort());
+      rawReviewKeys={cohort:RecutRelease.cohortKey(rawJobs),candidate:RecutRelease.candidateKey(result,result.options[0],plan,fitKey+'\n'+by('aliases').value)};
+    }
     selected=0;render();
   }catch(e){by('error').textContent=e.message;by('error').hidden=false;}
 }
@@ -67,7 +83,7 @@ function evidenceRows(label,rows){
 }
 function proof(title,p){
   const x=el('article',undefined,'panel');x.append(el('h3',title));
-  if(!p.total){x.append(el('p','Проверочной подборки нет. Это результат только на данных подбора.'));return x;}
+  if(!p.total){x.append(el('p',p.locked?'Проверка скрыта. Сначала зафиксируй лучший вариант подбора в карточке решения.':'Проверочной подборки нет. Это результат только на данных подбора.'));return x;}
   x.append(el('p','Совпадения: '+p.before+' → '+p.after+' из '+p.total+' · '+pp(p.before,p.after,p.total)));
   const chart=el('div',undefined,'chart');chart.setAttribute('aria-hidden','true');
   for(const [name,value,klass] of [['Было',p.before,'before'],['Стало',p.after,'after']]){
@@ -97,7 +113,7 @@ function render(){
   by('metrics').replaceChildren(
     metric('Часы',v?r.currentHours+' → '+v.hours:String(r.currentHours),'лимит '+r.budget+' ч'),
     metric('На подборе',pair(v?v.fit:r.baseScore,r.training),'было '+pair(r.baseScore,r.training)),
-    metric('На проверке',pair(v?v.checkProof.after:r.baselineHeld,r.holdout),'было '+pair(r.baselineHeld,r.holdout))
+    metric('На проверке',canSeeCheck(r,v)?pair(v?v.checkProof.after:r.baselineHeld,r.holdout):'Закрыто',canSeeCheck(r,v)?'было '+pair(r.baselineHeld,r.holdout):r.holdout+' строк отложено')
   );
   by('options').replaceChildren();
   r.options.forEach((v,i)=>{
@@ -110,11 +126,11 @@ function render(){
   if(v){
     const changes=el('div',undefined,'changes');
     changes.append(column('Добавить',v.add),column('Убрать',v.remove));
-    const proofs=el('div',undefined,'proof-grid');proofs.append(proof('Подбор · fit',v.fitProof),proof('Проверка · check',v.checkProof));
+    const proofs=el('div',undefined,'proof-grid');proofs.append(proof('Подбор · fit',v.fitProof),proof('Проверка · check',canSeeCheck(r,v)?v.checkProof:{total:0,locked:Boolean(r.holdout)}));
     const sequence=el('details',undefined,'panel');sequence.append(el('summary','Допустимый порядок модулей'));
     const ol=el('ol');for(const m of v.order)ol.append(el('li',m.name+' · '+m.hours+' ч'));sequence.append(ol);
     resultBox.append(changes,proofs,sequence);
-    if(v.checkProof.total&&v.checkProof.after<v.checkProof.before)
+    if(canSeeCheck(r,v)&&v.checkProof.total&&v.checkProof.after<v.checkProof.before)
       resultBox.append(el('p','На проверочной выборке стало хуже. Это повод не принимать замену без дополнительной проверки.','error'));
   }
   if(r.training<30||r.holdout<30)resultBox.append(el('p','Подбор или проверка меньше 30 вакансий. Считай результат разведочным: это порог внимания, не статистический тест.','small'));
@@ -122,7 +138,7 @@ function render(){
   resultBox.append(el('p','Допустимых планов: '+r.feasible+'; после ограничения по группам: '+r.viable+'. Схлопнуто дубликатов: '+r.duplicates+'. Вакансий с навыком, которого нет ни в одном варианте программы: '+r.unknown.fit+' на подборе, '+r.unknown.check+' на проверке. Они остаются в знаменателе.','small'));
 }
 function report(){
-  const r=result,v=r.options[selected];if(!r)return;
+  const r=result;if(!r)return;const originalOption=r.options[selected],v=originalOption&&publicOption(r,originalOption);
   const out=['Срез / Skill Decay Monitor','Источник: '+(isDemo?'содержит вымышленные данные. Не использовать как оценку рынка.':'загруженные пользователем требования; источник и самостоятельность выборок не проверены приложением.'),
     'Примечание об источнике: '+(by('origin').value.trim()||'не указано'),
     'Лимит часов: '+r.budget+'; было '+r.currentHours,
@@ -134,12 +150,13 @@ function report(){
     for(const [label,mods] of [['Добавить',v.add],['Убрать',v.remove],['Порядок',v.order]])
       out.push(label+': '+(mods.map(m=>m.name+' ('+m.hours+' ч)').join('; ')||'—'));
     for(const [label,p] of [['Подбор',v.fitProof],['Проверка',v.checkProof]]){
+      if(label==='Проверка'&&!canSeeCheck(r,originalOption)){out.push('',label+': результат не открыт.');continue;}
       out.push('',label+': '+p.before+' → '+p.after+' из '+p.total+' '+pp(p.before,p.after,p.total));
       for(const g of p.groups)out.push('  '+g.name+': '+g.before+' → '+g.after+' из '+g.total);
       for(const [prefix,list] of [['+',p.gain],['−',p.loss]])for(const job of list)
         out.push(prefix+' '+job.id+' | '+job.group+' | '+job.skills.join(', '));
     }
-  }else out.push('Текущий план: '+pair(r.baseScore,r.training)+' на подборе, '+pair(r.baselineHeld,r.holdout)+' на проверке.');
+  }else out.push('Текущий план: '+pair(r.baseScore,r.training)+' на подборе.');
   out.push('','Совпадение означает только, что все отмеченные обязательные навыки встречаются в плане. Это не прогноз найма.');
   const url=URL.createObjectURL(new Blob([out.join('\n')],{type:'text/plain;charset=utf-8'}));
   const a=el('a');a.href=url;a.download='srez-report.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);

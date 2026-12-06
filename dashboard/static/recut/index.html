@@ -3,19 +3,21 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Срез / Что заменить в курсе?</title><meta name="theme-color" content="#f6f5f0">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
-<script src="engine.js" defer></script><script src="workspace.js" defer></script><script src="demo.js" defer></script><script src="app.js" defer></script><script src="studio.js" defer></script>
+<script src="engine.js" defer></script><script src="workspace.js" defer></script><script src="release.js" defer></script><script src="advisor-model.js" defer></script><script src="catalog.js" defer></script><script src="demo.js" defer></script><script src="app.js" defer></script><script src="studio.js" defer></script><script src="review.js" defer></script>
 </head><body>
-<header><nav class="wrap"><a class="word" href="#top"><img src="mark.svg" alt="" width="34" height="34"> срез<span> / SDM</span></a><div class="navlinks"><a href="#work">Данные</a><a href="#results">Сценарии</a><a href="#journal">Решения</a><a href="#method">Метод</a></div></nav></header>
+<header><nav class="wrap"><a class="word" href="#top"><img src="mark.svg" alt="" width="34" height="34"> срез<span> / SDM</span></a><div class="navlinks"><a href="#work">Данные</a><a href="#results">Сценарии</a><a href="#advisor">Курсы</a><a href="#journal">Журнал</a><a href="#method">Метод</a></div></nav></header>
 <main id="top" class="wrap">
 <section class="hero"><div>
 <p class="kicker"><b></b> РЕДАКТОР УЧЕБНОГО ПЛАНА</p>
-<h1>Что заменить <em>в курсе?</em></h1>
-<p class="intro">Сравни программу с требованиями вакансий. Посмотри, какие занятия стоит заменить при том же лимите часов, какие вакансии добавятся и какие перестанут совпадать.</p>
+<h1>Обнови курс. <em>Проверь замену.</em></h1>
+<p class="intro">У курса ограничены часы. Сравни, что дают перестановки модулей, какие требования потеряешь и достаточно ли данных, чтобы решиться на обновление.</p>
 <a class="button primary" href="#work">Попробовать на примере</a>
 </div><aside class="hero-note">
-<p class="kicker"><b></b> ОДНО РЕШЕНИЕ</p><p class="big">40<span> часов</span></p>
-<p>Не добавляй курс поверх курса. Проверь, что изменится, если заменить один модуль другим.</p>
-<div class="tags"><span>до / после</span><span>проверка отдельно</span></div>
+<div class="hero-meta"><p class="kicker"><b></b> ДЕМОНСТРАЦИЯ</p><span>40 ЧАСОВ</span></div>
+<p class="big">8 <span>→</span> 10</p>
+<p>из 25 совпадений на отложенной подборке. Но <strong>пять вакансий потерялись</strong>.</p>
+<div class="hero-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="tags"><span>+7 добавились</span><span>−5 потерялись</span></div>
 </aside></section>
 <section id="work" class="work">
 <div class="section-head"><div><p class="kicker"><b></b> 01 / НАСТРОЙКА</p><h2>План и вакансии</h2></div><p id="mode" class="flag">ДЕМО · ВЫМЫШЛЕННЫЕ ДАННЫЕ</p></div>
@@ -46,6 +48,15 @@
 <div class="section-head"><div><p class="kicker"><b></b> 02 / РЕЗУЛЬТАТ</p><h2 id="out-title">Цена замены</h2></div><button id="export" class="button outline" type="button" disabled>Скачать отчёт</button></div>
 <p id="headline" class="headline" aria-live="polite"></p>
 <div id="metrics" class="metrics"></div>
+<article id="review" class="release-card"><div class="release-top"><div><p class="kicker"><b></b> КОНТРОЛЬ ПЕРЕД ПИЛОТОМ</p><h3 id="reviewTitle">Проверить обновление</h3></div><span class="release-badge" id="reviewBadge"></span></div>
+<p id="reviewText"></p><ul id="reviewFlags"></ul><div class="action-row">
+<button type="button" class="button primary" id="revealHoldout">Зафиксировать вариант и открыть проверку</button>
+<button type="button" class="button outline" id="downloadDecision">Скачать карточку решения</button></div>
+<details id="reviewSettings"><summary>Условия проверки</summary><div class="review-controls">
+<label>Минимум строк check <input id="minimumRows" type="number" value="30" min="10" max="1500"></label>
+<label>Минимальный прирост, п. п. <input id="minimumGain" type="number" value="5" min="0" max="100" step="1"></label>
+<label>Допустимое падение группы, п. п. <input id="maxLoss" type="number" value="5" min="0" max="100" step="1"></label>
+</div><label class="guard"><input id="independent" type="checkbox"> Я отделил вакансии по времени или работодателям до подбора</label></details></article>
 <div id="options" class="options" aria-label="Варианты изменения" role="group"></div>
 <div id="details"></div>
 <div class="tool-tray result-tools">
@@ -56,6 +67,14 @@
 </div>
 <details id="budgetBox" class="tool-section" hidden><summary>Сравнение бюджетов</summary><div id="budgetContent"></div></details>
 </section>
+<section id="advisor" class="advisor results">
+<div class="section-head"><div><p class="kicker"><b></b> ПОДБОР ОБУЧЕНИЯ</p><h2>Чем закрыть пробел?</h2></div><span class="flag" id="advisorMode">НЕЙРОПОДБОР · ЛОКАЛЬНО</span></div>
+<p class="intro compact">Выбери навыки из заменяемого плана или напиши цель своими словами. На каждый распознанный навык покажем подходящие варианты с официальными ссылками.</p>
+<div class="advisor-toolbar"><label>Навык или учебная цель <input type="text" id="advisorSkills" maxlength="160" placeholder="Научиться чистить таблицы в Python"></label>
+<button type="button" id="advisorFromPlan" class="button outline">Взять из сценария</button><button type="button" id="advisorSearch" class="button primary">Найти курсы</button>
+</div>
+<p class="fineprint" id="advisorNote">Локальная нейросеть распознаёт формулировки в пределах каталога. Не отправляет запросы и не выдумывает ссылки. Это не чат общего назначения.</p>
+<p id="advisorStatus" aria-live="polite"></p><div id="courseResults" class="course-results"></div></section>
 <section id="journal" class="results">
 <div class="section-head"><div><p class="kicker"><b></b> 03 / ЖУРНАЛ</p><h2>Сохранённые решения</h2></div><button type="button" id="exportJournal" class="button outline">Выгрузить журнал</button></div>
 <p class="intro compact">Закрепи варианты из разных итераций и сравни их рядом. Сравнение корректно, когда источник, выборка и цель совпадают.</p>

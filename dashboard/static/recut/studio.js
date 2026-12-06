@@ -64,16 +64,16 @@ on('checkBudgets',()=>{
    const btn=el('button','Применить','button outline');btn.type='button';
    btn.addEventListener('click',()=>{by('budget').value=budget;run();});
    if(budget===result.budget)btn.disabled=true;
-   return [budget,label,keep?pair(r.baseScore,r.training):v?pair(v.fit,r.training):'—',keep?pair(r.baselineHeld,r.holdout):v?pair(v.checkProof.after,r.holdout):'—',btn];
+   return [budget,label,keep?pair(r.baseScore,r.training):v?pair(v.fit,r.training):'—',isDemo?(keep?pair(r.baselineHeld,r.holdout):v?pair(v.checkProof.after,r.holdout):'—'):'закрыто',btn];
  });
  table(box,['Лимит, ч','Что добавить','Подбор','Проверка',''],rows);by('budgetBox').hidden=false;by('budgetBox').open=true;
 });
-on('exportEvidence',()=>{const v=result?.options[selected];if(!v)throw Error('Сначала выбери вариант.');file('srez-izmeneniya.csv','\uFEFF'+W.evidenceCsv(v),'text/csv;charset=utf-8');});
+on('exportEvidence',()=>{const v=result?.options[selected];if(!v)throw Error('Сначала выбери вариант.');file('srez-izmeneniya.csv','\uFEFF'+W.evidenceCsv(publicOption(result,v)),'text/csv;charset=utf-8');});
 function brief(){
  const v=result?.options[selected];if(!v)throw Error('Сначала выбери вариант.');
  return ['Срез / '+by('projectName').value,(isDemo?'Демонстрационные данные.':'Данные пользователя.'),'Часы: '+result.currentHours+' → '+v.hours,
   'Подбор: '+v.fitProof.before+' → '+v.fitProof.after+' из '+v.fitProof.total,
-  v.checkProof.total?'Проверка: '+v.checkProof.before+' → '+v.checkProof.after+' из '+v.checkProof.total:'Проверочной выборки нет.',
+  canSeeCheck(result,v)&&v.checkProof.total?'Проверка: '+v.checkProof.before+' → '+v.checkProof.after+' из '+v.checkProof.total:'Проверка отсутствует или скрыта.',
   'Добавить: '+(v.add.map(m=>m.name).join('; ')||'—'),'Убрать: '+(v.remove.map(m=>m.name).join('; ')||'—')].join('\n');
 }
 on('copyDecision',async()=>{
@@ -102,7 +102,7 @@ try{
 on('pinDecision',()=>{
  const v=result?.options[selected];if(!v)throw Error('Сначала выбери вариант.');
  if(journal.length>=maxJournal)throw Error('В журнале максимум 12 карточек. Удали одну или выгрузи журнал.');
- const s=W.scenario(by('projectName').value,by('origin').value,result,v,isDemo);
+ const s=W.scenario(by('projectName').value,by('origin').value,result,publicOption(result,v),isDemo);
  if(journal.some(x=>JSON.stringify(x)===JSON.stringify(s)))throw Error('Такой вариант уже есть в журнале.');
  journal.push(s);const persisted=saveJournal();renderJournal();status(persisted?'Вариант сохранён в журнале.':'Вариант добавлен на время сессии. Память браузера недоступна.');
  by('journal').scrollIntoView();
