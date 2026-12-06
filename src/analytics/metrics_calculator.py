@@ -80,9 +80,7 @@ class MetricsCalculator:
 
         if "error" in sgr_data or "error" in dv_data: #обр недостаточное кол-во данных
             return {"error": "Недостаточно данных для расчета"}
-        sgr_norm = max(0, min(1, (sgr_data["salary_growth_rate"] + 50) / 100)) #нормализируем значние(из процентов) к 0-1 и образаем если не попадает в диапазон
-        dv_norm = max(0, min(1, dv_data["demand_velocity"] / 5)) #тоже самое к 0-1
-        decay_index = 1 - (sgr_norm * 0.6 + dv_norm * 0.4) #чем ниже эта переменная тем лучше  значит что навык жив
+        decay_index = self.index_from_changes(sgr_data["salary_growth_rate"], dv_data["demand_velocity"])
 
         return {
             "skill": skill,
@@ -92,7 +90,15 @@ class MetricsCalculator:
             "classification": self._classify_skill(decay_index, sgr_data["salary_growth_rate"]) #
         }
 
-    def _classify_skill(self, decay_index: float, sgr: float) -> str: #принимает на вход индекс работы и темп роста зп
+    @staticmethod
+    def index_from_changes(growth, velocity):
+        sgr_norm = max(0, min(1, (growth + 50) / 100)) #нормализируем значние(из процентов) к 0-1 и образаем если не попадает в диапазон
+        dv_norm = max(0, min(1, velocity / 5)) #тоже самое к 0-1
+        decay_index = 1 - (sgr_norm * 0.6 + dv_norm * 0.4) #чем ниже эта переменная тем лучше  значит что навык жив
+        return decay_index
+
+    @staticmethod
+    def _classify_skill(decay_index: float, sgr: float) -> str: #принимает на вход индекс работы и темп роста зп
         if decay_index < 0.2 and sgr > 15:
             return "RISING"
         elif decay_index < 0.4:

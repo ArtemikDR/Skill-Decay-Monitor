@@ -1,1 +1,1 @@
-python -m streamlit run dashboard\app.py
+python serve.py

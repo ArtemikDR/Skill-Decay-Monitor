@@ -35,7 +35,7 @@ class HHAnalyzer: #класс который собирает статистик
     def _load_decay_index(self) -> Dict[str, float]: #вернет словарь где ключ название навыка а значение число
         """Загружает Decay Index из skill_decay_results.csv."""
         if not self.decay_path.exists(): #если файла по этому пути нет
-            print(f"⚠ Файл не найден: {self.decay_path}") #показываем какой файл не нашли
+            print(f" Файл не найден: {self.decay_path}") #показываем какой файл не нашли
             return {} #возвращаем пустой словарь и выходим из функции
 
         try:
