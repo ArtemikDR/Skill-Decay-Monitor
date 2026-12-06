@@ -3,9 +3,9 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Срез / Что заменить в курсе?</title><meta name="theme-color" content="#f6f5f0">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
-<script src="engine.js" defer></script><script src="demo.js" defer></script><script src="app.js" defer></script>
+<script src="engine.js" defer></script><script src="workspace.js" defer></script><script src="demo.js" defer></script><script src="app.js" defer></script><script src="studio.js" defer></script>
 </head><body>
-<header><nav class="wrap"><a class="word" href="#top"><img src="mark.svg" alt="" width="34" height="34"> срез<span> / SDM</span></a><a href="#method">Как считаем</a></nav></header>
+<header><nav class="wrap"><a class="word" href="#top"><img src="mark.svg" alt="" width="34" height="34"> срез<span> / SDM</span></a><div class="navlinks"><a href="#work">Данные</a><a href="#results">Сценарии</a><a href="#journal">Решения</a><a href="#method">Метод</a></div></nav></header>
 <main id="top" class="wrap">
 <section class="hero"><div>
 <p class="kicker"><b></b> РЕДАКТОР УЧЕБНОГО ПЛАНА</p>
@@ -19,13 +19,27 @@
 </aside></section>
 <section id="work" class="work">
 <div class="section-head"><div><p class="kicker"><b></b> 01 / НАСТРОЙКА</p><h2>План и вакансии</h2></div><p id="mode" class="flag">ДЕМО · ВЫМЫШЛЕННЫЕ ДАННЫЕ</p></div>
-<form id="inputs"><div class="sources-grid">
+<div class="studio-panel">
+  <div class="studio-top">
+    <div><p class="kicker"><b></b> РАБОЧАЯ ПАПКА</p><label for="projectName">Название проекта</label><input id="projectName" maxlength="90" value="Пилот · аналитика данных"></div>
+    <div class="action-row"><button type="button" class="button outline" id="saveProject">Сохранить в браузере</button><button type="button" class="button outline" id="loadProject">Открыть сохранённый</button><button type="button" class="button outline" id="exportProject">Скачать проект</button><label class="button outline file-button">Загрузить проект<input type="file" id="importProject" accept=".json,application/json" aria-label="Загрузить проект JSON"></label></div>
+  </div>
+  <p class="fineprint">Сохранение ручное и только в этом браузере. JSON проекта содержит введённые данные: не пересылай его без проверки.</p>
+  <p id="studioStatus" class="fineprint" aria-live="polite"></p>
+</div><form id="inputs"><div class="sources-grid">
 <div class="source"><h3>Модули курса</h3><p>Часы, навыки и требования к каждому модулю. Отметь, какие модули нельзя удалять.</p><label for="planFile">Файл модулей (CSV)</label><input id="planFile" type="file" accept=".csv,text/csv" class="file">
 <details><summary>Посмотреть или править CSV</summary><label class="sr" for="planRaw">Текст CSV модулей</label><textarea id="planRaw" spellcheck="false"></textarea><code>id;name;hours;status;teaches;requires</code><p>Статус: fixed — обязательный, current — текущий, candidate — новый. Навыки разделяй символом |.</p></details>
 </div><div class="source"><h3>Требования вакансий</h3><p>Обязательные навыки каждой вакансии. Набор fit нужен для подбора, check — для независимой проверки.</p><label for="jobFile">Файл требований (CSV)</label><input id="jobFile" type="file" accept=".csv,text/csv" class="file">
 <details><summary>Посмотреть или править CSV</summary><label class="sr" for="jobRaw">Текст CSV вакансий</label><textarea id="jobRaw" spellcheck="false"></textarea><code>id;cohort;group;skills</code><p>Для разных выборок нужны разные ID. Не загружай персональные данные или полные тексты вакансий.</p></details>
 </div></div>
-<label class="source-label" for="origin">Источник, роль и период (для отчёта)</label><input id="origin" type="text" maxlength="180" placeholder="Например: выгрузка школы, BI-аналитик, октябрь 2026" class="origin"><div class="controls"><div><label for="budget">Лимит часов</label><input id="budget" type="number" min="1" max="2000" value="40" required></div><label class="guard"><input id="guard" type="checkbox"> Не терять охват ни в одной группе на подборе</label><button type="submit" class="button primary">Сравнить планы</button><button type="button" class="button outline" id="reset">Вернуть демо</button></div></form>
+<div class="tool-tray">
+  <button type="button" class="button outline" id="editModules">Редактор модулей</button>
+  <button type="button" class="button outline" id="downloadPlan">CSV модулей</button>
+  <button type="button" class="button outline" id="downloadJobs">CSV вакансий</button>
+  <button type="button" class="button outline" id="dataHealth">Проверить данные</button>
+</div>
+<details class="tool-section"><summary>Словарь навыков и синонимов</summary><label class="sr" for="aliases">Синонимы навыков</label><textarea id="aliases" spellcheck="false" placeholder="Например: MS Excel = excel"></textarea><p class="fineprint">Один синоним на строку. Не объединяй разные уровни владения или разные технологии, если это меняет смысл.</p></details>
+<details class="tool-section" id="auditBox" hidden><summary>Качество исходных данных</summary><div id="auditContent"></div></details><label class="source-label" for="origin">Источник, роль и период (для отчёта)</label><input id="origin" type="text" maxlength="180" placeholder="Например: выгрузка школы, BI-аналитик, октябрь 2026" class="origin"><div class="controls"><div><label for="budget">Лимит часов</label><input id="budget" type="number" min="1" max="2000" value="40" required></div><label class="guard"><input id="guard" type="checkbox"> Не терять охват ни в одной группе на подборе</label><button type="submit" class="button primary">Сравнить планы</button><button type="button" class="button outline" id="reset">Вернуть демо</button></div></form>
 <p id="error" class="error" role="alert" hidden></p>
 </section>
 <section id="results" class="results" aria-labelledby="out-title">
@@ -34,8 +48,30 @@
 <div id="metrics" class="metrics"></div>
 <div id="options" class="options" aria-label="Варианты изменения" role="group"></div>
 <div id="details"></div>
+<div class="tool-tray result-tools">
+  <button type="button" class="button outline" id="checkBudgets">Сравнить бюджеты</button>
+  <button type="button" class="button outline" id="exportEvidence">CSV изменений</button>
+  <button type="button" class="button outline" id="copyDecision">Копировать сводку</button>
+  <button type="button" class="button primary" id="pinDecision">В журнал решений</button>
+</div>
+<details id="budgetBox" class="tool-section" hidden><summary>Сравнение бюджетов</summary><div id="budgetContent"></div></details>
 </section>
-<section id="method" class="method"><p class="kicker"><b></b> 03 / МЕТОД</p><h2>Что здесь означает «совпало»</h2>
+<section id="journal" class="results">
+<div class="section-head"><div><p class="kicker"><b></b> 03 / ЖУРНАЛ</p><h2>Сохранённые решения</h2></div><button type="button" id="exportJournal" class="button outline">Выгрузить журнал</button></div>
+<p class="intro compact">Закрепи варианты из разных итераций и сравни их рядом. Сравнение корректно, когда источник, выборка и цель совпадают.</p>
+<div id="journalList" class="journal-list"></div>
+</section>
+<dialog id="moduleDialog" aria-labelledby="modalHeading"><div class="modal-head"><h2 id="modalHeading">Редактор модулей</h2><button class="button outline" type="button" id="closeModules" aria-label="Закрыть редактор">Закрыть</button></div>
+<p class="fineprint">Добавь модуль или выбери существующий. После сохранения пересчитай планы.</p><div id="moduleList" class="module-list"></div>
+<form id="moduleForm"><div class="module-grid">
+<label>ID <input id="moduleId" maxlength="48" required pattern="[a-zA-Z0-9._\-]+"></label>
+<label>Название <input id="moduleName" maxlength="110" required></label>
+<label>Часы <input id="moduleHours" type="number" min="1" max="400" value="8" required></label>
+<label>Статус <select id="moduleState"><option value="candidate">Новый вариант</option><option value="current">Текущий</option><option value="fixed">Обязательный</option></select></label>
+<label>Даёт навыки <input id="moduleTeaches" maxlength="600" placeholder="sql|power bi" required></label>
+<label>Нужны навыки <input id="moduleRequires" maxlength="600" placeholder="sql"></label>
+</div><div class="tool-tray"><button type="submit" class="button primary">Сохранить модуль</button><button type="button" id="newModule" class="button outline">Новый модуль</button><button type="button" id="removeModule" class="button outline">Удалить выбранный</button></div><p id="moduleStatus" aria-live="polite"></p></form></dialog>
+<section id="method" class="method"><p class="kicker"><b></b> 04 / МЕТОД</p><h2>Что здесь означает «совпало»</h2>
 <p>Все обязательные навыки из строки вакансии есть в программе. Это <strong>не</strong> вероятность найма и <strong>не</strong> доказательство того, что студент освоил все навыки.</p>
 <p>«Срез» перебирает допустимые комбинации модулей: обязательные остаются, часы не превышают лимит, а модуль нельзя поставить до его пререквизитов. Варианты сортируются по числу совпадений на fit, затем по меньшему числу правок и часов. Проверка check не влияет на отбор.</p>
 <p>Раздели файлы по времени или работодателям до анализа. Слишком маленькие или похожие выборки могут дать случайный результат. В демо все записи вымышлены. Файлы обрабатываются в браузере и никуда не отправляются.</p></section>
