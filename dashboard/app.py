@@ -1,5 +1,5 @@
 import pandas as pd
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, redirect, request
 
 from dashboard.services.data import history_catalog
 from dashboard.services.survey import survey_catalog
@@ -12,6 +12,11 @@ client = HHApiClient()
 
 @app.get("/")
 def home():
+    return redirect("/static/recut/index.html")
+
+
+@app.get("/legacy")
+def legacy():
     return app.send_static_file("index.html")
 
 

@@ -1,0 +1,145 @@
+'use strict';
+const by=id=>document.getElementById(id);
+const el=(tag,text,klass)=>{const a=document.createElement(tag);if(text!==undefined)a.textContent=text;if(klass)a.className=klass;return a;};
+const signed=n=>n>0?'+'+n:String(n);
+const pair=(n,d)=>d?n+' из '+d:'нет выборки';
+const pp=(a,b,n)=>n?(new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1,signDisplay:'exceptZero'})).format((b-a)*100/n)+' п. п.':'';
+let result=null,selected=0,isDemo=false;
+const original=window.RECUT_DEMO;
+const hasDemo=(p,j)=>p===original.plan||j===original.jobs||/^demo-(fit|check)-/m.test(j);
+function clear(){
+  result=null;by('export').disabled=true;by('headline').textContent='';
+  for(const id of ['metrics','options','details'])by(id).replaceChildren();
+}
+function stale(){
+  clear();by('headline').textContent='Данные изменились. Нажми «Сравнить планы», чтобы пересчитать.';
+  by('error').hidden=true;
+  const demoPart=hasDemo(by('planRaw').value,by('jobRaw').value);
+  by('mode').textContent=demoPart?'ЕСТЬ ВЫМЫШЛЕННЫЕ ДАННЫЕ':'ПОЛЬЗОВАТЕЛЬСКИЕ ДАННЫЕ';
+}
+function run(){
+  clear();by('error').hidden=true;
+  try{
+    const p=by('planRaw').value,j=by('jobRaw').value;
+    isDemo=hasDemo(p,j);
+    by('mode').textContent=p===original.plan&&j===original.jobs?'ДЕМО · ВЫМЫШЛЕННЫЕ ДАННЫЕ':isDemo?'ЕСТЬ ВЫМЫШЛЕННЫЕ ДАННЫЕ':'ПОЛЬЗОВАТЕЛЬСКИЕ ДАННЫЕ';
+    const plan=Recut.readPlan(p),jobs=Recut.readJobs(j);
+    result=Recut.solve(plan,jobs,{budget:by('budget').value,guard:by('guard').checked});
+    selected=0;render();
+  }catch(e){by('error').textContent=e.message;by('error').hidden=false;}
+}
+function metric(label,value,desc){
+  const card=el('div',undefined,'metric');
+  card.append(el('p',label),el('strong',value),el('p',desc));return card;
+}
+function column(title,items){
+  const panel=el('article',undefined,'panel');
+  panel.append(el('h3',title));
+  if(items.length===0)panel.append(el('p','Нет изменений'));
+  else{
+    const list=el('ul');
+    for(const m of items)list.append(el('li',m.name+' · '+m.hours+' ч'));
+    panel.append(list);
+  }
+  return panel;
+}
+function evidenceRows(label,rows){
+  const box=el('details');box.append(el('summary',label+' ('+rows.length+')'));
+  if(!rows.length)box.append(el('p','Нет.'));
+  else{
+    const list=el('ul');
+    for(const row of rows)list.append(el('li',row.id+' · '+row.group+' · '+row.skills.join(', ')));
+    box.append(list);
+  }
+  return box;
+}
+function proof(title,p){
+  const x=el('article',undefined,'panel');x.append(el('h3',title));
+  if(!p.total){x.append(el('p','Проверочной подборки нет. Это результат только на данных подбора.'));return x;}
+  x.append(el('p','Совпадения: '+p.before+' → '+p.after+' из '+p.total+' · '+pp(p.before,p.after,p.total)));
+  const sc=el('div',undefined,'table-scroll');const t=el('table');const head=el('thead'),body=el('tbody'),row=el('tr');
+  for(const z of ['Группа','Было','Стало','Всего']){const c=el('th',z);c.scope='col';row.append(c);}
+  head.append(row);
+  p.groups.forEach(g=>{const r=el('tr');for(const v of [g.name,g.before,g.after,g.total])r.append(el('td',v));body.append(r);});
+  t.append(head,body);sc.append(t);
+  x.append(sc,evidenceRows('Добавились',p.gain),evidenceRows('Потерялись',p.loss));
+  return x;
+}
+function render(){
+  const r=result,v=r.options[selected];
+  by('export').disabled=!r;
+  const text=!r.feasible?'Нет плана, который влезает в лимит и соблюдает все зависимости.':
+    !r.viable?'Ограничение по группам исключило все варианты. Попробуй поднять лимит или снять защиту групп.':
+    r.recommendation===null?'По критерию подбора убедительной причины менять текущий план нет.':
+    r.currentHours>r.budget?'Текущая программа превышает лимит. Ниже варианты, которые в него укладываются.':
+    'Есть вариант с большим числом совпадений на подборе. Проверь потери и результат на отдельной выборке.';
+  by('headline').textContent=text;
+  by('metrics').replaceChildren(
+    metric('Часы',v?r.currentHours+' → '+v.hours:String(r.currentHours),'лимит '+r.budget+' ч'),
+    metric('На подборе',pair(v?v.fit:r.baseScore,r.training),'было '+pair(r.baseScore,r.training)),
+    metric('На проверке',pair(v?v.checkProof.after:r.baselineHeld,r.holdout),'было '+pair(r.baselineHeld,r.holdout))
+  );
+  by('options').replaceChildren();
+  r.options.forEach((v,i)=>{
+    const b=el('button',i===0&&r.recommendation!==null?'Лучший по подбору':'Вариант '+(i+1), 'button outline');
+    b.type='button';b.setAttribute('aria-pressed',String(i===selected));
+    b.addEventListener('click',()=>{selected=i;render();by('options').children[i].focus();});
+    by('options').append(b);
+  });
+  const resultBox=by('details');resultBox.replaceChildren();
+  if(v){
+    const changes=el('div',undefined,'changes');
+    changes.append(column('Добавить',v.add),column('Убрать',v.remove));
+    const proofs=el('div',undefined,'proof-grid');proofs.append(proof('Подбор · fit',v.fitProof),proof('Проверка · check',v.checkProof));
+    const sequence=el('details',undefined,'panel');sequence.append(el('summary','Допустимый порядок модулей'));
+    const ol=el('ol');for(const m of v.order)ol.append(el('li',m.name+' · '+m.hours+' ч'));sequence.append(ol);
+    resultBox.append(changes,proofs,sequence);
+    if(v.checkProof.total&&v.checkProof.after<v.checkProof.before)
+      resultBox.append(el('p','На проверочной выборке стало хуже. Это повод не принимать замену без дополнительной проверки.','error'));
+  }
+  if(r.training<30||r.holdout<30)resultBox.append(el('p','Подбор или проверка меньше 30 вакансий. Считай результат разведочным: это порог внимания, не статистический тест.','small'));
+  resultBox.append(el('p','Допустимых планов: '+r.feasible+'; после ограничения по группам: '+r.viable+'. Схлопнуто дубликатов: '+r.duplicates+'. Вакансий с навыком, которого нет ни в одном варианте программы: '+r.unknown.fit+' на подборе, '+r.unknown.check+' на проверке. Они остаются в знаменателе.','small'));
+}
+function report(){
+  const r=result,v=r.options[selected];if(!r)return;
+  const out=['Срез / Skill Decay Monitor','Источник: '+(isDemo?'содержит вымышленные данные. Не использовать как оценку рынка.':'загруженные пользователем требования; источник и самостоятельность выборок не проверены приложением.'),
+    'Примечание об источнике: '+(by('origin').value.trim()||'не указано'),
+    'Лимит часов: '+r.budget+'; было '+r.currentHours,
+    'Защита групп на fit: '+(r.guard?'да':'нет'),
+    'Допустимых планов: '+r.feasible+'; после защиты: '+r.viable,
+    'Дубликатов схлопнуто: '+r.duplicates,by('headline').textContent,''];
+  if(v){
+    out.push('Вариант '+(selected+1)+' · '+v.hours+' ч');
+    for(const [label,mods] of [['Добавить',v.add],['Убрать',v.remove],['Порядок',v.order]])
+      out.push(label+': '+(mods.map(m=>m.name+' ('+m.hours+' ч)').join('; ')||'—'));
+    for(const [label,p] of [['Подбор',v.fitProof],['Проверка',v.checkProof]]){
+      out.push('',label+': '+p.before+' → '+p.after+' из '+p.total+' '+pp(p.before,p.after,p.total));
+      for(const g of p.groups)out.push('  '+g.name+': '+g.before+' → '+g.after+' из '+g.total);
+      for(const [prefix,list] of [['+',p.gain],['−',p.loss]])for(const job of list)
+        out.push(prefix+' '+job.id+' | '+job.group+' | '+job.skills.join(', '));
+    }
+  }else out.push('Текущий план: '+pair(r.baseScore,r.training)+' на подборе, '+pair(r.baselineHeld,r.holdout)+' на проверке.');
+  out.push('','Совпадение означает только, что все отмеченные обязательные навыки встречаются в плане. Это не прогноз найма.');
+  const url=URL.createObjectURL(new Blob([out.join('\n')],{type:'text/plain;charset=utf-8'}));
+  const a=el('a');a.href=url;a.download='srez-report.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function reset(){
+  by('planRaw').value=original.plan;by('jobRaw').value=original.jobs;by('budget').value=40;by('guard').checked=false;by('origin').value='';
+  for(const id of ['planFile','jobFile'])by(id).value='';
+  run();
+}
+for(const [input,target] of [['planFile','planRaw'],['jobFile','jobRaw']]){
+  by(input).addEventListener('change',async ev=>{
+    const f=ev.target.files[0];if(!f)return;
+    try{
+      if(f.size>1500000)throw new Error('Файл больше 1,5 МБ.');
+      const bytes=await f.arrayBuffer();
+      const decode=()=>{try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{throw new Error('Сохрани CSV в кодировке UTF-8.');}};
+      by(target).value=decode();stale();
+    }catch(e){by('error').textContent=e.message;by('error').hidden=false;by(input).value='';}
+  });
+}
+by('inputs').addEventListener('submit',ev=>{ev.preventDefault();run();});
+for(const id of ['budget','guard','planRaw','jobRaw'])by(id).addEventListener('input',stale);
+by('reset').addEventListener('click',reset);by('export').addEventListener('click',report);
+reset();

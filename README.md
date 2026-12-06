@@ -58,3 +58,7 @@ Skill Decay Monitor
     docker run --rm -p 127.0.0.1:8000:8000 -e HH_ACCESS_TOKEN -e USER_AGENT_EMAIL skill-decay
 
 Контейнер включает исторический датасет и таблицу индексов. Одного процесса Waitress достаточно для общего кэша и ограничения одновременных запросов hh.ru. Страница и ресурсы лежат в dashboard/static, маршруты — в dashboard/app.py, подготовка данных — в dashboard/services.
+
+## Срез / отдельная продуктовая ветка
+Редактор замены модулей при фиксированном бюджете учебных часов.
+[Запуск и примеры CSV](docs/RECUT_RUN.md) · [Исследование и план пилота](docs/RECUT_RESEARCH.md).

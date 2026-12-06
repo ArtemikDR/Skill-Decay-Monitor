@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Срез / Что заменить в курсе?</title><meta name="theme-color" content="#f6f5f0">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script src="engine.js" defer></script><script src="demo.js" defer></script><script src="app.js" defer></script>
+</head><body>
+<header><nav class="wrap"><a class="word" href="#top"><img src="mark.svg" alt="" width="34" height="34"> срез<span> / SDM</span></a><a href="#method">Как считаем</a></nav></header>
+<main id="top" class="wrap">
+<section class="hero"><div>
+<p class="kicker"><b></b> РЕДАКТОР УЧЕБНОГО ПЛАНА</p>
+<h1>Что заменить <em>в курсе?</em></h1>
+<p class="intro">Сравни программу с требованиями вакансий. Посмотри, какие занятия стоит заменить при том же лимите часов, какие вакансии добавятся и какие перестанут совпадать.</p>
+<a class="button primary" href="#work">Попробовать на примере</a>
+</div><aside class="hero-note">
+<p class="kicker"><b></b> ОДНО РЕШЕНИЕ</p><p class="big">40<span> часов</span></p>
+<p>Не добавляй курс поверх курса. Проверь, что изменится, если заменить один модуль другим.</p>
+<div class="tags"><span>до / после</span><span>проверка отдельно</span></div>
+</aside></section>
+<section id="work" class="work">
+<div class="section-head"><div><p class="kicker"><b></b> 01 / НАСТРОЙКА</p><h2>План и вакансии</h2></div><p id="mode" class="flag">ДЕМО · ВЫМЫШЛЕННЫЕ ДАННЫЕ</p></div>
+<form id="inputs"><div class="sources-grid">
+<div class="source"><h3>Модули курса</h3><p>Часы, навыки и требования к каждому модулю. Отметь, какие модули нельзя удалять.</p><label for="planFile">Файл модулей (CSV)</label><input id="planFile" type="file" accept=".csv,text/csv" class="file">
+<details><summary>Посмотреть или править CSV</summary><label class="sr" for="planRaw">Текст CSV модулей</label><textarea id="planRaw" spellcheck="false"></textarea><code>id;name;hours;status;teaches;requires</code><p>Статус: fixed — обязательный, current — текущий, candidate — новый. Навыки разделяй символом |.</p></details>
+</div><div class="source"><h3>Требования вакансий</h3><p>Обязательные навыки каждой вакансии. Набор fit нужен для подбора, check — для независимой проверки.</p><label for="jobFile">Файл требований (CSV)</label><input id="jobFile" type="file" accept=".csv,text/csv" class="file">
+<details><summary>Посмотреть или править CSV</summary><label class="sr" for="jobRaw">Текст CSV вакансий</label><textarea id="jobRaw" spellcheck="false"></textarea><code>id;cohort;group;skills</code><p>Для разных выборок нужны разные ID. Не загружай персональные данные или полные тексты вакансий.</p></details>
+</div></div>
+<label class="source-label" for="origin">Источник, роль и период (для отчёта)</label><input id="origin" type="text" maxlength="180" placeholder="Например: выгрузка школы, BI-аналитик, октябрь 2026" class="origin"><div class="controls"><div><label for="budget">Лимит часов</label><input id="budget" type="number" min="1" max="2000" value="40" required></div><label class="guard"><input id="guard" type="checkbox"> Не терять охват ни в одной группе на подборе</label><button type="submit" class="button primary">Сравнить планы</button><button type="button" class="button outline" id="reset">Вернуть демо</button></div></form>
+<p id="error" class="error" role="alert" hidden></p>
+</section>
+<section id="results" class="results" aria-labelledby="out-title">
+<div class="section-head"><div><p class="kicker"><b></b> 02 / РЕЗУЛЬТАТ</p><h2 id="out-title">Цена замены</h2></div><button id="export" class="button outline" type="button" disabled>Скачать отчёт</button></div>
+<p id="headline" class="headline" aria-live="polite"></p>
+<div id="metrics" class="metrics"></div>
+<div id="options" class="options" aria-label="Варианты изменения" role="group"></div>
+<div id="details"></div>
+</section>
+<section id="method" class="method"><p class="kicker"><b></b> 03 / МЕТОД</p><h2>Что здесь означает «совпало»</h2>
+<p>Все обязательные навыки из строки вакансии есть в программе. Это <strong>не</strong> вероятность найма и <strong>не</strong> доказательство того, что студент освоил все навыки.</p>
+<p>«Срез» перебирает допустимые комбинации модулей: обязательные остаются, часы не превышают лимит, а модуль нельзя поставить до его пререквизитов. Варианты сортируются по числу совпадений на fit, затем по меньшему числу правок и часов. Проверка check не влияет на отбор.</p>
+<p>Раздели файлы по времени или работодателям до анализа. Слишком маленькие или похожие выборки могут дать случайный результат. В демо все записи вымышлены. Файлы обрабатываются в браузере и никуда не отправляются.</p></section>
+</main><footer><div class="wrap"><span>Срез / на базе Skill Decay Monitor</span><span>Пилот · не прогноз трудоустройства</span></div></footer>
+</body></html>
