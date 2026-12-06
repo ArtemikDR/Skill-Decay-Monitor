@@ -1,0 +1,16 @@
+**
+!requirements.txt
+!serve.py
+!src/
+!src/**
+!dashboard/
+!dashboard/**
+!data/
+!data/Initial data/
+!data/Initial data/ai_jobs_salaries_clean.csv
+!data/results/
+!data/results/skill_decay_results.csv
+**/__pycache__/
+**/*.pyc
+!data/results/stackoverflow_annual.csv
+!data/results/stackoverflow_provenance.json

@@ -1,0 +1,61 @@
+"""Локальное хранилище профилей, сессий и избранного."""
+
+import os
+import sqlite3
+from hashlib import sha256
+from pathlib import Path
+from time import time
+
+DEVELOPER = "GrandInquisitor"
+SESSION_SECONDS = 7 * 24 * 60 * 60
+
+
+def profile_dir():
+    configured = os.getenv("SDM_PROFILE_DIR")
+    if configured:
+        return Path(configured).resolve()
+    if os.name == "nt":
+        return Path(os.environ["LOCALAPPDATA"]) / "SkillDecayMonitor"
+    return Path.home() / ".local" / "share" / "skill-decay-monitor"
+
+
+def connect():
+    folder = profile_dir()
+    folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+    db = sqlite3.connect(folder / "accounts.sqlite3", timeout=10)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys = ON")
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY, login TEXT NOT NULL COLLATE NOCASE UNIQUE,
+            password_hash TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'user'
+        );
+        CREATE TABLE IF NOT EXISTS sessions (
+            token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id),
+            expires INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS pins (
+            user_id INTEGER NOT NULL REFERENCES users(id), skill TEXT NOT NULL,
+            PRIMARY KEY(user_id, skill)
+        );
+        CREATE TABLE IF NOT EXISTS attempts (
+            bucket TEXT PRIMARY KEY, start INTEGER NOT NULL, total INTEGER NOT NULL
+        );
+    """)
+    return db
+
+
+def digest(value):
+    return sha256(value.encode()).hexdigest()
+
+
+def admit_attempt(db, bucket, limit, window=900):
+    now = int(time())
+    with db:
+        db.execute("DELETE FROM attempts WHERE start <= ?", (now-window,))
+        row = db.execute("""
+            INSERT INTO attempts VALUES (?, ?, 1)
+            ON CONFLICT(bucket) DO UPDATE SET total = total + 1
+            WHERE total < ? RETURNING total
+        """, (bucket, now, limit)).fetchone()
+    return row is not None

@@ -1,0 +1,51 @@
+{
+  "source": "Stack Overflow Annual Developer Survey, Stack Exchange Inc.",
+  "license": "ODbL-1.0; source cell contents DbCL-1.0",
+  "source_revision": "9dd5c163b7ec09ce5503f711c37a99dbd80ff3c7",
+  "cohort": "Профессиональные разработчики, США",
+  "years": {
+    "2023": {
+      "sha256": "828874a3cf0fa1bbb4c3da6a87e5822b8563bbc04b21f9869479480dbcff410c",
+      "url": "https://media.githubusercontent.com/media/StackExchange/Survey/9dd5c163b7ec09ce5503f711c37a99dbd80ff3c7/packages/archive/2023/results.csv",
+      "all_responses": 89184,
+      "cohort_responses": 14541,
+      "cohort_with_compensation": 10884
+    },
+    "2024": {
+      "sha256": "7f2c2dbf6989d00b80a7351de4bb3af4b52b21cc52d5c947891bbc4f4e5cbe49",
+      "url": "https://media.githubusercontent.com/media/StackExchange/Survey/9dd5c163b7ec09ce5503f711c37a99dbd80ff3c7/packages/archive/2024/results.csv",
+      "all_responses": 65437,
+      "cohort_responses": 8544,
+      "cohort_with_compensation": 4256
+    },
+    "2025": {
+      "sha256": "2d1f65308877282edfb4470520eabbc08cb499118432a3dcec6a66c086aa2baa",
+      "url": "https://media.githubusercontent.com/media/StackExchange/Survey/9dd5c163b7ec09ce5503f711c37a99dbd80ff3c7/packages/archive/2025/results.csv",
+      "all_responses": 49191,
+      "cohort_responses": 5531,
+      "cohort_with_compensation": 4376
+    }
+  },
+  "categories": {
+    "LanguageHaveWorkedWith": "Языки",
+    "DatabaseHaveWorkedWith": "Базы данных",
+    "PlatformHaveWorkedWith": "Облако и платформы",
+    "WebframeHaveWorkedWith": "Веб-технологии"
+  },
+  "min_answered_per_year_and_category": 200,
+  "min_paid_per_year_and_skill": 30,
+  "index_count": 94,
+  "index_by_category": {
+    "Базы данных": 25,
+    "Веб-технологии": 25,
+    "Облако и платформы": 9,
+    "Языки": 35
+  },
+  "usage_signal_counts": {
+    "Выше в выборке": 50,
+    "Интервалы пересекаются": 39,
+    "Ниже в выборке": 5
+  },
+  "weight_sensitive": 1,
+  "salary_missingness_sensitive": 0
+}
