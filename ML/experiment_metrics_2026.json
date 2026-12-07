@@ -1,0 +1,132 @@
+{
+  "model": "ONE CatBoostRegressor",
+  "train": "2024 -> 2025",
+  "test": "2025 -> 2026",
+  "train_samples": 102,
+  "test_samples": 100,
+  "catboost": {
+    "n": 100,
+    "accuracy": 0.42,
+    "balanced_accuracy": 0.4348484848484848,
+    "macro_f1": 0.3170710267229255,
+    "growth_mae_pp": 18.693447048007123,
+    "declining_recall": 0.0,
+    "actual_counts": {
+      "STABLE": 55,
+      "DECLINING": 25,
+      "RISING": 20
+    },
+    "predicted_counts": {
+      "STABLE": 41,
+      "RISING": 59
+    },
+    "confusion_labels": [
+      "DECLINING",
+      "STABLE",
+      "RISING"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        13,
+        12
+      ],
+      [
+        0,
+        25,
+        30
+      ],
+      [
+        0,
+        3,
+        17
+      ]
+    ]
+  },
+  "baseline_no_change": {
+    "n": 100,
+    "accuracy": 0.55,
+    "balanced_accuracy": 0.3333333333333333,
+    "macro_f1": 0.23655913978494625,
+    "growth_mae_pp": 11.972594490769891,
+    "declining_recall": 0.0,
+    "actual_counts": {
+      "STABLE": 55,
+      "DECLINING": 25,
+      "RISING": 20
+    },
+    "predicted_counts": {
+      "STABLE": 100
+    },
+    "confusion_labels": [
+      "DECLINING",
+      "STABLE",
+      "RISING"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        25,
+        0
+      ],
+      [
+        0,
+        55,
+        0
+      ],
+      [
+        0,
+        20,
+        0
+      ]
+    ]
+  },
+  "baseline_last_growth": {
+    "n": 100,
+    "accuracy": 0.3,
+    "balanced_accuracy": 0.3375757575757576,
+    "macro_f1": 0.24786324786324787,
+    "growth_mae_pp": 25.76742281232447,
+    "declining_recall": 0.04,
+    "actual_counts": {
+      "STABLE": 55,
+      "DECLINING": 25,
+      "RISING": 20
+    },
+    "predicted_counts": {
+      "RISING": 64,
+      "STABLE": 35,
+      "DECLINING": 1
+    },
+    "confusion_labels": [
+      "DECLINING",
+      "STABLE",
+      "RISING"
+    ],
+    "confusion_matrix": [
+      [
+        1,
+        14,
+        10
+      ],
+      [
+        0,
+        15,
+        40
+      ],
+      [
+        0,
+        6,
+        14
+      ]
+    ]
+  },
+  "notes": [
+    "Only one training transition is available.",
+    "2026 is excluded from fitting.",
+    "2026 has been inspected in earlier tests.",
+    "Survey questionnaire changes may affect results.",
+    "Missing technologies are not treated as zeros.",
+    "Minimum mentions threshold is 20."
+  ]
+}

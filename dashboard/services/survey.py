@@ -2,7 +2,7 @@ import csv
 from functools import cache
 from pathlib import Path
 
-from src.analytics.metrics_calculator import MetricsCalculator
+from src.analytics.survey_trend import salary_baselines, trend
 
 SOURCE = Path(__file__).resolve().parents[2] / "data/results/stackoverflow_annual.csv"
 
@@ -21,9 +21,9 @@ def survey_catalog():
             })
     for item in groups.values():
         item["years"].sort(key=lambda row: row["year"])
+    items = list(groups.values())
+    baselines = salary_baselines(items, 0, -1)
+    for item in items:
         first, last = item["years"][0], item["years"][-1]
-        growth = round((last["salary"] - first["salary"]) / first["salary"] * 100, 2)
-        velocity = round(last["mentions"] / first["mentions"], 2)
-        index = MetricsCalculator.index_from_changes(growth, velocity)
-        item.update(index=round(index, 2), status=MetricsCalculator._classify_skill(index, growth))
-    return list(groups.values())
+        item.update(trend(first, last, baselines.get(item["category"])))
+    return items

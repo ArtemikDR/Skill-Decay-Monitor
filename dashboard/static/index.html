@@ -1,147 +1,2136 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f6f5f0">
-  <title>Skill Decay Monitor — следующий шаг в твоей карьере</title>
-<link rel="stylesheet" href="/static/css/site.css"><link rel="stylesheet" href="/static/css/analytics.css">
-<link rel="stylesheet" href="/static/css/atlas.css"><link rel="stylesheet" href="/static/css/profile.css"></head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Монитор Распада Навыков — Аналитика полураспада профессиональных компетенций</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Tinos:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Керамика и Бургунди — светлая палитра */
+    --bg: #f5f0ea;
+    --bg-panel: #ede6dd;
+    --bg-sidebar: #e9e1d6;
+    --bg-card: #faf7f3;
+    --ink: #1e1716;
+    --white: #ffffff;
+    --btn-dark: #2a201e;
+    --muted-lead: #5c504b;
+    --muted-nav: #6e625d;
+    --muted-tab: #7a6d67;
+    --muted-desc: #6e625d;
+    --muted-row: #3a2e2b;
+    --muted-footer: #d4c8bc;
+
+    /* Бургунди акценты */
+    --burgundy-pill: #7d223e;
+    --burgundy-pill-hover: #641930;
+    --burgundy-closing: #761f3a;
+    --burgundy-row: #79233e;
+    --burgundy-emblem: #8f2646;
+    --burgundy-hero-dot: #9e2d4e;
+    --burgundy-close-dot: #8d2544;
+    --burgundy-bar: #872745;
+    --burgundy-flag: #8f2646;
+    --burgundy-cube: #872745;
+    --burgundy-soft: rgba(125, 34, 62, 0.08);
+    --burgundy-softer: rgba(125, 34, 62, 0.04);
+
+    /* Семантические оттенки в гармонии с керамикой */
+    --sage: #2f6b4f;
+    --sage-bg: rgba(47, 107, 79, 0.10);
+    --amber: #9c6621;
+    --amber-bg: rgba(156, 102, 33, 0.10);
+    --crimson: #8f2646;
+    --crimson-bg: rgba(143, 38, 70, 0.11);
+
+    /* Линии и поверхности керамики */
+    --line-frame: #dcd2c6;
+    --line-tab: #d5c9bc;
+    --line-acc: #ded4c8;
+    --line-table: #e2d8cc;
+    --line-ring: #c4b6a8;
+    --track-tab: #e4dbd0;
+    --win-bar: #e5dcd1;
+    --win-dot: #c9bcb0;
+    --score-card: #f2ece4;
+    --table-bg: #f6f1eb;
+    --chart-bg: #f6f1eb;
+    --dash-ink: #221918;
+    --dash-label: #5c504b;
+    --dash-micro: #8a7c76;
+    --dash-axis: #8a7c76;
+    --dash-line: #7d223e;
+    --dash-grid: #e3d9cd;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Arimo', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--burgundy-pill), #b83154);
+    z-index: 200;
+    transition: width 60ms linear;
+  }
+
+  .hero-haze {
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1440px;
+    max-width: 100vw;
+    height: 920px;
+    background: radial-gradient(ellipse 55% 48% at 38% 36%, rgba(135, 39, 69, 0.10) 0%, rgba(184, 49, 84, 0.05) 32%, rgba(245, 240, 234, 0) 68%);
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1120px;
+    padding-left: 25px;
+    padding-right: 25px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  /* Липкая шапка */
+  .header-shell {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(245, 240, 234, 0.80);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+  }
+
+  .header-shell.is-scrolled {
+    background: rgba(245, 240, 234, 0.94);
+    border-bottom-color: var(--line-frame);
+    box-shadow: 0 4px 20px rgba(30, 23, 22, 0.04);
+  }
+
+  header {
+    height: 74px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: height 220ms ease;
+  }
+
+  .header-shell.is-scrolled header {
+    height: 60px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .brand:hover .brand-mark {
+    transform: rotate(-12deg) scale(1.06);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .brand-name {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .brand-sub {
+    font-size: 9px;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: var(--burgundy-pill);
+    line-height: 1;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted-nav);
+    position: relative;
+    padding: 4px 0;
+    transition: color 150ms ease;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1.5px;
+    background: var(--burgundy-pill);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-links a:hover,
+  .nav-links a.is-current {
+    color: var(--ink);
+  }
+
+  .nav-links a.is-current::after,
+  .nav-links a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .btn-outline {
+    height: 32px;
+    padding: 7px 15px;
+    border: 1px solid var(--line-tab);
+    border-radius: 22px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted-nav);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .btn-outline:hover {
+    color: var(--ink);
+    border-color: var(--burgundy-pill);
+    background: rgba(125, 34, 62, 0.05);
+  }
+
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--burgundy-pill);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 400;
+    border-radius: 24px;
+    transition: transform 160ms ease, background-color 150ms ease, box-shadow 180ms ease;
+  }
+
+  .btn-pill:hover {
+    background: var(--burgundy-pill-hover);
+    box-shadow: 0 6px 18px rgba(125, 34, 62, 0.24);
+  }
+
+  .btn-pill-sm {
+    height: 32px;
+    padding: 7px 15px;
+  }
+
+  .btn-pill-lg {
+    height: 42px;
+    padding: 11px 22px;
+    font-size: 13px;
+  }
+
+  .btn-pill-closing {
+    background: var(--burgundy-closing);
+  }
+
+  .btn-pill svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 180ms ease;
+  }
+
+  .btn-pill:hover svg {
+    transform: translateX(4px);
+  }
+
+  .btn-pill:active {
+    transform: scale(0.97);
+  }
+
+  /* Hero */
+  .hero {
+    padding-top: 108px;
+  }
+
+  .hero-title {
+    font-family: 'Tinos', serif;
+    font-size: 76px;
+    line-height: 74px;
+    font-weight: 400;
+    letter-spacing: -2.4px;
+    color: var(--ink);
+  }
+
+  .hero-line-wrap {
+    overflow: hidden;
+    display: block;
+  }
+
+  .hero-line {
+    display: block;
+    transform: translateY(105%);
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-line.is-visible {
+    transform: translateY(0);
+  }
+
+  .hero-lead {
+    margin-top: 30px;
+    max-width: 560px;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+    color: var(--muted-lead);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 500ms ease, transform 500ms ease;
+  }
+
+  .hero-lead.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-cta-wrap {
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 500ms ease, transform 500ms ease;
+  }
+
+  .hero-cta-wrap.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-hint {
+    font-size: 12px;
+    color: var(--muted-nav);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-hint-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--burgundy-pill);
+    animation: pulseDot 2s infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.6); opacity: 0.4; }
+  }
+
+  /* Hero lower block */
+  .hero-lower {
+    margin-top: 110px;
+    display: flex;
+    align-items: flex-start;
+    gap: 72px;
+  }
+
+  .dot-frame {
+    width: 620px;
+    height: 320px;
+    border: 1px solid var(--line-frame);
+    border-radius: 12px;
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: var(--bg-card);
+    cursor: crosshair;
+    box-shadow: 0 12px 32px rgba(30, 23, 22, 0.04);
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .dot-frame:hover {
+    border-color: rgba(125, 34, 62, 0.35);
+    box-shadow: 0 16px 40px rgba(125, 34, 62, 0.08);
+  }
+
+  .dot-frame-badge {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    font-size: 10px;
+    color: var(--muted-nav);
+    background: rgba(245, 240, 234, 0.88);
+    padding: 4px 8px;
+    border: 1px solid var(--line-frame);
+    border-radius: 20px;
+    pointer-events: none;
+  }
+
+  .dot-frame-tooltip {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    font-size: 11px;
+    color: var(--muted-lead);
+    pointer-events: none;
+    letter-spacing: 0.1px;
+    background: rgba(250, 247, 243, 0.94);
+    padding: 6px 10px;
+    border: 1px solid var(--line-tab);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(30, 23, 22, 0.06);
+  }
+
+  .dot-frame-tooltip strong {
+    color: var(--burgundy-pill);
+    font-weight: 700;
+  }
+
+  .hero-essay {
+    flex: 1;
+    padding-top: 8px;
+  }
+
+  .essay-block {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 550ms ease, transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .essay-block.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .essay-block + .essay-block {
+    margin-top: 24px;
+  }
+
+  .essay-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--burgundy-pill);
+    margin-bottom: 10px;
+  }
+
+  .essay-body {
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 400;
+    color: var(--muted-lead);
+  }
+
+  /* =========================================================
+     ГЛАВНАЯ РАБОЧАЯ ПАНЕЛЬ ПРОДУКТА — АНАЛИТИКА ПРОФЕССИЙ
+     ========================================================= */
+  .workspace-section {
+    padding-top: 130px;
+  }
+
+  .section-heading {
+    font-size: 40px;
+    line-height: 44px;
+    font-weight: 400;
+    letter-spacing: -1.4px;
+    color: var(--ink);
+  }
+
+  .workspace-intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .workspace-sub {
+    margin-top: 10px;
+    max-width: 560px;
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--muted-lead);
+  }
+
+  /* Переключатель двух режимов: Российский рынок (hh.ru) / Исторический датасет */
+  .mode-switcher {
+    display: inline-flex;
+    background: var(--bg-panel);
+    border: 1px solid var(--line-frame);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .mode-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted-nav);
+    transition: all 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mode-tab:hover {
+    color: var(--ink);
+  }
+
+  .mode-tab.is-active {
+    background: var(--bg-card);
+    color: var(--burgundy-pill);
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(30, 23, 22, 0.06);
+  }
+
+  .mode-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--burgundy-soft);
+    color: var(--burgundy-pill);
+    font-weight: 700;
+  }
+
+  /* Контейнер рабочего пространства */
+  .workspace-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--line-frame);
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 20px 52px rgba(30, 23, 22, 0.05);
+  }
+
+  /* Строка поиска в стиле hh.ru */
+  .search-bar-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--line-tab);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 4px 16px rgba(30, 23, 22, 0.03);
+  }
+
+  .search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .search-input-box {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-input-box svg {
+    position: absolute;
+    left: 14px;
+    width: 17px;
+    height: 17px;
+    color: var(--burgundy-pill);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 44px;
+    background: var(--bg);
+    border: 1px solid var(--line-tab);
+    border-radius: 10px;
+    padding: 0 14px 0 42px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--burgundy-pill);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(125, 34, 62, 0.10);
+  }
+
+  .search-select {
+    height: 44px;
+    background: var(--bg);
+    border: 1px solid var(--line-tab);
+    border-radius: 10px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 180ms ease;
+  }
+
+  .search-select:focus {
+    outline: none;
+    border-color: var(--burgundy-pill);
+  }
+
+  .search-submit {
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 10px;
+    background: var(--burgundy-pill);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 150ms ease, transform 140ms ease, box-shadow 180ms ease;
+  }
+
+  .search-submit:hover {
+    background: var(--burgundy-pill-hover);
+    box-shadow: 0 6px 16px rgba(125, 34, 62, 0.22);
+  }
+
+  .search-submit:active {
+    transform: scale(0.98);
+  }
+
+  .quick-chips {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .quick-chips-label {
+    font-size: 11px;
+    color: var(--muted-tab);
+    margin-right: 4px;
+  }
+
+  .chip-btn {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: var(--bg);
+    border: 1px solid var(--line-frame);
+    color: var(--muted-lead);
+    transition: all 160ms ease;
+  }
+
+  .chip-btn:hover {
+    border-color: var(--burgundy-pill);
+    color: var(--burgundy-pill);
+  }
+
+  .chip-btn.is-active {
+    background: var(--burgundy-pill);
+    border-color: var(--burgundy-pill);
+    color: var(--white);
+  }
+
+  /* Верхняя сводка KPI по выбранной профессии */
+  .kpi-strip {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line-frame);
+    border-radius: 12px;
+    padding: 16px 18px;
+    transition: transform 180ms ease, border-color 180ms ease;
+  }
+
+  .kpi-card:hover {
+    border-color: rgba(125, 34, 62, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .kpi-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--muted-tab);
+    font-weight: 700;
+  }
+
+  .kpi-value {
+    margin-top: 8px;
+    font-family: 'Tinos', serif;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .kpi-delta {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted-lead);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .kpi-pill-up {
+    color: var(--sage);
+    background: var(--sage-bg);
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  .kpi-pill-down {
+    color: var(--crimson);
+    background: var(--crimson-bg);
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  /* Сетка графиков */
+  .charts-grid {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 16px;
+  }
+
+  .chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line-frame);
+    border-radius: 14px;
+    padding: 18px 20px;
+    position: relative;
+  }
+
+  .chart-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .chart-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .chart-card-sub {
+    margin-top: 3px;
+    font-size: 11px;
+    color: var(--muted-tab);
+  }
+
+  .chart-legend {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--muted-nav);
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+  }
+
+  /* Интерактивный SVG тултип */
+  .chart-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--ink);
+    color: var(--bg-card);
+    font-size: 11px;
+    line-height: 1.45;
+    padding: 8px 11px;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(30, 23, 22, 0.22);
+    opacity: 0;
+    transform: translate(-50%, -115%);
+    transition: opacity 140ms ease;
+    z-index: 20;
+    white-space: nowrap;
+  }
+
+  .chart-tooltip.is-visible {
+    opacity: 1;
+  }
+
+  /* Горизонтальные бары востребованности */
+  .hbar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .hbar-row {
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 8px;
+    transition: background-color 150ms ease;
+  }
+
+  .hbar-row:hover,
+  .hbar-row.is-selected {
+    background: var(--burgundy-softer);
+  }
+
+  .hbar-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 5px;
+  }
+
+  .hbar-name {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .hbar-stats {
+    font-size: 11px;
+    color: var(--muted-nav);
+  }
+
+  .hbar-track {
+    height: 8px;
+    background: var(--score-card);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .hbar-fill {
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--burgundy-pill), #b3385d);
+    transition: width 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Нижняя секция: Таблица навыков + Матрица полураспада */
+  .bottom-grid {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 16px;
+  }
+
+  .table-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line-frame);
+    border-radius: 14px;
+    padding: 18px 20px;
+    overflow: hidden;
+  }
+
+  .table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .filter-pill {
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 16px;
+    border: 1px solid var(--line-frame);
+    color: var(--muted-nav);
+    background: var(--bg);
+    transition: all 150ms ease;
+  }
+
+  .filter-pill:hover {
+    border-color: var(--burgundy-pill);
+    color: var(--ink);
+  }
+
+  .filter-pill.is-active {
+    background: var(--burgundy-pill);
+    border-color: var(--burgundy-pill);
+    color: var(--white);
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  .skills-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 460px;
+  }
+
+  .skills-table th {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted-tab);
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line-table);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .skills-table th:hover {
+    color: var(--burgundy-pill);
+  }
+
+  .skills-table td {
+    padding: 11px 10px;
+    font-size: 13px;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line-table);
+    vertical-align: middle;
+  }
+
+  .skills-table tbody tr {
+    cursor: pointer;
+    transition: background-color 140ms ease;
+  }
+
+  .skills-table tbody tr:hover {
+    background: var(--burgundy-softer);
+  }
+
+  .skills-table tbody tr.is-selected {
+    background: var(--burgundy-soft);
+  }
+
+  .skills-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .skill-name-cell {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .skill-cat {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--muted-tab);
+    margin-top: 2px;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+
+  .status-grow {
+    color: var(--sage);
+    background: var(--sage-bg);
+  }
+
+  .status-stable {
+    color: var(--amber);
+    background: var(--amber-bg);
+  }
+
+  .status-decay {
+    color: var(--crimson);
+    background: var(--crimson-bg);
+  }
+
+  /* Карточка выбранного навыка под матрицей */
+  .skill-inspector {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--score-card);
+    border: 1px solid var(--line-table);
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted-lead);
+  }
+
+  .skill-inspector strong {
+    color: var(--burgundy-pill);
+  }
+
+  /* Исторический датасет — дополнительные элементы */
+  .history-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-table);
+  }
+
+  .year-slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted-lead);
+  }
+
+  .year-slider {
+    accent-color: var(--burgundy-pill);
+    cursor: pointer;
+    width: 150px;
+  }
+
+  .year-val {
+    font-weight: 700;
+    color: var(--burgundy-pill);
+    min-width: 36px;
+  }
+
+  .is-hidden {
+    display: none !important;
+  }
+
+  /* How it works */
+  .method {
+    padding-top: 140px;
+  }
+
+  .tabs-wrap {
+    margin-top: 72px;
+    border-top: 1px solid var(--line-tab);
+    padding-top: 10px;
+  }
+
+  .tabs-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tabs-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    height: 32px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted-tab);
+    border: 1px solid transparent;
+    position: relative;
+    white-space: nowrap;
+    transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .tab-btn:hover {
+    color: var(--ink);
+    background: rgba(125, 34, 62, 0.04);
+  }
+
+  .tab-btn.is-active {
+    color: var(--burgundy-pill);
+    font-weight: 700;
+    border-color: var(--line-tab);
+    background: var(--bg-card);
+  }
+
+  .tab-btn.is-active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--burgundy-pill);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tab-btn.is-active.is-drawn::after {
+    transform: scaleX(1);
+  }
+
+  .tab-track {
+    height: 2px;
+    background: var(--track-tab);
+    width: 100%;
+    margin-top: -2px;
+  }
+
+  .method-content {
+    margin-top: 26px;
+    display: flex;
+    align-items: flex-start;
+    gap: 80px;
+  }
+
+  .accordion-list {
+    width: 560px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .acc-item {
+    border: 1px solid var(--line-acc);
+    background: var(--bg-card);
+    border-radius: 10px;
+    padding: 16px;
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .acc-item:hover {
+    border-color: rgba(125, 34, 62, 0.35);
+  }
+
+  .acc-item.is-open {
+    border-color: var(--burgundy-pill);
+    box-shadow: 0 8px 24px rgba(125, 34, 62, 0.06);
+  }
+
+  .acc-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    gap: 12px;
+  }
+
+  .acc-title {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .acc-item.is-open .acc-title {
+    color: var(--burgundy-pill);
+    font-weight: 700;
+  }
+
+  .acc-plus {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--muted-desc);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+    flex-shrink: 0;
+  }
+
+  .acc-item.is-open .acc-plus {
+    color: var(--burgundy-pill);
+    transform: rotate(45deg);
+  }
+
+  .acc-body {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 400;
+    color: var(--muted-lead);
+    display: none;
+  }
+
+  .acc-item.is-open .acc-body {
+    display: block;
+    animation: fadeSlide 260ms ease;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .cube-wrap {
+    width: 360px;
+    height: 360px;
+    flex-shrink: 0;
+    position: relative;
+    will-change: transform;
+  }
+
+  .cube-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cube-line {
+    stroke: var(--burgundy-cube);
+    stroke-width: 1.15;
+    fill: none;
+    transition: stroke-dashoffset 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Who it's for */
+  .audience {
+    padding-top: 150px;
+  }
+
+  .audience-desc {
+    margin-top: 18px;
+    max-width: 620px;
+    font-size: 16px;
+    line-height: 23px;
+    font-weight: 400;
+    color: var(--muted-desc);
+  }
+
+  .audience-list {
+    margin-top: 34px;
+    position: relative;
+    border-top: 1px solid var(--line-frame);
+    border-bottom: 1px solid var(--line-frame);
+  }
+
+  .audience-highlight {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 77px;
+    background: var(--burgundy-row);
+    border-radius: 6px;
+    z-index: 0;
+    transition: transform 240ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .audience-highlight.is-visible {
+    opacity: 1;
+  }
+
+  .audience-row {
+    position: relative;
+    z-index: 1;
+    height: 77px;
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+    border-bottom: 1px solid rgba(220, 210, 198, 0.55);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 500ms ease, transform 500ms ease;
+  }
+
+  .audience-row:last-child {
+    border-bottom: none;
+  }
+
+  .audience-row.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .audience-left {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  .audience-name {
+    font-size: 28px;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.8px;
+    color: var(--muted-row);
+    transition: color 200ms ease;
+  }
+
+  .audience-tag {
+    font-size: 12px;
+    color: var(--muted-nav);
+    transition: color 200ms ease;
+  }
+
+  .audience-row.is-active .audience-name,
+  .audience-row:hover .audience-name {
+    color: var(--white);
+  }
+
+  .audience-row.is-active .audience-tag,
+  .audience-row:hover .audience-tag {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .audience-tri {
+    width: 15px;
+    height: 15px;
+    color: var(--muted-row);
+    transition: color 200ms ease, transform 220ms ease;
+  }
+
+  .audience-row.is-active .audience-tri,
+  .audience-row:hover .audience-tri {
+    color: var(--white);
+    transform: rotate(90deg);
+  }
+
+  /* Closing */
+  .closing {
+    padding-top: 130px;
+    text-align: center;
+  }
+
+  .closing-title {
+    font-family: 'Tinos', serif;
+    font-size: 64px;
+    line-height: 66px;
+    font-weight: 400;
+    letter-spacing: -2.2px;
+    color: var(--ink);
+  }
+
+  .closing-cta {
+    margin-top: 34px;
+  }
+
+  .closing-dots {
+    margin: 76px auto 0 auto;
+    width: 612px;
+    height: 280px;
+    position: relative;
+    cursor: crosshair;
+  }
+
+  /* Footer */
+  footer {
+    padding-top: 180px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .footer-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+    color: var(--muted-nav);
+    transition: color 150ms ease;
+  }
+
+  .footer-links a:hover {
+    color: var(--burgundy-pill);
+  }
+
+  .footer-wordmark {
+    margin-top: 120px;
+    font-size: 92px;
+    line-height: 96px;
+    font-weight: 400;
+    letter-spacing: -5px;
+    color: var(--muted-footer);
+    white-space: nowrap;
+    user-select: none;
+    transform: translateY(42%);
+    will-change: transform;
+  }
+
+  /* Responsive */
+  @media (max-width: 1040px) {
+    .hero-lower {
+      gap: 40px;
+    }
+    .dot-frame {
+      width: 55%;
+    }
+    .kpi-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .charts-grid,
+    .bottom-grid {
+      grid-template-columns: 1fr;
+    }
+    .method-content {
+      gap: 44px;
+    }
+    .accordion-list {
+      width: 54%;
+    }
+    .cube-wrap {
+      width: 310px;
+      height: 310px;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .nav-links {
+      display: none;
+    }
+    .brand-name {
+      font-size: 15px;
+    }
+    .brand-sub {
+      display: none;
+    }
+    .hero {
+      padding-top: 76px;
+    }
+    .hero-title {
+      font-size: clamp(34px, 9.5vw, 54px);
+      line-height: 1.04;
+      letter-spacing: -1.5px;
+    }
+    .hero-lower {
+      margin-top: 72px;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .dot-frame {
+      width: 100%;
+      height: 250px;
+    }
+    .workspace-panel {
+      padding: 16px;
+    }
+    .mode-switcher {
+      width: 100%;
+    }
+    .mode-tab {
+      flex: 1;
+      justify-content: center;
+      padding: 9px 10px;
+      font-size: 12px;
+    }
+    .kpi-strip {
+      grid-template-columns: 1fr 1fr;
+    }
+    .section-heading {
+      font-size: 32px;
+      line-height: 36px;
+    }
+    .method-content {
+      flex-direction: column;
+    }
+    .accordion-list {
+      width: 100%;
+    }
+    .cube-wrap {
+      width: 100%;
+      max-width: 300px;
+      height: 300px;
+      margin: 0 auto;
+    }
+    .audience-name {
+      font-size: 20px;
+    }
+    .audience-tag {
+      display: none;
+    }
+    .closing-title {
+      font-size: 40px;
+      line-height: 44px;
+    }
+    .closing-dots {
+      width: 100%;
+      height: 220px;
+    }
+    .footer-wordmark {
+      font-size: 9vw;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+    .hero-line, .hero-lead, .hero-cta-wrap, .essay-block, .audience-row {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+<link rel="stylesheet" href="/static/css/editorial.css"></head>
 <body>
-  <div class="progress" aria-hidden="true"></div>
-  <nav aria-label="Основная навигация"><div class="wrap nav-inner">
-    <a class="brand" href="#home" aria-label="Skill Decay Monitor — наверх"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>skill decay<span style="color:var(--muted);font-weight:400">/ monitor</span></a>
-    <div class="nav-links"><a href="#vacancies">Вакансии</a><a href="#observatory">Атлас технологий</a><a href="#notebook">Моя подборка</a></div>
-    <a class="btn small" href="#account"><span id="profile-nav">Профиль</span> <span aria-hidden="true">↗</span></a>
-  </div></nav>
-  <main>
-    <section class="hero" id="home"><div class="wrap">
-      <div class="eyebrow"><span class="dot"></span> Аналитика технических навыков</div>
-      <div class="hero-grid">
-        <div>
-          <h1>Навыки<br>в <span class="serif">движении.</span></h1>
-          <p class="hero-copy">Технологии меняются. Разберись, какие навыки развивать дальше — и собери свою траекторию роста.</p>
-          <div class="hero-actions"><a href="#demo" class="btn primary">Исследовать навыки <span class="arrow">↗</span></a><a class="btn" href="#observatory">Открыть атлас <span>↓</span></a></div>
-          <p class="hero-note">История навыков по годам и открытые вакансии hh.ru</p>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="hero-haze" id="hero-haze" aria-hidden="true"></div>
+
+  <div class="header-shell" id="header-shell">
+    <div class="container">
+      <header>
+        <a href="#top" class="brand" aria-label="Монитор Навыков">
+          <!-- Авторский логотип: знак полураспада (орбитальный ромб + кривая распада + точка ядра) -->
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="#7d223e"/>
+            <path d="M18 7L29 18L18 29L7 18L18 7Z" stroke="#f5f0ea" stroke-width="1.35" stroke-opacity="0.45"/>
+            <path d="M9.5 23.5C13.5 23.5 14.5 13 18.5 13C22.5 13 23 19.5 27 19.5" stroke="#f5f0ea" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="18.5" cy="13" r="2.6" fill="#faf7f3"/>
+            <circle cx="26.5" cy="19.5" r="1.7" fill="#f5f0ea" fill-opacity="0.7"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Монитор Навыков</span>
+            <span class="brand-sub">Half-Life Analytics</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a href="#top" class="is-current" data-section="top">Главная</a>
+          <a href="#analytics" data-section="analytics">Аналитика профессий</a>
+          <a href="#how-it-works" data-section="how-it-works">Методология</a>
+          <a href="#who-its-for" data-section="who-its-for">Для кого</a>
+        </nav>
+
+        <div class="nav-actions">
+          <!-- Ссылка на вторую вкладку временно отключена. -->
+          <a href="#analytics" class="btn-pill btn-pill-sm" id="nav-market-btn">
+            <span>Поиск профессий</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
         </div>
-        <div class="pulse" aria-label="Динамика выбранной технологии">
-<div class="pulse-head"><span>Обсерватория навыков</span><span>2023 — 2025</span></div>
-<div class="pulse-body"><p id="pulse-category">Stack Overflow</p><h2 id="pulse-name">Supabase</h2><div id="pulse-bars" class="pulse-bars"></div></div>
-<div class="pulse-foot"><span>Доля участников опроса</span><button type="button" id="next-pulse" aria-label="Следующая технология">→</button></div>
-</div>
-      </div>
-      <div class="hero-bottom"><p>ДЛЯ ТЕХ, КТО ПРОДОЛЖАЕТ РАСТИ</p><div class="categories"><span>Разработчики</span><span>Data & AI</span><span>Карьерный переход</span></div><a class="scroll-hint" href="#approach">Листай, исследуй <span>↓</span></a></div>
-    </div></section>
-    <section id="observatory" class="section observatory"><div class="wrap">
-<div class="eyebrow"><span class="dot"></span> Stack Overflow Developer Survey</div>
-<div class="section-head"><h2>Атлас <span class="serif">технологий.</span></h2><p>Профессиональные разработчики США, 2023–2025. Выбери технологию и проследи, как менялись её доля и зарплаты участников.</p></div>
-<div class="atlas"><div class="atlas-controls"><label for="survey-filter">Найти технологию</label><input id="survey-filter" type="search" placeholder="Python, Rust, Supabase…"><label for="survey-list">Технологии</label><select id="survey-list" size="6"></select></div>
-<div class="atlas-detail"><div id="survey-detail" aria-live="polite">Загружаем данные опроса…</div><button id="pin-skill" class="btn" disabled>Сохранить навык</button></div></div>
-<p class="credit">Источник: Stack Overflow Annual Developer Survey, Stack Exchange Inc. · ODbL 1.0 / DbCL 1.0.</p></div></section>
-<section id="notebook" class="section notebook"><div class="wrap"><div class="eyebrow"><span class="dot"></span> Моя подборка</div><div class="section-head"><h2>Мои <span class="serif">навыки.</span></h2><p id="notebook-summary">Гостевая подборка сохраняется в этом браузере.</p></div>
-<div class="account-card" id="account">
-  <span class="account-avatar" id="account-initial" aria-hidden="true">○</span>
-  <div class="account-id"><small id="account-kind">На этом устройстве</small><strong id="account-title">Гостевой профиль</strong><p id="account-intro">Войди, чтобы открывать свою подборку с разных устройств.</p></div>
-  <div class="account-tools"><button type="button" class="btn" id="account-open" disabled>Войти или создать профиль</button><button type="button" class="btn account-secondary" id="account-logout" hidden>Выйти</button><button type="button" class="btn account-secondary" id="account-retry" hidden>Повторить загрузку</button></div>
-  <form id="profile-form" class="account-form" hidden><fieldset>
-    <div class="account-fields">
-      <label>Логин<input type="text" id="account-login" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required></label>
-      <label>Пароль<input type="password" id="account-password" autocomplete="current-password" maxlength="128" required></label>
+      </header>
     </div>
-    <p class="account-help" id="account-help"></p><div class="actions">
-      <button class="btn" type="submit" id="account-submit">Войти</button><button type="button" class="btn account-secondary" id="account-switch">Создать новый профиль</button><button type="button" class="account-link" id="account-cancel">Отмена</button>
-    </div>
-  </fieldset></form>
-  <p id="account-message" class="account-message" role="status"></p>
-</div>
-<div id="pins" class="pin-list" aria-live="polite"></div></div></section>
-<section class="focus-section" id="focus"><div class="wrap">
-      <div class="focus-layout">
-        <div class="reveal">
-          <div class="eyebrow section-kicker"><span class="dot"></span> Начни с себя</div>
-          <h2>Куда ты хочешь<br><span class="serif">двигаться?</span></h2>
-          <div class="focus-controls">
-            <span class="control-label">01 / Выбери свою цель</span>
-            <div class="choice-row" role="group" aria-label="Твоя цель">
-              <button class="choice" data-goal="start" aria-pressed="true">Первая работа</button>
-              <button class="choice" data-goal="grow" aria-pressed="false">Развитие в профессии</button>
-              <button class="choice" data-goal="switch" aria-pressed="false">Смена направления</button>
+  </div>
+
+  <div class="container">
+    <main id="top">
+      <section class="hero">
+        <h1 class="hero-title">
+          <span class="hero-line-wrap"><span class="hero-line" data-delay="0">Ваши навыки устаревают.</span></span>
+          <span class="hero-line-wrap"><span class="hero-line" data-delay="120">Отслеживайте полураспад.</span></span>
+        </h1>
+        <p class="hero-lead">Монитор Распада Навыков — аналитическая платформа о том, как профессиональные компетенции теряют актуальность со временем. Введите профессию, исследуйте реальные требования российского рынка и историческую эволюцию навыков за десятилетие.</p>
+        <div class="hero-cta-wrap">
+          <a href="#analytics" class="btn-pill btn-pill-lg">
+            <span>Открыть поиск профессий</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <span class="hero-hint"><span class="hero-hint-dot"></span>Российский рынок (hh.ru) + история зарплат</span>
+        </div>
+
+        <div class="hero-lower">
+          <div class="dot-frame" id="hero-dot-frame" role="img" aria-label="Интерактивное поле 65 сигналов полураспада навыков">
+            <canvas id="hero-canvas"></canvas>
+            <div class="dot-frame-badge">Наведите или кликните по узлу</div>
+            <div class="dot-frame-tooltip" id="hero-tooltip"><strong>Выбранный узел:</strong> Распределённое кэширование</div>
+          </div>
+
+          <div class="hero-essay">
+            <div class="essay-block">
+              <div class="essay-label">Что мы делаем</div>
+              <p class="essay-body">Мы анализируем, как профессиональные навыки меняются со временем — что устаревает, что остаётся стабильным, а что набирает обороты.</p>
             </div>
-            <span class="control-label">02 / Отметь навыки, которые тебе интересны</span>
-            <div class="choice-row" role="group" aria-label="Интересные навыки">
-              <button class="choice skill-chip" data-focus-skill="Python" aria-pressed="true">Python +</button>
-              <button class="choice skill-chip" data-focus-skill="SQL" aria-pressed="true">SQL +</button>
-              <button class="choice skill-chip" data-focus-skill="MLOps" aria-pressed="false">MLOps +</button>
-              <button class="choice skill-chip" data-focus-skill="Computer Vision" aria-pressed="false">Computer Vision +</button>
-              <button class="choice skill-chip" data-focus-skill="Docker" aria-pressed="false">Docker +</button>
-              <button class="choice skill-chip" data-focus-skill="Power BI" aria-pressed="false">Power BI +</button>
+            <div class="essay-block">
+              <div class="essay-label">Почему это важно</div>
+              <p class="essay-body">Технологические циклы коротки. Навыки, актуальные два года назад, сегодня могут быть частично устаревшими. Понимание этого помогает адаптироваться раньше и точнее выбирать обучение.</p>
             </div>
-            <label class="control-label range-label" for="weekly-hours"><span>03 / Твой темп в неделю</span><output id="hours-value" for="weekly-hours">5 часов</output></label>
-            <input id="weekly-hours" type="range" min="1" max="15" value="5" step="1">
-            <div class="range-endpoints"><span>Спокойно · 1 час</span><span>Интенсивно · 15 часов</span></div>
+            <div class="essay-block">
+              <div class="essay-label">Два контура данных</div>
+              <p class="essay-body">Сравнивайте актуальный срез российского рынка вакансий с долгосрочным историческим датасетом, чтобы отличать временный хайп от структурных сдвигов.</p>
+            </div>
           </div>
         </div>
-        <aside class="focus-card reveal" aria-label="Твой сценарий знакомства" aria-live="polite">
-          <div class="eyebrow"><span class="dot"></span> Твой фокус</div>
-          <h3 id="focus-title">От интереса к первой роли</h3>
-          <p id="focus-summary">Python + SQL · 5 часов в неделю</p>
-          <ol id="focus-steps"><li>Открой карточки Python и SQL.</li><li>Сопоставь требования нескольких вакансий.</li><li>Выбери небольшой проект для практики.</li></ol>
-          <button class="btn primary" id="save-focus">Сохранить мой фокус <span>↗</span></button>
-          <button class="text-button" id="reset-focus" style="display:block;margin:14px auto 0">Начать заново</button>
-          <p class="focus-feedback" id="focus-feedback" role="status"></p>
-          <p class="demo-small">Пример персонализации интерфейса. Сценарий составлен из заранее подготовленных текстов.</p>
-        </aside>
-      </div>
-    </div></section>
+      </section>
 
-    <section class="section" id="approach"><div class="wrap">
-      <div class="eyebrow reveal"><span class="dot"></span> Меньше шума. Больше контекста.</div>
-      <div class="section-head reveal"><h2>У каждого навыка<br>есть <span class="serif">своя история.</span></h2><p>Увидеть изменения. Понять контекст.<br>Выбрать, чему посвятить время.</p></div>
-      <div class="cards">
-        <article class="feature reveal"><span class="feature-num">01 / НАБЛЮДАЙ</span><span class="feature-icon" aria-hidden="true">⌁</span><h3>Почувствуй движение</h3><p>Зарплатная история и наблюдения рынка в одном пространстве. С периодами, источниками и понятными пояснениями.</p></article>
-        <article class="feature reveal" style="transition-delay:.08s"><span class="feature-num">02 / СРАВНИВАЙ</span><span class="feature-icon" aria-hidden="true">⇄</span><h3>Посмотри на свой стек</h3><p>Изучи навыки рядом друг с другом и найди направление, которое подходит твоим интересам и целям.</p></article>
-        <article class="feature reveal" style="transition-delay:.16s"><span class="feature-num">03 / ВЫБИРАЙ</span><span class="feature-icon" aria-hidden="true">↗</span><h3>Собери следующий шаг</h3><p>Сохрани интересные направления и возвращайся к ним. В концепции — личные подборки и обновления по навыкам.</p></article>
-      </div>
-    </div></section>
-    <section class="story" id="insight"><div class="story-pin"><div class="story-glow"></div><div class="wrap story-grid">
-      <div><div class="eyebrow"><span class="dot"></span> Измени точку зрения</div><h2>Пока ты листаешь,<br>рынок <span class="serif">движется.</span></h2><p class="story-copy" id="story-copy">Сначала виден отдельный сигнал. Продолжай листать, чтобы увидеть, как складывается история навыка.</p><div class="story-steps" aria-hidden="true"><span class="story-step active"></span><span class="story-step"></span><span class="story-step"></span></div><div class="story-caption" id="story-caption">01 / Замечай сигналы</div></div>
-      <div class="chart-card"><div class="chart-heading"><strong>MLOps / Skill overview</strong><span class="tag">ДЕМОГРАФИК</span></div><div class="chart-stat"><span id="story-number">01</span><small id="story-unit">/ наблюдение</small></div>
-        <svg viewBox="0 0 520 235" role="img" aria-label="Демонстрационная кривая изменения показателя"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9f884" stop-opacity=".18"/><stop offset="1" stop-color="#d9f884" stop-opacity="0"/></linearGradient></defs><path d="M0 35H520M0 95H520M0 155H520M0 215H520" class="grid-line"/><path d="M0 210 C45 210 45 165 95 175 S165 200 205 135 S275 155 320 100 S380 120 420 60 S480 65 520 12 L520 235H0Z" fill="url(#area)" opacity=".7"/><path class="main-curve" pathLength="1000" d="M0 210 C45 210 45 165 95 175 S165 200 205 135 S275 155 320 100 S380 120 420 60 S480 65 520 12"/></svg>
-        <div class="chart-labels"><span>Период 01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>Сейчас</span></div><div class="chart-foot"><span>Иллюстрация интерфейса</span><span>Данные и форма кривой условные ↗</span></div>
-      </div>
-    </div></div></section>
-<section class="section demo-section" id="demo"><div class="wrap">
+      <!-- =========================================================
+           РАБОЧАЯ ПАНЕЛЬ ПРОДУКТА: РОССИЙСКИЙ РЫНОК + ИСТОРИЧЕСКИЙ ДАТАСЕТ
+           ========================================================= -->
+      <section class="workspace-section" id="analytics">
+        <div class="workspace-intro">
+          <div>
+            <h2 class="section-heading">Аналитика профессий</h2>
+            <p class="workspace-sub">Найдите профессию на hh.ru. Посмотрите зарплаты, требования к опыту и навыки в открытых вакансиях.</p>
+          </div>
+
+          <!-- Переключатель правой вкладки исторических данных временно отключён. -->
+        </div>
+
+        <div class="workspace-panel">
+          <!-- Поисковая панель -->
+          <div class="search-bar-wrap">
+            <form class="search-form" id="search">
+              <div class="search-input-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" class="search-input" id="profession-input" name="q" required maxlength="120" placeholder="Например: Python-разработчик, Data Scientist, DevOps-инженер..." autocomplete="off" aria-label="Поиск профессии">
+              </div>
+
+              
+
+              <select class="search-select" id="region-select" name="area" aria-label="Регион">
+                <option value="113" selected>Вся Россия</option>
+                <option value="1">Москва</option>
+                <option value="2">Санкт-Петербург</option>
+                
+              </select>
+
+              <button type="submit" class="search-submit">
+                <span>Анализировать</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </form>
+
+            <div class="quick-chips" id="quick-chips">
+              <span class="quick-chips-label">Популярные запросы:</span>
+              <button type="button" class="chip-btn is-active" data-prof="python">Python-разработчик</button>
+              <button type="button" class="chip-btn" data-prof="frontend">Frontend-разработчик</button>
+              <button type="button" class="chip-btn" data-prof="ds">Data Scientist</button>
+              <button type="button" class="chip-btn" data-prof="devops">DevOps-инженер</button>
+              <button type="button" class="chip-btn" data-prof="pm">Product Manager</button>
+              <button type="button" class="chip-btn" data-prof="analyst">Системный аналитик</button>
+            </div>
+
+            <!-- Контрол года для вкладки «Исторический датасет» -->
+            <!-- Вторая вкладка истории, её ползунок и графики временно отключены. -->
+          </div><p id="search-status" role="status"></p><div id="vacancy-result" class="workbench"></div>
+        </div></section><section class="section demo-section" id="demo"><div class="wrap">
 <div class="eyebrow"><span class="dot"></span> История навыков</div>
 <div class="section-head"><h2>Что говорят<br><span class="serif">данные?</span></h2><p id="sample">Загружаем международную зарплатную выборку…</p></div>
 <div class="workbench"><div class="filters"><label>Навык<select id="skill"></select></label><label>Сравнить с<select id="second"></select></label></div>
 <div id="history-result" aria-live="polite"></div></div>
 <details class="workbench"><summary>Рейтинг навыков по Decay Index</summary><div id="ranking"></div></details>
-</div></section>
-<section class="section" id="vacancies"><div class="wrap"><div class="eyebrow"><span class="dot"></span> Российский рынок · hh.ru</div>
-<div class="section-head"><h2>Кого <span class="serif">ищут?</span></h2><p>Введи профессию или технологию, чтобы посмотреть зарплаты и требования в открытых вакансиях.</p></div>
-<div class="workbench"><form id="search" class="filters"><label>Профессия или навык<input name="q" type="search" required maxlength="120" placeholder="Например, Python"></label>
-<label>Регион<select name="area"><option value="113">Россия</option><option value="1">Москва</option><option value="2">Санкт-Петербург</option></select></label>
-<button class="btn primary">Найти вакансии ↗</button></form><p role="status" id="search-status"></p><div id="vacancy-result"></div></div></div></section>
-    <section class="section" id="pricing"><div class="wrap">
-      <div class="price-intro reveal"><div class="eyebrow"><span class="dot"></span> Пространство для роста</div><h2>Начни с интереса.<br>Продолжай <span class="serif">с планом.</span></h2><p>Выбери свой темп исследования.</p><div class="billing" role="group" aria-label="Период оплаты"><button class="active" data-billing="month" aria-pressed="true">За месяц</button><button data-billing="year" aria-pressed="false">За год <span>−20%</span></button></div></div>
+</div></section><section class="guess" id="guess"><div><small>Игра по зарплатному опросу</small><h2>Выше или ниже?</h2><p id="guess-question">Подбираем наблюдения…</p></div><div><div id="guess-buttons"><button type="button" data-guess="up" disabled>Выше ↑</button><button type="button" data-guess="down" disabled>Ниже ↓</button></div><p id="guess-answer" role="status"></p><button hidden id="guess-next" type="button">Следующая пара →</button></div></section><section class="method" id="how-it-works">
+        <h2 class="section-heading">Как это работает</h2>
 
-      <div class="recommend reveal"><div class="recommend-top"><span>Что тебе интересно?</span><output id="recommended-plan" aria-live="polite">Выбери свой сценарий</output></div><div class="choice-row" role="group" aria-label="Подбор тарифа"><button class="choice" data-need="explore" aria-pressed="false">Просто исследовать</button><button class="choice" data-need="track" aria-pressed="false">Собирать свой стек</button><button class="choice" data-need="reports" aria-pressed="false">Работать с отчётами</button></div><p class="recommend-description" id="recommend-description">Выбор подсветит подходящую карточку в этой концепции тарифов.</p></div>
-      <div class="pricing">
-        <article class="plan reveal"><div class="plan-label">Explorer <span>↗</span></div><p class="plan-summary">Познакомиться с рынком<br>и найти первые ориентиры.</p><div class="price">0 ₽ <small>/ всегда</small></div><div class="billing-note">Свободный старт</div><ul><li>Обзор выбранных навыков</li><li>Базовая зарплатная история</li><li>Источники и пояснения</li><li>Знакомство с аналитикой</li></ul><button class="btn" data-plan="Explorer">Начать исследование <span>↗</span></button></article>
-        <article class="plan featured reveal" style="transition-delay:.08s"><div class="plan-label">Growth <em>БОЛЬШЕ ВОЗМОЖНОСТЕЙ</em></div><p class="plan-summary">Исследовать глубже<br>и следить за своим направлением.</p><div class="price"><span id="growth-price">490</span> ₽ <small>/ месяц</small></div><div class="billing-note" id="growth-note">Пример ежемесячной цены</div><ul><li>Всё из Explorer</li><li>Сравнение навыков</li><li>Личные подборки</li><li>История изменений</li><li>Отчёты по направлениям</li></ul><button class="btn" data-plan="Growth">Выбрать Growth <span>↗</span></button></article>
-        <article class="plan reveal" style="transition-delay:.16s"><div class="plan-label">Pro <span>✳</span></div><p class="plan-summary">Больше контекста<br>для работы с карьерными решениями.</p><div class="price"><span id="pro-price">990</span> ₽ <small>/ месяц</small></div><div class="billing-note" id="pro-note">Пример ежемесячной цены</div><ul><li>Всё из Growth</li><li>Расширенные срезы</li><li>Экспорт отчётов</li><li>Сохранённые исследования</li><li>Настройка наблюдений</li></ul><button class="btn" data-plan="Pro">Выбрать Pro <span>↗</span></button></article>
-      </div><p class="pricing-note">Концепция тарифов. Цены и состав функций приведены для дизайна.<br>Покупки и оформление подписки в этом макете недоступны.</p>
-    </div></section>
-    <section class="wrap faq"><div class="reveal"><div class="eyebrow" style="margin-bottom:23px"><span class="dot"></span> Ещё немного контекста</div><h2>Хорошие<br><span class="serif">вопросы.</span></h2></div><div class="reveal">
-      <details><summary>Что означает Decay Index?</summary><p>Индекс объединяет изменение медианной зарплаты и числа записей с навыком. Чем выше значение, тем сильнее признаки снижения по этой модели.</p></details>
-<details><summary>Почему доля технологии растёт, а индекс показывает снижение?</summary><p>В опросе может стать меньше участников. Тогда доля пользователей технологии вырастет даже при снижении числа упоминаний. В атласе показаны оба числа.</p></details>
-<details><summary>Можно ли применять американский опрос к российским вакансиям?</summary><p>Опрос показывает историю группы разработчиков США. Раздел hh.ru отдельно показывает требования российских работодателей по твоему запросу. Сопоставляй эти источники с учётом страны и периода.</p></details>
-<details><summary>Почему у навыка из вакансии нет индекса?</summary><p>Навык может встретиться в текущей выдаче hh.ru, хотя в исторической таблице для него нет рассчитанного значения. Его упоминания всё равно учитываются.</p></details>
-<details><summary>Где сохраняется моя подборка?</summary><p>Гостевая подборка хранится в браузере. После входа открывается отдельная подборка профиля — она доступна на любом устройстве при входе под тем же логином.</p></details>
-    </div></section>
-  </main>
-  <footer><div class="wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>skill decay / monitor</a><p>© 2026 Skill Decay Monitor</p><a href="#home">Наверх ↑</a></div></footer>
-  <div class="toast" id="interaction-toast" role="status" aria-live="polite"></div>
-  <dialog id="plan-dialog" aria-labelledby="dialog-title"><h3 id="dialog-title">Тариф Growth</h3><p>Так может выглядеть следующий шаг после выбора тарифа. Сейчас перед тобой дизайн-концепт. Ты можешь закрыть окно и продолжить исследовать страницу.</p><button class="btn primary" id="close-dialog">Продолжить просмотр <span>↗</span></button></dialog>
-<script defer src="/static/js/interactions.js"></script><script defer src="/static/js/analytics.js"></script><script defer src="/static/js/profile.js"></script><script defer src="/static/js/atlas.js"></script></body></html>
+        <div class="tabs-wrap">
+          <div class="tabs-row" role="tablist">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="signals">Сбор сигналов</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="modeling">Моделирование распада</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="mapping">Карта ролей</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="forecasting">Прогнозирование</button>
+          </div>
+          <div class="tab-track"></div>
+        </div>
 
+        <div class="method-content">
+          <div class="accordion-list" id="method-accordion">
+            <div class="acc-item is-open">
+              <button type="button" class="acc-trigger" aria-expanded="true">
+                <span class="acc-title">Открытые рыночные сигналы</span>
+                <span class="acc-plus">+</span>
+              </button>
+              <div class="acc-body">Мы собираем и анализируем открытые сигналы: вакансии, требования к ролям, темпы внедрения технологий и исторические данные найма. Эти сигналы показывают, как меняется спрос на конкретные навыки, позволяя выявлять рост, плато или спад.</div>
+            </div>
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false">
+                <span class="acc-title">Граф зависимостей навыков</span>
+                <span class="acc-plus">+</span>
+              </button>
+              <div class="acc-body">Навыки редко устаревают в изоляции. Мы строим граф связей между фреймворками, языками и инфраструктурой, чтобы замечать сдвиги на уровне экосистемы ещё до того, как они затронут ваш стек.</div>
+            </div>
+            <div class="acc-item">
+              <button type="button" class="acc-trigger" aria-expanded="false">
+                <span class="acc-title">Оценка периода полураспада</span>
+                <span class="acc-plus">+</span>
+              </button>
+              <div class="acc-body">Используя анализ выживаемости на исторических когортах найма, мы рассчитываем период полураспада каждой технической компетенции — давая конкретный горизонт для обновления знаний.</div>
+            </div>
+          </div>
+
+          <div class="cube-wrap" id="cube-wrap">
+            <svg class="cube-svg" id="cube-svg" viewBox="0 0 380 380" aria-hidden="true">
+              <rect class="cube-line" x="40" y="40" width="300" height="300" data-order="1"/>
+              <polygon class="cube-line" points="190,65 315,190 190,315 65,190" data-order="1"/>
+              <line class="cube-line" x1="40" y1="40" x2="340" y2="340" data-order="1"/>
+              <line class="cube-line" x1="340" y1="40" x2="40" y2="340" data-order="1"/>
+              <line class="cube-line" x1="190" y1="65" x2="190" y2="315" data-order="1"/>
+              <line class="cube-line" x1="65" y1="190" x2="315" y2="190" data-order="1"/>
+              <rect class="cube-line" x="95" y="95" width="280" height="280" transform="rotate(30 235 235)" data-order="2" style="opacity: 0.45;"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Для кого это -->
+      <section class="audience" id="who-its-for">
+        <h2 class="section-heading">Для кого это</h2>
+        <p class="audience-desc">Для разработчиков, инженеров и технических специалистов, которые хотят понимать, как эволюционируют их навыки — и куда направить фокус дальше. Нажмите на роль, чтобы загрузить её профиль в аналитике выше.</p>
+
+        <div class="audience-list" id="audience-list">
+          <div class="audience-highlight" id="audience-highlight"></div>
+          <button type="button" class="audience-row is-active" data-index="0" data-prof="python">
+            <span class="audience-left">
+              <span class="audience-name">Разработчики</span>
+              <span class="audience-tag">Backend, Frontend и системная инженерия</span>
+            </span>
+            <svg class="audience-tri" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="12 5 21 19 3 19"></polygon>
+            </svg>
+          </button>
+          <button type="button" class="audience-row" data-index="1" data-prof="ds">
+            <span class="audience-left">
+              <span class="audience-name">Специалисты по данным</span>
+              <span class="audience-tag">ML-инженеры, аналитики и Data Science</span>
+            </span>
+            <svg class="audience-tri" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="12 5 21 19 3 19"></polygon>
+            </svg>
+          </button>
+          <button type="button" class="audience-row" data-index="2" data-prof="devops">
+            <span class="audience-left">
+              <span class="audience-name">Инженерные команды</span>
+              <span class="audience-tag">DevOps, матрицы компетенций и планирование обучения</span>
+            </span>
+            <svg class="audience-tri" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="12 5 21 19 3 19"></polygon>
+            </svg>
+          </button>
+          <button type="button" class="audience-row" data-index="3" data-prof="pm">
+            <span class="audience-left">
+              <span class="audience-name">Продуктовые и техлиды</span>
+              <span class="audience-tag">Product Managers, CTO и архитекторы</span>
+            </span>
+            <svg class="audience-tri" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="12 5 21 19 3 19"></polygon>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="closing">
+        <h2 class="closing-title">Видьте, что устаревает.<br>Знайте, что растёт.</h2>
+        <div class="closing-cta">
+          <a href="#analytics" class="btn-pill btn-pill-lg btn-pill-closing">
+            <span>Перейти к аналитике</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="closing-dots" id="closing-dots" role="img" aria-label="Интерактивное поле 120 рыночных сигналов">
+          <canvas id="closing-canvas"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-links">
+        <a href="#top">Главная</a>
+        <a href="#analytics">Аналитика профессий</a>
+        <a href="#how-it-works">Методология</a>
+        <a href="#who-its-for">Для кого</a>
+        <a href="mailto:hello@skilldecay.ru">hello@skilldecay.ru</a>
+      </div>
+      <div class="footer-wordmark" id="footer-wordmark" aria-hidden="true">Монитор Навыков</div>
+    </footer>
+  </div>
+
+<script>
+(function() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // =========================================================
+  // 1. ВХОДНЫЕ АНИМАЦИИ И ПРОКРУТКА
+  // =========================================================
+  const heroLines = document.querySelectorAll('.hero-line');
+  const heroLead = document.querySelector('.hero-lead');
+  const heroCta = document.querySelector('.hero-cta-wrap');
+
+  if (reduced) {
+    heroLines.forEach(el => el.classList.add('is-visible'));
+    if (heroLead) heroLead.classList.add('is-visible');
+    if (heroCta) heroCta.classList.add('is-visible');
+  } else {
+    heroLines.forEach(el => {
+      setTimeout(() => el.classList.add('is-visible'), parseInt(el.dataset.delay || '0', 10));
+    });
+    setTimeout(() => {
+      if (heroLead) heroLead.classList.add('is-visible');
+      if (heroCta) heroCta.classList.add('is-visible');
+    }, 280);
+  }
+
+  const progressEl = document.getElementById('scroll-progress');
+  const headerShell = document.getElementById('header-shell');
+  const heroHaze = document.getElementById('hero-haze');
+  const cubeWrap = document.getElementById('cube-wrap');
+  const footerWordmark = document.getElementById('footer-wordmark');
+  const navAnchors = document.querySelectorAll('.nav-links a[data-section]');
+  const sections = ['top', 'analytics', 'how-it-works', 'who-its-for'].map(id => document.getElementById(id)).filter(Boolean);
+
+  function onScroll() {
+    const scrollY = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, (scrollY / docHeight) * 100) : 0;
+
+    if (progressEl) progressEl.style.width = pct + '%';
+    if (headerShell) headerShell.classList.toggle('is-scrolled', scrollY > 24);
+
+    if (!reduced) {
+      if (heroHaze) heroHaze.style.transform = `translateX(-50%) translateY(${scrollY * 0.16}px)`;
+      if (cubeWrap) {
+        const rect = cubeWrap.getBoundingClientRect();
+        const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        cubeWrap.style.transform = `translateY(${offset * -22}px) rotate(${offset * 10}deg)`;
+      }
+      if (footerWordmark) {
+        const fRect = footerWordmark.getBoundingClientRect();
+        const shift = Math.max(0, Math.min(48, (fRect.top / window.innerHeight) * 48));
+        footerWordmark.style.transform = `translateY(${shift}%)`;
+      }
+    }
+
+    let currentId = 'top';
+    sections.forEach(sec => {
+      if (sec.getBoundingClientRect().top <= 180) currentId = sec.id;
+    });
+    navAnchors.forEach(a => a.classList.toggle('is-current', a.dataset.section === currentId));
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // =========================================================
+  // 2. ДАННЫЕ ПРОФЕССИЙ (РОССИЙСКИЙ РЫНОК + ИСТОРИЧЕСКИЙ ДАТАСЕТ)
+  // =========================================================
+  function selectProfession(key){window.selectLabProfession(key)}
+  const heroFrame = document.getElementById('hero-dot-frame');
+  const heroCanvas = document.getElementById('hero-canvas');
+  const heroTooltip = document.getElementById('hero-tooltip');
+  if (heroFrame && heroCanvas) {
+    const ctx = heroCanvas.getContext('2d');
+    const skills = [
+      'Распределённое кэширование',
+      'PostgreSQL',
+      'Kubernetes',
+      'FastAPI / Asyncio',
+      'PyTorch / LLM',
+      'TypeScript'
+    ];
+    let dots = [], selectedIdx = 64, mouse = { x: -999, y: -999, active: false };
+
+    function initHeroDots() {
+      const w = heroFrame.clientWidth, h = heroFrame.clientHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      heroCanvas.width = w * dpr; heroCanvas.height = h * dpr;
+      heroCanvas.style.width = w + 'px'; heroCanvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dots = [];
+      for (let i = 0; i < 64; i++) {
+        const bx = 22 + Math.random() * (w - 44), by = 22 + Math.random() * (h - 44);
+        dots.push({ bx, by, x: bx, y: by, r: 1.6 + Math.random() * 1.4, label: skills[i % skills.length] });
+      }
+      dots.push({ bx: w * 0.44, by: h * 0.56, x: w * 0.44, y: h * 0.56, r: 6.2, label: skills[0] });
+    }
+
+    function drawHeroDots() {
+      const w = heroFrame.clientWidth, h = heroFrame.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      if (mouse.active && !reduced) {
+        dots.forEach(d => {
+          const dist = Math.hypot(d.x - mouse.x, d.y - mouse.y);
+          if (dist < 95) {
+            ctx.save(); ctx.strokeStyle = '#872745'; ctx.globalAlpha = (1 - dist / 95) * 0.25; ctx.lineWidth = 0.8;
+            ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(d.x, d.y); ctx.stroke(); ctx.restore();
+          }
+        });
+      }
+      dots.forEach((d, idx) => {
+        if (!reduced && mouse.active) {
+          const dx = d.bx - mouse.x, dy = d.by - mouse.y, dist = Math.hypot(dx, dy);
+          if (dist < 85 && dist > 1) {
+            const push = (1 - dist / 85) * 8;
+            d.x += ((d.bx + (dx / dist) * push) - d.x) * 0.14;
+            d.y += ((d.by + (dy / dist) * push) - d.y) * 0.14;
+          } else { d.x += (d.bx - d.x) * 0.1; d.y += (d.by - d.y) * 0.1; }
+        } else { d.x += (d.bx - d.x) * 0.08; d.y += (d.by - d.y) * 0.08; }
+
+        if (idx === selectedIdx) {
+          ctx.save(); ctx.globalAlpha = 0.22; ctx.fillStyle = '#7d223e'; ctx.beginPath(); ctx.arc(d.x, d.y, 13, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+          ctx.save(); ctx.fillStyle = '#7d223e'; ctx.beginPath(); ctx.arc(d.x, d.y, 6.2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        } else {
+          ctx.save(); ctx.globalAlpha = 0.78; ctx.fillStyle = '#9e2d4e'; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+      });
+      requestAnimationFrame(drawHeroDots);
+    }
+
+    initHeroDots();
+    requestAnimationFrame(drawHeroDots);
+    heroFrame.addEventListener('mousemove', e => { const r = heroFrame.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.active = true; });
+    heroFrame.addEventListener('mouseleave', () => { mouse.active = false; });
+    heroFrame.addEventListener('click', e => {
+      const r = heroFrame.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+      let closest = selectedIdx, minD = Infinity;
+      dots.forEach((d, i) => { const dist = Math.hypot(d.x - mx, d.y - my); if (dist < minD) { minD = dist; closest = i; } });
+      selectedIdx = closest;
+      heroTooltip.innerHTML = '<strong>Выбранный узел:</strong> ' + dots[selectedIdx].label;
+    });
+    window.addEventListener('resize', initHeroDots);
+  }
+
+  const closeBox = document.getElementById('closing-dots');
+  const closeCanvas = document.getElementById('closing-canvas');
+  if (closeBox && closeCanvas) {
+    const cctx = closeCanvas.getContext('2d');
+    let cDots = [], cMouse = { x: -999, y: -999, active: false };
+    function initClose() {
+      const w = closeBox.clientWidth, h = closeBox.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      closeCanvas.width = w * dpr; closeCanvas.height = h * dpr;
+      closeCanvas.style.width = w + 'px'; closeCanvas.style.height = h + 'px';
+      cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cDots = [];
+      for (let i = 0; i < 120; i++) {
+        const bx = 12 + Math.pow(Math.random(), 0.55) * (w - 24), by = 12 + Math.random() * (h - 24);
+        cDots.push({ bx, by, x: bx, y: by, r: 1.1 + Math.random() * 1.8 });
+      }
+    }
+    function drawClose() {
+      cctx.clearRect(0, 0, closeBox.clientWidth, closeBox.clientHeight);
+      cDots.forEach(d => {
+        if (cMouse.active && !reduced) {
+          const dx = d.bx - cMouse.x, dy = d.by - cMouse.y, dist = Math.hypot(dx, dy);
+          if (dist < 100 && dist > 1) {
+            const p = (1 - dist / 100) * 14;
+            d.x += ((d.bx + (dx / dist) * p) - d.x) * 0.15; d.y += ((d.by + (dy / dist) * p) - d.y) * 0.15;
+          } else { d.x += (d.bx - d.x) * 0.09; d.y += (d.by - d.y) * 0.09; }
+        } else { d.x += (d.bx - d.x) * 0.09; d.y += (d.by - d.y) * 0.09; }
+        cctx.save(); cctx.globalAlpha = 0.78; cctx.fillStyle = '#8d2544'; cctx.beginPath(); cctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); cctx.fill(); cctx.restore();
+      });
+      requestAnimationFrame(drawClose);
+    }
+    initClose(); requestAnimationFrame(drawClose);
+    closeBox.addEventListener('mousemove', e => { const r = closeBox.getBoundingClientRect(); cMouse.x = e.clientX - r.left; cMouse.y = e.clientY - r.top; cMouse.active = true; });
+    closeBox.addEventListener('mouseleave', () => { cMouse.active = false; });
+    window.addEventListener('resize', initClose);
+  }
+
+  // =========================================================
+  // 5. МЕТОДОЛОГИЯ (ВКЛАДКИ + АККОРДЕОН) И «ДЛЯ КОГО»
+  // =========================================================
+  const tabContent = {
+    signals: [
+      { title: 'Открытые рыночные сигналы', body: 'Мы собираем и анализируем открытые сигналы: вакансии hh.ru, требования к ролям, темпы внедрения технологий и исторические данные найма.' },
+      { title: 'Граф зависимостей навыков', body: 'Навыки редко устаревают в изоляции. Мы строим граф связей между фреймворками, языками и инфраструктурой, чтобы замечать сдвиги заранее.' },
+      { title: 'Оценка периода полураспада', body: 'Используя анализ выживаемости на исторических когортах найма, мы рассчитываем период полураспада каждой технической компетенции.' }
+    ],
+    modeling: [
+      { title: 'Кривые выживаемости технологий', body: 'Каждая технология проходит через пик, плато и замещение. Мы строим математические кривые распада для более чем 1 400 навыков.' },
+      { title: 'Индекс свежести профиля', body: 'Взвешенная метрика, показывающая, какая доля вашего текущего стека остаётся востребованной в новых вакансиях.' },
+      { title: 'Коррекция на сезонность', body: 'Модель отделяет краткосрочный хайп от устойчивого структурного роста, фильтруя рыночный шум.' }
+    ],
+    mapping: [
+      { title: 'Профили реальных ролей', body: 'Сопоставляем наборы навыков с эталонными требованиями к ролям Backend, Frontend, ML, DevOps и Product.' },
+      { title: 'Точки пересечения и переходы', body: 'Находите смежные роли, куда можно перейти с минимальными затратами времени, опираясь на стабильные компетенции.' },
+      { title: 'Сравнение с рынком', body: 'Определите, какие 2–3 навыка дадут максимальный прирост к доходу и устойчивости карьеры.' }
+    ],
+    forecasting: [
+      { title: 'Горизонт 12–36 месяцев', body: 'Прогнозируем траекторию спроса на навыки на ближайшие 1–3 года на основе темпов миграции кодовых баз.' },
+      { title: 'Ранние предупреждения', body: 'Показываем, когда ключевой инструмент переходит в фазу замедления спроса.' },
+      { title: 'Приоритеты обучения', body: 'Выделяем технологии с высоким вкладом в зарплату и долгим периодом полураспада.' }
+    ]
+  };
+
+  const accordionEl = document.getElementById('method-accordion');
+  const cubeSvg = document.getElementById('cube-svg');
+  const tabAngles = { signals: 0, modeling: 18, mapping: 36, forecasting: 54 };
+
+  function bindAccordion() {
+    accordionEl.querySelectorAll('.acc-trigger').forEach(tr => {
+      tr.addEventListener('click', () => {
+        const item = tr.closest('.acc-item');
+        const open = item.classList.contains('is-open');
+        item.classList.toggle('is-open', !open);
+        tr.setAttribute('aria-expanded', String(!open));
+      });
+    });
+  }
+  bindAccordion();
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('is-active', 'is-drawn'); b.setAttribute('aria-selected', 'false'); });
+      btn.classList.add('is-active', 'is-drawn');
+      btn.setAttribute('aria-selected', 'true');
+      if (cubeSvg && !reduced) cubeSvg.style.transform = `rotate(${tabAngles[key] || 0}deg)`;
+      const items = tabContent[key];
+      if (items) {
+        accordionEl.innerHTML = items.map((it, i) => `
+          <div class="acc-item ${i === 0 ? 'is-open' : ''}">
+            <button type="button" class="acc-trigger" aria-expanded="${i === 0}">
+              <span class="acc-title">${it.title}</span><span class="acc-plus">+</span>
+            </button>
+            <div class="acc-body">${it.body}</div>
+          </div>
+        `).join('');
+        bindAccordion();
+      }
+    });
+  });
+
+  // Аудитория -> загрузка профессии в аналитику
+  const audienceRows = document.querySelectorAll('.audience-row');
+  const highlight = document.getElementById('audience-highlight');
+  const moveHighlight = (i) => { if (highlight) highlight.style.transform = `translateY(${i * 77}px)`; };
+
+  audienceRows.forEach(row => {
+    const idx = parseInt(row.dataset.index || '0', 10);
+    row.addEventListener('mouseenter', () => moveHighlight(idx));
+    row.addEventListener('click', () => {
+      audienceRows.forEach(r => r.classList.remove('is-active'));
+      row.classList.add('is-active');
+      moveHighlight(idx);
+      selectProfession(row.dataset.prof);
+      document.getElementById('analytics').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // IntersectionObserver
+  const cubeLines = document.querySelectorAll('.cube-line');
+  cubeLines.forEach(l => {
+    if (typeof l.getTotalLength === 'function') {
+      const len = l.getTotalLength();
+      l.style.strokeDasharray = len;
+      if (!reduced) l.style.strokeDashoffset = len;
+    }
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      if (el.classList.contains('essay-block')) { el.classList.add('is-visible'); observer.unobserve(el); }
+      if (el.id === 'how-it-works') {
+        const activeTab = el.querySelector('.tab-btn.is-active');
+        if (activeTab) activeTab.classList.add('is-drawn');
+        cubeLines.forEach(l => setTimeout(() => { l.style.strokeDashoffset = '0'; }, l.dataset.order === '2' ? 320 : 0));
+        observer.unobserve(el);
+      }
+      if (el.id === 'who-its-for') {
+        audienceRows.forEach((r, i) => setTimeout(() => r.classList.add('is-visible'), i * 80));
+        setTimeout(() => { if (highlight) highlight.classList.add('is-visible'); }, 200);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.essay-block').forEach(b => observer.observe(b));
+  ['how-it-works', 'who-its-for'].forEach(id => { const t = document.getElementById(id); if (t) observer.observe(t); });
+})();
+</script>
+<!-- Контроллер второй вкладки workspace.js временно отключён. --><script defer src="/static/js/analytics.js"></script><script defer src="/static/js/guess.js"></script></body>
+</html>

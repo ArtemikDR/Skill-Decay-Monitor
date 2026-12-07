@@ -1,0 +1,137 @@
+{
+  "model": "ONE CatBoostRegressor",
+  "training": "2024 -> 2025",
+  "testing": "2025 -> 2026",
+  "training_samples": 102,
+  "testing_samples": 100,
+  "calibration_shift_log": 5.551115123125783e-17,
+  "catboost": {
+    "n": 100,
+    "accuracy": 0.45,
+    "balanced_accuracy": 0.4636363636363636,
+    "macro_f1": 0.3420910075839654,
+    "growth_mae_pp": 18.004853523301637,
+    "declining_recall": 0.0,
+    "actual_counts": {
+      "STABLE": 55,
+      "DECLINING": 25,
+      "RISING": 20
+    },
+    "predicted_counts": {
+      "STABLE": 49,
+      "RISING": 51
+    },
+    "confusion_matrix": [
+      [
+        0,
+        20,
+        5
+      ],
+      [
+        0,
+        27,
+        28
+      ],
+      [
+        0,
+        2,
+        18
+      ]
+    ],
+    "confusion_labels": [
+      "DECLINING",
+      "STABLE",
+      "RISING"
+    ]
+  },
+  "baseline_no_change": {
+    "n": 100,
+    "accuracy": 0.55,
+    "balanced_accuracy": 0.3333333333333333,
+    "macro_f1": 0.23655913978494625,
+    "growth_mae_pp": 11.972594490769891,
+    "declining_recall": 0.0,
+    "actual_counts": {
+      "STABLE": 55,
+      "DECLINING": 25,
+      "RISING": 20
+    },
+    "predicted_counts": {
+      "STABLE": 100
+    },
+    "confusion_matrix": [
+      [
+        0,
+        25,
+        0
+      ],
+      [
+        0,
+        55,
+        0
+      ],
+      [
+        0,
+        20,
+        0
+      ]
+    ],
+    "confusion_labels": [
+      "DECLINING",
+      "STABLE",
+      "RISING"
+    ]
+  },
+  "baseline_last_growth": {
+    "n": 100,
+    "accuracy": 0.3,
+    "balanced_accuracy": 0.3375757575757576,
+    "macro_f1": 0.24786324786324787,
+    "growth_mae_pp": 25.76742281232447,
+    "declining_recall": 0.04,
+    "actual_counts": {
+      "STABLE": 55,
+      "DECLINING": 25,
+      "RISING": 20
+    },
+    "predicted_counts": {
+      "RISING": 64,
+      "STABLE": 35,
+      "DECLINING": 1
+    },
+    "confusion_matrix": [
+      [
+        1,
+        14,
+        10
+      ],
+      [
+        0,
+        15,
+        40
+      ],
+      [
+        0,
+        6,
+        14
+      ]
+    ],
+    "confusion_labels": [
+      "DECLINING",
+      "STABLE",
+      "RISING"
+    ]
+  },
+  "audit": {
+    "review_rows": 1,
+    "all_rising_checked": 51
+  },
+  "limitations": [
+    "One year-to-year training transition.",
+    "Calibration uses 2024-2025 OOF only.",
+    "2026 targets are excluded from fitting.",
+    "2026 has been used in prior diagnostics.",
+    "Audit flags do not overwrite predictions.",
+    "Survey year comparability is not guaranteed."
+  ]
+}

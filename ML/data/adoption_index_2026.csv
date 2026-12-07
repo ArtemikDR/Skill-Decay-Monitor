@@ -1,0 +1,117 @@
+﻿category,skill,adoption_share_pct,adoption_index
+Databases,SQLite,42.87,96.77
+Databases,MySQL,35.73,93.55
+Databases,PostgreSQL,58.92,100.0
+Databases,Oracle,9.56,74.19
+Databases,Cloud Firestore,4.91,51.61
+Databases,Supabase,7.87,67.74
+Databases,MongoDB,19.38,80.65
+Databases,Redis,28.81,90.32
+Databases,Microsoft SQL Server,27.59,87.1
+Databases,MariaDB,20.64,83.87
+Databases,Cassandra,2.53,19.35
+Databases,Valkey,5.09,58.06
+Databases,Amazon Redshift,2.26,12.9
+Databases,H2,4.76,48.39
+Databases,Microsoft Access,4.08,32.26
+Databases,DuckDB,5.82,61.29
+Databases,Dynamodb,9.42,70.97
+Databases,Databricks SQL,4.3,38.71
+Databases,Elasticsearch,15.05,77.42
+Databases,BigQuery,6.83,64.52
+Databases,Neo4J,2.8,22.58
+Databases,InfluxDB,3.64,29.03
+Databases,"Other, please specify",4.93,54.84
+Databases,Clickhouse,3.61,25.81
+Databases,Cosmos DB,4.33,41.94
+Databases,IBM DB2,2.27,16.13
+Databases,Snowflake,4.56,45.16
+Databases,Firebase Realtime Database,4.25,35.48
+Databases,Pocketbase,1.08,9.68
+Databases,Cockroachdb,0.99,6.45
+Databases,Datomic,0.54,3.23
+Languages,Java,27.89,87.76
+Languages,HTML/CSS,58.97,95.92
+Languages,Kotlin,10.95,71.43
+Languages,SQL,59.16,97.96
+Languages,C++,24.6,81.63
+Languages,Bash/Shell (all shells),51.93,91.84
+Languages,Python,58.76,93.88
+Languages,TypeScript,44.3,89.8
+Languages,PowerShell,24.94,83.67
+Languages,Groovy,3.89,46.94
+Languages,Julia,1.51,20.41
+Languages,JavaScript,62.78,100.0
+Languages,C#,27.42,85.71
+Languages,Go,16.72,73.47
+Languages,Lisp,2.64,36.73
+Languages,Rust,18.24,77.55
+Languages,MicroPython,2.76,38.78
+Languages,R,4.59,57.14
+Languages,C,22.05,79.59
+Languages,MATLAB,3.68,42.86
+Languages,Assembly,7.32,67.35
+Languages,VBA,3.96,48.98
+Languages,Delphi,1.91,26.53
+Languages,Visual Basic (.Net),4.0,51.02
+Languages,Lua,9.53,69.39
+Languages,Fortran,1.72,24.49
+Languages,PHP,17.88,75.51
+Languages,Perl,3.86,44.9
+Languages,Nix,4.47,55.1
+Languages,Ruby,5.91,61.22
+Languages,OCaml,1.19,10.2
+Languages,Scala,2.22,28.57
+Languages,Swift,5.94,65.31
+Languages,Objective-C,2.56,32.65
+Languages,GDScript,4.1,53.06
+Languages,Dart,4.98,59.18
+Languages,Zig,2.86,40.82
+Languages,Haskell,2.33,30.61
+Languages,Gleam,1.26,16.33
+Languages,Elixir,2.63,34.69
+Languages,Solidity,0.85,4.08
+Languages,"Other, please specify",5.92,63.27
+Languages,Ada,1.24,13.27
+Languages,Clojure,1.34,18.37
+Languages,Erlang,1.57,22.45
+Languages,Mojo,0.59,2.04
+Languages,F#,1.24,13.27
+Languages,COBOL,1.08,8.16
+Languages,Prolog,0.93,6.12
+Web,React,42.81,97.22
+Web,jQuery,20.37,88.89
+Web,Node.js,47.9,100.0
+Web,Next.js,21.26,94.44
+Web,SvelteKit,5.78,38.89
+Web,Svelte,8.05,61.11
+Web,Deno,4.18,30.56
+Web,FastAPI,19.11,86.11
+Web,Express,16.11,77.78
+Web,Django,11.65,63.89
+Web,WordPress,13.71,72.22
+Web,ASP.NET Core,20.54,91.67
+Web,Blazor,6.95,52.78
+Web,ASP.NET,14.34,75.0
+Web,Flask,12.9,66.67
+Web,htmx,5.57,36.11
+Web,AngularJS,6.15,47.22
+Web,Vue,17.81,83.33
+Web,Spring Boot,13.2,69.44
+Web,Angular,16.49,80.56
+Web,Laravel,7.88,58.33
+Web,Axum,3.73,25.0
+Web,Symfony,4.13,27.78
+Web,"Other, please specify",7.29,55.56
+Web,Remix,1.78,8.33
+Web,Nuxt.js,4.56,33.33
+Web,Hono,2.86,19.44
+Web,Astro,6.37,50.0
+Web,Phoenix,2.63,16.67
+Web,NestJS,6.03,44.44
+Web,Preact,1.94,11.11
+Web,Fastify,3.57,22.22
+Web,Koa,0.92,2.78
+Web,SolidJS,1.56,5.56
+Web,Ruby on Rails,5.86,41.67
+Web,Drupal,2.07,13.89

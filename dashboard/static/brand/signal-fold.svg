@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Skill Decay Monitor</title>
+  <rect width="64" height="64" rx="17" fill="#651636"/>
+  <path d="M11 38 29 16h20L31 38Z" fill="#fff1db"/>
+  <path d="m29 48 16-20 9 1-15 19Z" fill="#ff9a9f"/>
+  <path d="m11 38 9 10h19l-8-10Z" fill="#df5878"/>
+</svg>

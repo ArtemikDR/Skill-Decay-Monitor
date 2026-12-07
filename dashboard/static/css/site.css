@@ -11,10 +11,7 @@
     nav { position:sticky; top:0; z-index:40; background:#f6f5f0ed; backdrop-filter:blur(18px); border-bottom:1px solid var(--line); }
     .nav-inner { height:88px; display:flex; justify-content:space-between; align-items:center; gap:28px; }
     .brand { display:flex; align-items:center; gap:11px; font-size:17px; font-weight:650; letter-spacing:-.6px; }
-    .brand-mark { display:flex; gap:3px; align-items:center; height:29px; transform:rotate(-15deg); }
-    .brand-mark i { width:6px; height:16px; display:block; border-radius:4px; background:var(--blue); }
-    .brand-mark i:nth-child(2) { height:29px; }
-    .brand-mark i:nth-child(3) { height:22px; }
+    .brand-symbol { display:block; flex:none; width:clamp(31px,3.4vw,46px); height:auto; }
     .nav-links { display:flex; gap:30px; align-items:center; font-size:13px; }
     .nav-links a { color:#65685f; transition:color .2s; }
     .nav-links a:hover { color:var(--blue); }

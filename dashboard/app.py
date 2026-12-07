@@ -1,18 +1,25 @@
 import pandas as pd
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_file
 
-from dashboard.services.data import history_catalog
+from dashboard.profile import profile
+from dashboard.services.data import ROOT, history_catalog
 from dashboard.services.survey import survey_catalog
 from src.analytics.hh_analyzer import HHAnalyzer
 from src.parsers.hh_api_client import HHApiClient
 
 app = Flask(__name__, static_folder="static")
+app.register_blueprint(profile)
 client = HHApiClient()
 
 
 @app.get("/")
 def home():
     return app.send_static_file("index.html")
+
+
+@app.get("/api/vacancy-evidence")
+def vacancy_evidence():
+    return send_file(ROOT / 'data/results/vacancy_evidence.json', mimetype='application/json')
 
 
 @app.get("/api/history")

@@ -23,6 +23,7 @@ def prepare():
     token = request.cookies.get(COOKIE, "")
     g.token = token if re.fullmatch(r"[A-Za-z0-9_-]{43}", token) else secrets.token_urlsafe(32)
     if request.method == "POST":
+        request.max_content_length = 8192
         supplied = request.headers.get("X-CSRF-Token", "")
         if not re.fullmatch(r"[a-f0-9]{64}", supplied) or not compare_digest(supplied, digest("csrf:" + g.token)):
             return jsonify(error="Обновите страницу и повторите действие."), 403
@@ -33,6 +34,11 @@ def prepare():
         SELECT u.id, u.login, u.role FROM users u JOIN sessions s ON u.id=s.user_id
         WHERE s.token_hash=? AND s.expires>?
     """, (digest(g.token), int(time()))).fetchone()
+
+
+@profile.errorhandler(413)
+def payload_too_large(_error):
+    return jsonify(error="Слишком большой запрос."), 413
 
 
 @profile.teardown_request

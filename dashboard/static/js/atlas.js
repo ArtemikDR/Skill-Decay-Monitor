@@ -7,6 +7,7 @@
   let selected;
   let featured = 0;
   function showPulse() {
+    if (!byId('pulse-name')) return;
     const item = items[featured];
     byId('pulse-category').textContent = item.category;
     byId('pulse-name').textContent = item.skill;
@@ -30,7 +31,8 @@
     pin.disabled = !selected || !skillProfile.available();
     if (!selected) { panel.append(el('p','Ничего не найдено. Попробуй другой запрос.')); return; }
     panel.append(el('small',selected.category),el('h3',selected.skill),
-      readings([['Decay Index',fmt(selected.index)],['Статус модели',labels[selected.status]]]),
+      readings([['Индекс снижения',fmt(selected.index)],['Динамика в опросе',({RISING:'Рост',STABLE:'В пределах порога',DECLINING:'Снижение'})[selected.status] || 'Недостаточно данных']]),
+      el('p',selected.signal_annual_pct == null ? selected.status_note : 'Среднегодовое изменение по модели: '+fmt(selected.signal_annual_pct)+' %. Доля пользователей за весь период: '+fmt(selected.share_change_pct)+' %, медианная зарплата: '+fmt(selected.salary_change_pct)+' %. '+selected.status_note),
       table(['Год','Упоминания','Ответили','Доля','Медиана, USD','Указали зарплату'],
         selected.years.map(y=>[y.year,fmt(y.mentions),fmt(y.answered),fmt(y.share*100)+'%',fmt(y.salary),fmt(y.paid)])));
     pin.textContent = skillProfile.selection().includes(selected.key) ? 'Убрать из подборки' : 'Сохранить навык';
@@ -67,14 +69,14 @@
   };
   list.onchange = showSelection;
   search.oninput = () => filterList(list.value);
-  byId('next-pulse').onclick = () => {if(items.length){featured=(featured+1)%items.length;showPulse();}};
+  if (byId('next-pulse')) byId('next-pulse').onclick = () => {if(items.length){featured=(featured+1)%items.length;showPulse();}};
   fetchData('/api/survey').then(data=>{
     items=data.sort((a,b)=>a.skill.localeCompare(b.skill));
     featured=Math.max(0,items.findIndex(item=>item.skill==='Supabase'));
     filterList(items[featured].key);showPulse();showPins();
   }).catch(err=>{
     byId('survey-detail').textContent=err.message;
-    byId('pulse-name').textContent='Нет данных';
+    if (byId('pulse-name')) byId('pulse-name').textContent='Нет данных';
     byId('pins').textContent='Не удалось загрузить каталог. Обнови страницу.';
   });
 })();

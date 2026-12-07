@@ -55,6 +55,16 @@ Skill Decay Monitor
 Для Docker из корня проекта:
 
     docker build -t skill-decay .
-    docker run --rm -p 127.0.0.1:8000:8000 -e HH_ACCESS_TOKEN -e USER_AGENT_EMAIL skill-decay
+    docker run --rm -v sdm-profiles:/var/lib/skill-decay -p 127.0.0.1:8000:8000 -e HH_ACCESS_TOKEN -e USER_AGENT_EMAIL skill-decay
 
 Контейнер включает исторический датасет и таблицу индексов. Одного процесса Waitress достаточно для общего кэша и ограничения одновременных запросов hh.ru. Страница и ресурсы лежат в dashboard/static, маршруты — в dashboard/app.py, подготовка данных — в dashboard/services.
+
+## Профили и подборки
+
+Профили хранятся в SQLite. В Windows каталог по умолчанию — %LOCALAPPDATA%/SkillDecayMonitor. На хостинге задайте SDM_PROFILE_DIR на постоянном диске. Для Docker используйте именованный том из команды выше. При HTTPS за обратным прокси задайте SDM_HTTPS=1. Назначение роли разработчика выполняется владельцем сервера из его терминала.
+
+В Windows из корня проекта команда python -m scripts.developer_account copy копирует пароль существующего GrandInquisitor в буфер обмена текущего пользователя. Для новой установки команда python -m scripts.developer_account create создаёт локальную учётную запись разработчика.
+
+## Проверка индексов
+
+[Динамика навыков в опросе Stack Overflow](docs/survey-trend.md) и [спрос и зарплаты в архиве российских вакансий](docs/vacancy-evidence.md) описывают разные выборки. В отчётах приведены расчёты, проверки на последующих периодах, ограничения и команды для воспроизведения.

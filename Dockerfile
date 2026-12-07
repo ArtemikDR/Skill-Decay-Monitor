@@ -6,7 +6,11 @@ COPY src src
 COPY dashboard dashboard
 COPY data data
 COPY serve.py .
+COPY scripts/developer_account.py scripts/developer_account.py
 ENV HOST=0.0.0.0 PORT=8000
 EXPOSE 8000
+ENV SDM_PROFILE_DIR=/var/lib/skill-decay
+RUN mkdir -p /var/lib/skill-decay && chown 65534:65534 /var/lib/skill-decay
+VOLUME ["/var/lib/skill-decay"]
 USER 65534
 CMD ["python", "serve.py"]

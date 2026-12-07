@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#651636"><link rel="icon" type="image/svg+xml" href="/static/brand/signal-fold.svg">
+  <title>Skill Decay Monitor — следующий шаг в твоей карьере</title>
+<link rel="stylesheet" href="/static/css/site.css"><link rel="stylesheet" href="/static/css/analytics.css">
+<link rel="stylesheet" href="/static/css/atlas.css"><link rel="stylesheet" href="/static/css/profile.css"></head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <nav aria-label="Основная навигация"><div class="wrap nav-inner">
+    <a class="brand" href="#home" aria-label="Skill Decay Monitor — наверх"><img class="brand-symbol" src="/static/brand/signal-fold.svg" width="42" height="42" alt="">skill decay<span style="color:var(--muted);font-weight:400">/ monitor</span></a>
+    <div class="nav-links"><a href="#vacancies">Вакансии</a><a href="#observatory">Атлас технологий</a><a href="#notebook">Моя подборка</a></div>
+    <a class="btn small" href="#account"><span id="profile-nav">Профиль</span> <span aria-hidden="true">↗</span></a>
+  </div></nav>
+  <main>
+    <section class="hero" id="home"><div class="wrap">
+      <div class="eyebrow"><span class="dot"></span> Аналитика технических навыков</div>
+      <div class="hero-grid">
+        <div>
+          <h1>Навыки<br>в <span class="serif">движении.</span></h1>
+          <p class="hero-copy">Технологии меняются. Разберись, какие навыки развивать дальше — и собери свою траекторию роста.</p>
+          <div class="hero-actions"><a href="#demo" class="btn primary">Исследовать навыки <span class="arrow">↗</span></a><a class="btn" href="#observatory">Открыть атлас <span>↓</span></a></div>
+          <p class="hero-note">История навыков по годам и открытые вакансии hh.ru</p>
+        </div>
+        <div class="pulse" aria-label="Динамика выбранной технологии">
+<div class="pulse-head"><span>Обсерватория навыков</span><span>2023 — 2025</span></div>
+<div class="pulse-body"><p id="pulse-category">Stack Overflow</p><h2 id="pulse-name">Supabase</h2><div id="pulse-bars" class="pulse-bars"></div></div>
+<div class="pulse-foot"><span>Доля участников опроса</span><button type="button" id="next-pulse" aria-label="Следующая технология">→</button></div>
+</div>
+      </div>
+      <div class="hero-bottom"><p>ДЛЯ ТЕХ, КТО ПРОДОЛЖАЕТ РАСТИ</p><div class="categories"><span>Разработчики</span><span>Data & AI</span><span>Карьерный переход</span></div><a class="scroll-hint" href="#vacancy-study">Архив вакансий <span>↓</span></a></div>
+    </div></section>
+    <section id="observatory" class="section observatory"><div class="wrap">
+<div class="eyebrow"><span class="dot"></span> Stack Overflow Developer Survey</div>
+<div class="section-head"><h2>Атлас <span class="serif">технологий.</span></h2><p>Профессиональные разработчики США, 2023–2025. Выбери технологию и проследи, как менялись её доля и зарплаты участников.</p></div>
+<div class="atlas"><div class="atlas-controls"><label for="survey-filter">Найти технологию</label><input id="survey-filter" type="search" placeholder="Python, Rust, Supabase…"><label for="survey-list">Технологии</label><select id="survey-list" size="6"></select></div>
+<div class="atlas-detail"><div id="survey-detail" aria-live="polite">Загружаем данные опроса…</div><button id="pin-skill" class="btn" disabled>Сохранить навык</button></div></div>
+<p class="credit">Источник: Stack Overflow Annual Developer Survey, Stack Exchange Inc. · ODbL 1.0 / DbCL 1.0.</p></div></section>
+<section class="section" id="vacancy-study"><div class="wrap">
+<div class="eyebrow"><span class="dot"></span> Россия · архив hh.ru</div>
+<div class="section-head"><h2>Навыки в <span class="serif">вакансиях.</span></h2><p>Как менялись требования работодателей в архиве вакансий по ИИ. Два трёхмесячных периода по дате последнего обнаружения объявления.</p></div>
+<div class="workbench"><div class="filters"><label>Навык из архива<select id="archive-skill"></select></label></div>
+<div id="archive-detail" aria-live="polite">Загружаем результаты исследования…</div>
+<details><summary>Как читать результат?</summary><p>Спрос оцениваем по доле объявлений с навыком среди вакансий с заполненными тегами. Зарплату сравниваем с общей медианой той же выборки в каждом периоде. Вес спроса — 75%, зарплаты — 25%. Даты относятся к архиву 2023–2024 годов. Валюта в исходнике не указана. Для вывода о направлении нужны заметный общий сдвиг и достаточно ясное изменение доли.</p></details></div></div></section>
+<section id="notebook" class="section notebook"><div class="wrap"><div class="eyebrow"><span class="dot"></span> Моя подборка</div><div class="section-head"><h2>Мои <span class="serif">навыки.</span></h2><p id="notebook-summary">Гостевая подборка сохраняется в этом браузере.</p></div>
+<div class="account-card" id="account">
+  <span class="account-avatar" id="account-initial" aria-hidden="true">○</span>
+  <div class="account-id"><small id="account-kind">На этом устройстве</small><strong id="account-title">Гостевой профиль</strong><p id="account-intro">Войди, чтобы открывать свою подборку с разных устройств.</p></div>
+  <div class="account-tools"><button type="button" class="btn" id="account-open" disabled>Войти или создать профиль</button><button type="button" class="btn account-secondary" id="account-logout" hidden>Выйти</button><button type="button" class="btn account-secondary" id="account-retry" hidden>Повторить загрузку</button></div>
+  <form id="profile-form" class="account-form" hidden><fieldset>
+    <div class="account-fields">
+      <label>Логин<input type="text" id="account-login" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required></label>
+      <label>Пароль<input type="password" id="account-password" autocomplete="current-password" maxlength="128" required></label>
+    </div>
+    <p class="account-help" id="account-help"></p><div class="actions">
+      <button class="btn" type="submit" id="account-submit">Войти</button><button type="button" class="btn account-secondary" id="account-switch">Создать новый профиль</button><button type="button" class="account-link" id="account-cancel">Отмена</button>
+    </div>
+  </fieldset></form>
+  <p id="account-message" class="account-message" role="status"></p>
+</div>
+<div id="pins" class="pin-list" aria-live="polite"></div></div></section>
+<section class="focus-section" id="focus"><div class="wrap">
+      <div class="focus-layout">
+        <div class="reveal">
+          <div class="eyebrow section-kicker"><span class="dot"></span> Начни с себя</div>
+          <h2>Куда ты хочешь<br><span class="serif">двигаться?</span></h2>
+          <div class="focus-controls">
+            <span class="control-label">01 / Выбери свою цель</span>
+            <div class="choice-row" role="group" aria-label="Твоя цель">
+              <button class="choice" data-goal="start" aria-pressed="true">Первая работа</button>
+              <button class="choice" data-goal="grow" aria-pressed="false">Развитие в профессии</button>
+              <button class="choice" data-goal="switch" aria-pressed="false">Смена направления</button>
+            </div>
+            <span class="control-label">02 / Отметь навыки, которые тебе интересны</span>
+            <div class="choice-row" role="group" aria-label="Интересные навыки">
+              <button class="choice skill-chip" data-focus-skill="Python" aria-pressed="true">Python +</button>
+              <button class="choice skill-chip" data-focus-skill="SQL" aria-pressed="true">SQL +</button>
+              <button class="choice skill-chip" data-focus-skill="MLOps" aria-pressed="false">MLOps +</button>
+              <button class="choice skill-chip" data-focus-skill="Computer Vision" aria-pressed="false">Computer Vision +</button>
+              <button class="choice skill-chip" data-focus-skill="Docker" aria-pressed="false">Docker +</button>
+              <button class="choice skill-chip" data-focus-skill="Power BI" aria-pressed="false">Power BI +</button>
+            </div>
+            <label class="control-label range-label" for="weekly-hours"><span>03 / Твой темп в неделю</span><output id="hours-value" for="weekly-hours">5 часов</output></label>
+            <input id="weekly-hours" type="range" min="1" max="15" value="5" step="1">
+            <div class="range-endpoints"><span>Спокойно · 1 час</span><span>Интенсивно · 15 часов</span></div>
+          </div>
+        </div>
+        <aside class="focus-card reveal" aria-label="Твой сценарий знакомства" aria-live="polite">
+          <div class="eyebrow"><span class="dot"></span> Твой фокус</div>
+          <h3 id="focus-title">От интереса к первой роли</h3>
+          <p id="focus-summary">Python + SQL · 5 часов в неделю</p>
+          <ol id="focus-steps"><li>Открой карточки Python и SQL.</li><li>Сопоставь требования нескольких вакансий.</li><li>Выбери небольшой проект для практики.</li></ol>
+          <button class="btn primary" id="save-focus">Сохранить мой фокус <span>↗</span></button>
+          <button class="text-button" id="reset-focus" style="display:block;margin:14px auto 0">Начать заново</button>
+          <p class="focus-feedback" id="focus-feedback" role="status"></p>
+          <p class="demo-small">Пример персонализации интерфейса. Сценарий составлен из заранее подготовленных текстов.</p>
+        </aside>
+      </div>
+    </div></section>
+
+    <section class="section" id="approach"><div class="wrap">
+      <div class="eyebrow reveal"><span class="dot"></span> Меньше шума. Больше контекста.</div>
+      <div class="section-head reveal"><h2>У каждого навыка<br>есть <span class="serif">своя история.</span></h2><p>Увидеть изменения. Понять контекст.<br>Выбрать, чему посвятить время.</p></div>
+      <div class="cards">
+        <article class="feature reveal"><span class="feature-num">01 / НАБЛЮДАЙ</span><span class="feature-icon" aria-hidden="true">⌁</span><h3>Почувствуй движение</h3><p>Зарплатная история и наблюдения рынка в одном пространстве. С периодами, источниками и понятными пояснениями.</p></article>
+        <article class="feature reveal" style="transition-delay:.08s"><span class="feature-num">02 / СРАВНИВАЙ</span><span class="feature-icon" aria-hidden="true">⇄</span><h3>Посмотри на свой стек</h3><p>Изучи навыки рядом друг с другом и найди направление, которое подходит твоим интересам и целям.</p></article>
+        <article class="feature reveal" style="transition-delay:.16s"><span class="feature-num">03 / ВЫБИРАЙ</span><span class="feature-icon" aria-hidden="true">↗</span><h3>Собери следующий шаг</h3><p>Сохрани интересные направления и возвращайся к ним. В концепции — личные подборки и обновления по навыкам.</p></article>
+      </div>
+    </div></section>
+    <section class="story" id="insight"><div class="story-pin"><div class="story-glow"></div><div class="wrap story-grid">
+      <div><div class="eyebrow"><span class="dot"></span> Измени точку зрения</div><h2>Пока ты листаешь,<br>рынок <span class="serif">движется.</span></h2><p class="story-copy" id="story-copy">Сначала виден отдельный сигнал. Продолжай листать, чтобы увидеть, как складывается история навыка.</p><div class="story-steps" aria-hidden="true"><span class="story-step active"></span><span class="story-step"></span><span class="story-step"></span></div><div class="story-caption" id="story-caption">01 / Замечай сигналы</div></div>
+      <div class="chart-card"><div class="chart-heading"><strong>MLOps / Skill overview</strong><span class="tag">ДЕМОГРАФИК</span></div><div class="chart-stat"><span id="story-number">01</span><small id="story-unit">/ наблюдение</small></div>
+        <svg viewBox="0 0 520 235" role="img" aria-label="Демонстрационная кривая изменения показателя"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9f884" stop-opacity=".18"/><stop offset="1" stop-color="#d9f884" stop-opacity="0"/></linearGradient></defs><path d="M0 35H520M0 95H520M0 155H520M0 215H520" class="grid-line"/><path d="M0 210 C45 210 45 165 95 175 S165 200 205 135 S275 155 320 100 S380 120 420 60 S480 65 520 12 L520 235H0Z" fill="url(#area)" opacity=".7"/><path class="main-curve" pathLength="1000" d="M0 210 C45 210 45 165 95 175 S165 200 205 135 S275 155 320 100 S380 120 420 60 S480 65 520 12"/></svg>
+        <div class="chart-labels"><span>Период 01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>Сейчас</span></div><div class="chart-foot"><span>Иллюстрация интерфейса</span><span>Данные и форма кривой условные ↗</span></div>
+      </div>
+    </div></div></section>
+<section class="section demo-section" id="demo"><div class="wrap">
+<div class="eyebrow"><span class="dot"></span> История навыков</div>
+<div class="section-head"><h2>Что говорят<br><span class="serif">данные?</span></h2><p id="sample">Загружаем международную зарплатную выборку…</p></div>
+<div class="workbench"><div class="filters"><label>Навык<select id="skill"></select></label><label>Сравнить с<select id="second"></select></label></div>
+<div id="history-result" aria-live="polite"></div></div>
+<details class="workbench"><summary>Рейтинг навыков по Decay Index</summary><div id="ranking"></div></details>
+</div></section>
+<section class="section" id="vacancies"><div class="wrap"><div class="eyebrow"><span class="dot"></span> Российский рынок · hh.ru</div>
+<div class="section-head"><h2>Кого <span class="serif">ищут?</span></h2><p>Введи профессию или технологию, чтобы посмотреть зарплаты и требования в открытых вакансиях.</p></div>
+<div class="workbench"><form id="search" class="filters"><label>Профессия или навык<input name="q" type="search" required maxlength="120" placeholder="Например, Python"></label>
+<label>Регион<select name="area"><option value="113">Россия</option><option value="1">Москва</option><option value="2">Санкт-Петербург</option></select></label>
+<button class="btn primary">Найти вакансии ↗</button></form><p role="status" id="search-status"></p><div id="vacancy-result"></div></div></div></section>
+    <section class="section" id="pricing"><div class="wrap">
+      <div class="price-intro reveal"><div class="eyebrow"><span class="dot"></span> Пространство для роста</div><h2>Начни с интереса.<br>Продолжай <span class="serif">с планом.</span></h2><p>Выбери свой темп исследования.</p><div class="billing" role="group" aria-label="Период оплаты"><button class="active" data-billing="month" aria-pressed="true">За месяц</button><button data-billing="year" aria-pressed="false">За год <span>−20%</span></button></div></div>
+
+      <div class="recommend reveal"><div class="recommend-top"><span>Что тебе интересно?</span><output id="recommended-plan" aria-live="polite">Выбери свой сценарий</output></div><div class="choice-row" role="group" aria-label="Подбор тарифа"><button class="choice" data-need="explore" aria-pressed="false">Просто исследовать</button><button class="choice" data-need="track" aria-pressed="false">Собирать свой стек</button><button class="choice" data-need="reports" aria-pressed="false">Работать с отчётами</button></div><p class="recommend-description" id="recommend-description">Выбор подсветит подходящую карточку в этой концепции тарифов.</p></div>
+      <div class="pricing">
+        <article class="plan reveal"><div class="plan-label">Explorer <span>↗</span></div><p class="plan-summary">Познакомиться с рынком<br>и найти первые ориентиры.</p><div class="price">0 ₽ <small>/ всегда</small></div><div class="billing-note">Свободный старт</div><ul><li>Обзор выбранных навыков</li><li>Базовая зарплатная история</li><li>Источники и пояснения</li><li>Знакомство с аналитикой</li></ul><button class="btn" data-plan="Explorer">Начать исследование <span>↗</span></button></article>
+        <article class="plan featured reveal" style="transition-delay:.08s"><div class="plan-label">Growth <em>БОЛЬШЕ ВОЗМОЖНОСТЕЙ</em></div><p class="plan-summary">Исследовать глубже<br>и следить за своим направлением.</p><div class="price"><span id="growth-price">490</span> ₽ <small>/ месяц</small></div><div class="billing-note" id="growth-note">Пример ежемесячной цены</div><ul><li>Всё из Explorer</li><li>Сравнение навыков</li><li>Личные подборки</li><li>История изменений</li><li>Отчёты по направлениям</li></ul><button class="btn" data-plan="Growth">Выбрать Growth <span>↗</span></button></article>
+        <article class="plan reveal" style="transition-delay:.16s"><div class="plan-label">Pro <span>✳</span></div><p class="plan-summary">Больше контекста<br>для работы с карьерными решениями.</p><div class="price"><span id="pro-price">990</span> ₽ <small>/ месяц</small></div><div class="billing-note" id="pro-note">Пример ежемесячной цены</div><ul><li>Всё из Growth</li><li>Расширенные срезы</li><li>Экспорт отчётов</li><li>Сохранённые исследования</li><li>Настройка наблюдений</li></ul><button class="btn" data-plan="Pro">Выбрать Pro <span>↗</span></button></article>
+      </div><p class="pricing-note">Концепция тарифов. Цены и состав функций приведены для дизайна.<br>Покупки и оформление подписки в этом макете недоступны.</p>
+    </div></section>
+    <section class="wrap faq"><div class="reveal"><div class="eyebrow" style="margin-bottom:23px"><span class="dot"></span> Ещё немного контекста</div><h2>Хорошие<br><span class="serif">вопросы.</span></h2></div><div class="reveal">
+      <details><summary>Что означает Decay Index?</summary><p>В атласе учитываем изменение доли участников, указавших технологию, и относительную динамику медианной зарплаты. В архиве российских вакансий рассчитываем отдельную оценку по тегам работодателей и зарплатам. Значение 0,5 соответствует нейтральному суммарному изменению этих двух показателей.</p></details>
+<details><summary>Почему доля технологии растёт, а индекс показывает снижение?</summary><p>Статус в атласе зависит ещё и от изменения зарплаты относительно других технологий категории. В карточке видны оба исходных показателя и итоговое годовое изменение.</p></details>
+<details><summary>Можно ли применять американский опрос к российским вакансиям?</summary><p>Опрос показывает историю группы разработчиков США. Раздел hh.ru отдельно показывает требования российских работодателей по твоему запросу. Сопоставляй эти источники с учётом страны и периода.</p></details>
+<details><summary>Почему у навыка из вакансии нет индекса?</summary><p>Навык может встретиться в текущей выдаче hh.ru, хотя в исторической таблице для него нет рассчитанного значения. Его упоминания всё равно учитываются.</p></details>
+<details><summary>Где сохраняется моя подборка?</summary><p>Гостевая подборка хранится в браузере. После входа открывается отдельная подборка профиля — она доступна на любом устройстве при входе под тем же логином.</p></details>
+    </div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#home"><img class="brand-symbol" src="/static/brand/signal-fold.svg" width="42" height="42" alt="">skill decay / monitor</a><p>© 2026 Skill Decay Monitor</p><a href="#home">Наверх ↑</a></div></footer>
+  <div class="toast" id="interaction-toast" role="status" aria-live="polite"></div>
+  <dialog id="plan-dialog" aria-labelledby="dialog-title"><h3 id="dialog-title">Тариф Growth</h3><p>Так может выглядеть следующий шаг после выбора тарифа. Сейчас перед тобой дизайн-концепт. Ты можешь закрыть окно и продолжить исследовать страницу.</p><button class="btn primary" id="close-dialog">Продолжить просмотр <span>↗</span></button></dialog>
+<script defer src="/static/js/interactions.js"></script><script defer src="/static/js/analytics.js"></script><script defer src="/static/js/profile.js"></script><script defer src="/static/js/atlas.js"></script><script defer src="/static/js/vacancy-study.js"></script></body></html>
+

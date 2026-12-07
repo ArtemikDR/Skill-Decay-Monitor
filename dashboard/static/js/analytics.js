@@ -75,7 +75,7 @@ async function loadHistory() {
     byId('second').append(new Option('Без сравнения',''));
     for (const name of names) for (const id of ['skill','second']) byId(id).append(new Option(name,name));
     if (names.includes('Python')) byId('skill').value = 'Python';
-    renderHistory();
+    renderHistory(); window.dispatchEvent(new Event("history-ready"));
     const ranked = names.filter(n=>histories[n].decay_index != null).sort((a,b)=>histories[b].decay_index-histories[a].decay_index);
     byId('ranking').append(table(['Навык','Decay Index','Записей'],ranked.map(n=>[n,fmt(histories[n].decay_index),fmt(histories[n].total_vacancies)])));
   } catch (err) { byId('sample').textContent = err.message; }
@@ -123,6 +123,7 @@ byId('search').onsubmit = async event => {
   event.preventDefault();
   const form = event.currentTarget;
   const button = form.querySelector('button');
+  if(button.disabled) return;
   button.disabled = true;
   byId('vacancy-result').replaceChildren();
   byId('search-status').textContent = 'Получаем страницы выдачи hh.ru…';
