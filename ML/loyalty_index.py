@@ -4,7 +4,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from adoption_index import calculate_adoption
+if __package__:
+    from .adoption_index import calculate_adoption
+else:
+    from adoption_index import calculate_adoption
 
 
 BASE = Path(__file__).resolve().parent
@@ -12,14 +15,15 @@ DATA = BASE / "data"
 SOURCE = DATA / "forecast_2027.csv"
 
 
-def main():
+def main(source=SOURCE, output_dir=DATA, base_year=2026):
+    source, output_dir = Path(source), Path(output_dir)
 
     # Получаем Adoption Index
     # из первого файла.
-    adoption = calculate_adoption()
+    adoption = calculate_adoption(source=source, output_dir=output_dir, base_year=base_year)
 
     df = pd.read_csv(
-        SOURCE,
+        source,
         encoding="utf-8-sig",
     )
 
@@ -48,7 +52,7 @@ def main():
         )
 
     if (
-        df["predicted_growth"].isna().any()
+        not np.isfinite(df["predicted_growth"]).all()
         or (df["predicted_growth"] < -1).any()
     ):
         raise ValueError(
@@ -185,7 +189,7 @@ def main():
             columns.append(col)
 
     df[columns].to_csv(
-        DATA / "sdm_indices_2027.csv",
+        output_dir / f"sdm_indices_{base_year + 1}.csv",
         index=False,
         encoding="utf-8-sig",
     )
@@ -215,12 +219,14 @@ def main():
     )
 
     print(
-        "ML/data/adoption_index_2026.csv"
+        str(output_dir / f"adoption_index_{base_year}.csv")
     )
 
     print(
-        "ML/data/sdm_indices_2027.csv"
+        str(output_dir / f"sdm_indices_{base_year + 1}.csv")
     )
+
+    return df[columns]
 
 
 if __name__ == "__main__":
