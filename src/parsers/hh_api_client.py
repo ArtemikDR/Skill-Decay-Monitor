@@ -1,3 +1,11 @@
+# =============================================================================
+# Модуль: src/parsers/hh_api_client.py
+# Назначение: Поиск вакансий через API hh.ru с кэшированием и обработкой ошибок.
+# Входные данные: Название профессии, регион и локальные настройки клиента.
+# Выходные данные: Словарь с вакансиями, статусом выдачи или описанием ошибки.
+# Зависимости: requests, config.py или переменные окружения.
+# Версия: 0.9
+# =============================================================================
 """
 Модуль hh_api_client.py — клиент для отправки запросов к API hh.ru.
 """
@@ -18,7 +26,7 @@ except ModuleNotFoundError as exc:
     if exc.name != "config":
         raise
     local_config = None
-from typing import Dict
+from typing import Any, Dict
 
 
 class HHApiClient:
@@ -29,7 +37,7 @@ class HHApiClient:
     PARTIAL_CACHE_TTL = 15
     CACHE_SIZE = 8
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.base_url = "https://api.hh.ru"#основной адрес апи
         self.retry_at = 0.0
         self._next_request_at = 0.0
@@ -41,14 +49,14 @@ class HHApiClient:
         email = os.environ.get(
             "USER_AGENT_EMAIL", getattr(local_config, "USER_AGENT_EMAIL", "")
         ).strip()#тоже самое но с почтой
-        user_agent = "SkillDecayMonitor/0.4.0" #версия для заголовка
+        user_agent = "SkillDecayMonitor/0.9" #версия для заголовка
         if email:
             user_agent += f" ({email})" #+почта
         self.headers = {"User-Agent": user_agent, "HH-User-Agent": user_agent}
         if self.token:
             self.headers["Authorization"] = f"Bearer {self.token}" #добавляет заголовок авторизации. Слово Bearer обозначает способ передачи токена.
 
-    def search_vacancies(self, query: str, area: str = "113") -> Dict:
+    def search_vacancies(self, query: str, area: str = "113") -> Dict[str, Any]:
         """Собирает выдачу поиска, не превышая доступную глубину и не теряя уже загруженные страницы."""
         query = query.strip()
         area = str(area)
@@ -83,7 +91,7 @@ class HHApiClient:
         finally:
             self._search_lock.release()
 
-    def _collect_pages(self, query: str, area: str, per_page: int) -> Dict:
+    def _collect_pages(self, query: str, area: str, per_page: int) -> Dict[str, Any]:
         limit_pages = self.MAX_RESULTS // per_page
         items, seen_ids = [], set()
         found, available_pages, pages_fetched = None, limit_pages, 0
@@ -141,10 +149,10 @@ class HHApiClient:
         }
 
     @staticmethod
-    def _nonnegative_int(value):
+    def _nonnegative_int(value: Any) -> int | None:
         return value if type(value) is int and value >= 0 else None
 
-    def _fetch_page(self, query: str, area: str, per_page: int, page: int) -> Dict:
+    def _fetch_page(self, query: str, area: str, per_page: int, page: int) -> Dict[str, Any]:
         url = f"{self.base_url}/vacancies"
         params = {"text": query, "area": area, "per_page": per_page, "page": page,
                   "only_with_salary": False}
@@ -189,7 +197,7 @@ class HHApiClient:
         return data
 #объявляет следующий метод статическим. Ему доступны переданные аргументы, а объект self ему не требуется.
     @staticmethod
-    def _retry_delay(value) -> int: #метод, принимающий содержимое Retry-After и возвращающий целое число секунд.
+    def _retry_delay(value: str | None) -> int: #метод, принимающий содержимое Retry-After и возвращающий целое число секунд.
         if value:
             try:
                 seconds = float(value)#чтения ответа
@@ -208,6 +216,6 @@ class HHApiClient:
         return 60 #возвращает запасную паузу в 60 секунд, если подходящее значение получить не удалось
 
     @staticmethod
-    def _rate_limit_error(seconds: int) -> Dict:
+    def _rate_limit_error(seconds: int) -> Dict[str, Any]:
         return {"error": f"Слишком частые запросы к hh.ru. Повторите поиск через {seconds} сек.",
                 "error_code": "rate_limit", "retry_after": seconds}

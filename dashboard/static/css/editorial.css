@@ -26,3 +26,17 @@
 #demo h2,.guess h2{font-size:clamp(32px,4vw,60px);margin:6px 0}#demo h2 br{display:none}#demo h2 .serif:before{content:" "}
 .guess{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:#39232c;color:#fff4e4}.guess button{background:transparent;color:inherit;border:1px solid #b99b9f;padding:11px 18px;font:inherit;cursor:pointer}.guess button+button{margin-left:8px}
 @media(max-width:670px){.guess{grid-template-columns:1fr}#analytics .workspace-panel{min-width:0}.scroll-table{max-width:100%}}
+
+/* Readable type scale for navigation and supporting copy. */
+body{font-size:18px}
+.nav-links a{font-size:17px}
+.brand-name{font-size:20px}
+.brand-caption{font-size:12px;letter-spacing:.1em}
+.hero p,.hero-copy,.section-copy,#analytics .workspace-sub{font-size:18px;line-height:1.65}
+.eyebrow,.hero-note,.hero-bottom p,.scroll-hint,.categories,.credit,.console-top,.console-bottom{font-size:14px}
+.hero-note{font-size:15px}
+.filters label,.reading,.workbench td,.workbench th{font-size:16px}
+button,input,select{font-size:16px}
+@media(max-width:700px){.nav-links a{font-size:17px}.eyebrow,.hero-note,.scroll-hint{font-size:15px}}
+.footer-links .service-entry{opacity:.52;font-size:14px;text-decoration:none}
+.footer-links .service-entry:hover{opacity:1;color:#76233d}

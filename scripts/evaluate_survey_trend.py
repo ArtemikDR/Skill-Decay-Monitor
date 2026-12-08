@@ -1,14 +1,24 @@
+# =============================================================================
+# Модуль: scripts/evaluate_survey_trend.py
+# Назначение: Сравнение правил определения динамики технологий на отложенных данных.
+# Входные данные: Каталог Stack Overflow Developer Survey и варианты формулы.
+# Выходные данные: Метрики качества статусов и сравнение порогов.
+# Зависимости: dashboard.services.survey, src.analytics.metrics_calculator.
+# Версия: 0.9
+# =============================================================================
 """Из корня проекта: python -m scripts.evaluate_survey_trend"""
 from collections import Counter
 from math import log
 from statistics import mean
+from collections.abc import Callable, Iterator
+from typing import Any
 
 from dashboard.services.survey import survey_catalog
 from src.analytics.metrics_calculator import MetricsCalculator
 from src.analytics.survey_trend import ANNUAL_BAND, SHARE_WEIGHT, direction, salary_baselines, trend
 
 
-def records(items):
+def records(items: list[dict[str, Any]]) -> Iterator[dict[str, Any]]:
     baselines = salary_baselines(items, 0, 1)
     for item in items:
         first, mid, last = item["years"]
@@ -26,21 +36,21 @@ def records(items):
         }
 
 
-def balanced_accuracy(truth, predicted):
+def balanced_accuracy(truth: list[str], predicted: list[str]) -> float:
     counts = Counter(truth)
     correct = Counter(y for y, p in zip(truth, predicted) if y == p)
     return mean(correct[y] / count for y, count in counts.items())
 
 
-def evaluate(rows, rule):
+def evaluate(rows: list[dict[str, Any]], rule: Callable[[dict[str, Any]], str]) -> float:
     return balanced_accuracy([r["target"] for r in rows], [rule(r) for r in rows])
 
 
-def combined(row, weight=SHARE_WEIGHT, band=ANNUAL_BAND):
+def combined(row: dict[str, Any], weight: float = SHARE_WEIGHT, band: float = ANNUAL_BAND) -> str:
     return direction(weight * row["share"] + (1 - weight) * row["excess_salary"], band)
 
 
-def main():
+def main() -> None:
     items = survey_catalog()
     rows = list(records(items))
     models = {

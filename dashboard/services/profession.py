@@ -1,3 +1,11 @@
+# =============================================================================
+# Модуль: dashboard/services/profession.py
+# Назначение: Сопоставление навыков вакансий и расчёт профиля профессии.
+# Входные данные: Вакансии hh.ru и таблица индексов технологий SDM.
+# Выходные данные: Частоты навыков, покрытие данных и средние индексы профессии.
+# Зависимости: Стандартные библиотеки Python и CSV с индексами SDM.
+# Версия: 0.9
+# =============================================================================
 import csv
 import math
 import re
@@ -5,6 +13,7 @@ from collections import Counter
 from html import unescape
 from pathlib import Path
 from statistics import mean
+from typing import Any
 
 FILE = Path(__file__).resolve().parents[2] / "ML/data/sdm_indices_2027.csv"
 FIELDS = ("adoption_index", "momentum_index", "loyalty_index", "decay_index")
@@ -15,11 +24,11 @@ ALIASES = {"js": "JavaScript", "ts": "TypeScript", "postgres": "PostgreSQL", "po
 EXTRA = ("Docker", "Kubernetes", "Git", "Linux", "Jenkins", "Terraform", "Kafka", "Ansible", "CI/CD", "AWS")
 
 
-def key(name):
+def key(name: str) -> str:
     return " ".join(name.split()).casefold()
 
 
-def number(value):
+def number(value: Any) -> float | None:
     try:
         n = float(value)
         return n if math.isfinite(n) else None
@@ -27,7 +36,7 @@ def number(value):
         return None
 
 
-def analyse(items, vacancies):
+def analyse(items: list[dict[str, Any]], vacancies: list[dict[str, Any]]) -> dict[str, Any]:
     catalog = {}
     warning = None
     try:

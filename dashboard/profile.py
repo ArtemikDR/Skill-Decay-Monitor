@@ -1,9 +1,18 @@
+# =============================================================================
+# Модуль: dashboard/profile.py
+# Назначение: API регистрации, входа, выхода и сохранённых навыков пользователя.
+# Входные данные: JSON-запросы, cookie сессии и локальная база SQLite.
+# Выходные данные: JSON-ответы, cookie сессии и записи профиля.
+# Зависимости: Flask, SQLite, dashboard.services.accounts, dashboard.services.survey.
+# Версия: 0.9
+# =============================================================================
 """Вход, регистрация и подборки навыков."""
 
 import os
 import re
 import secrets
 import sqlite3
+from typing import Any
 from hmac import compare_digest
 from time import time
 
@@ -19,7 +28,7 @@ DUMMY_HASH = generate_password_hash(secrets.token_urlsafe(32))
 
 
 @profile.before_request
-def prepare():
+def prepare() -> Any:
     token = request.cookies.get(COOKIE, "")
     g.token = token if re.fullmatch(r"[A-Za-z0-9_-]{43}", token) else secrets.token_urlsafe(32)
     if request.method == "POST":
@@ -37,24 +46,24 @@ def prepare():
 
 
 @profile.errorhandler(413)
-def payload_too_large(_error):
+def payload_too_large(_error: Any) -> Any:
     return jsonify(error="Слишком большой запрос."), 413
 
 
 @profile.teardown_request
-def close(_error):
+def close(_error: Any) -> None:
     db = g.pop("db", None)
     if db is not None:
         db.close()
 
 
 @profile.after_request
-def private_response(response):
+def private_response(response: Any) -> Any:
     response.headers["Cache-Control"] = "no-store"
     return response
 
 
-def state():
+def state() -> Any:
     user = None
     keys = []
     if g.user is not None:
@@ -69,7 +78,7 @@ def state():
     return response
 
 
-def change_session(user):
+def change_session(user: Any) -> Any:
     now = int(time())
     with g.db:
         g.db.execute("DELETE FROM sessions WHERE token_hash=? OR expires<=?", (digest(g.token), now))
@@ -82,11 +91,11 @@ def change_session(user):
 
 
 @profile.get("")
-def current():
+def current() -> Any:
     return state()
 
 
-def credentials():
+def credentials() -> tuple[str, str]:
     data = request.get_json()
     login, password = data.get("login"), data.get("password")
     if not isinstance(login, str) or not re.fullmatch(r"[a-zA-Z0-9_]{3,32}", login):
@@ -97,7 +106,7 @@ def credentials():
 
 
 @profile.post("/register")
-def register():
+def register() -> Any:
     login, password = credentials()
     if not login:
         return jsonify(error="Логин: 3–32 латинские буквы, цифры или _. Пароль: 12–128 символов."), 400
@@ -117,7 +126,7 @@ def register():
 
 
 @profile.post("/login")
-def login():
+def login() -> Any:
     name, password = credentials()
     if not name:
         return jsonify(error="Проверьте логин и пароль."), 401
@@ -133,12 +142,12 @@ def login():
 
 
 @profile.post("/logout")
-def logout():
+def logout() -> Any:
     return change_session(None)
 
 
 @profile.post("/pins")
-def pins():
+def pins() -> Any:
     if g.user is None:
         return jsonify(error="Войдите в профиль."), 401
     data = request.get_json()
