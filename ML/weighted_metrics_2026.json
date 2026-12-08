@@ -1,0 +1,131 @@
+{
+  "train_target_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "test_year": 2026,
+  "train_samples": 454,
+  "test_samples": 100,
+  "weight_half_life_years": 16.0,
+  "catboost": {
+    "n": 100,
+    "accuracy": 0.52,
+    "balanced_accuracy": 0.4742424242424243,
+    "macro_f1": 0.38447814451382695,
+    "momentum_mae_pp": 13.799317473438752,
+    "adoption_mae_pp": 1.3423738645856558,
+    "actual_status_counts": {
+      "STABLE": 55,
+      "DECLINING": 25,
+      "RISING": 20
+    },
+    "predicted_status_counts": {
+      "STABLE": 63,
+      "RISING": 37
+    },
+    "confusion_labels": [
+      "DECLINING",
+      "STABLE",
+      "RISING"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        21,
+        4
+      ],
+      [
+        0,
+        37,
+        18
+      ],
+      [
+        0,
+        5,
+        15
+      ]
+    ]
+  },
+  "baseline_no_change": {
+    "n": 100,
+    "accuracy": 0.55,
+    "balanced_accuracy": 0.3333333333333333,
+    "macro_f1": 0.23655913978494625,
+    "momentum_mae_pp": 11.97259449076989,
+    "adoption_mae_pp": 1.0543639118488541,
+    "actual_status_counts": {
+      "STABLE": 55,
+      "DECLINING": 25,
+      "RISING": 20
+    },
+    "predicted_status_counts": {
+      "STABLE": 100
+    },
+    "confusion_labels": [
+      "DECLINING",
+      "STABLE",
+      "RISING"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        25,
+        0
+      ],
+      [
+        0,
+        55,
+        0
+      ],
+      [
+        0,
+        20,
+        0
+      ]
+    ]
+  },
+  "baseline_last_growth": {
+    "n": 100,
+    "accuracy": 0.3,
+    "balanced_accuracy": 0.3375757575757576,
+    "macro_f1": 0.24786324786324787,
+    "momentum_mae_pp": 25.76742281232447,
+    "adoption_mae_pp": 2.543592350637709,
+    "actual_status_counts": {
+      "STABLE": 55,
+      "DECLINING": 25,
+      "RISING": 20
+    },
+    "predicted_status_counts": {
+      "RISING": 64,
+      "STABLE": 35,
+      "DECLINING": 1
+    },
+    "confusion_labels": [
+      "DECLINING",
+      "STABLE",
+      "RISING"
+    ],
+    "confusion_matrix": [
+      [
+        1,
+        14,
+        10
+      ],
+      [
+        0,
+        15,
+        40
+      ],
+      [
+        0,
+        6,
+        14
+      ]
+    ]
+  },
+  "note": "2026 уже использовался в прежних экспериментах. Это диагностический тест, а не полностью независимая финальная проверка."
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Монитор Распада Навыков — Аналитика полураспада профессиональных компетенций</title>
+<title>Skill Decay Monitor — Аналитика полураспада профессиональных компетенций</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Tinos:wght@400&display=swap" rel="stylesheet">
@@ -1561,7 +1561,7 @@
     }
   }
 </style>
-<link rel="stylesheet" href="/static/css/editorial.css"></head>
+<link rel="stylesheet" href="/static/css/editorial.css"><link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css"><link rel="stylesheet" href="/static/css/folio.css"></head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="hero-haze" id="hero-haze" aria-hidden="true"></div>
@@ -1569,7 +1569,7 @@
   <div class="header-shell" id="header-shell">
     <div class="container">
       <header>
-        <a href="#top" class="brand" aria-label="Монитор Навыков">
+        <a href="#top" class="brand" aria-label="Skill Decay Monitor">
           <!-- Авторский логотип: знак полураспада (орбитальный ромб + кривая распада + точка ядра) -->
           <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
             <rect x="2" y="2" width="32" height="32" rx="9" fill="#7d223e"/>
@@ -1579,7 +1579,7 @@
             <circle cx="26.5" cy="19.5" r="1.7" fill="#f5f0ea" fill-opacity="0.7"/>
           </svg>
           <span class="brand-text">
-            <span class="brand-name">Монитор Навыков</span>
+            <span class="brand-name">Skill Decay Monitor</span>
             <span class="brand-sub">Half-Life Analytics</span>
           </span>
         </a>
@@ -1609,10 +1609,10 @@
     <main id="top">
       <section class="hero">
         <h1 class="hero-title">
-          <span class="hero-line-wrap"><span class="hero-line" data-delay="0">Ваши навыки устаревают.</span></span>
-          <span class="hero-line-wrap"><span class="hero-line" data-delay="120">Отслеживайте полураспад.</span></span>
+          <span class="hero-line-wrap"><span class="hero-line" data-delay="0">Какие навыки нужны</span></span>
+          <span class="hero-line-wrap"><span class="hero-line" data-delay="120">для вашей профессии?</span></span>
         </h1>
-        <p class="hero-lead">Монитор Распада Навыков — аналитическая платформа о том, как профессиональные компетенции теряют актуальность со временем. Введите профессию, исследуйте реальные требования российского рынка и историческую эволюцию навыков за десятилетие.</p>
+        <p class="hero-lead">Введите название профессии. Вы увидите, что требуют работодатели, где открыты вакансии и какие технологии стоит изучить ближе.</p>
         <div class="hero-cta-wrap">
           <a href="#analytics" class="btn-pill btn-pill-lg">
             <span>Открыть поиск профессий</span>
@@ -1633,16 +1633,16 @@
 
           <div class="hero-essay">
             <div class="essay-block">
-              <div class="essay-label">Что мы делаем</div>
-              <p class="essay-body">Мы анализируем, как профессиональные навыки меняются со временем — что устаревает, что остаётся стабильным, а что набирает обороты.</p>
+              <div class="essay-label">Что ищут работодатели</div>
+              <p class="essay-body">Откройте вакансию на карте, чтобы посмотреть требования, зарплату и условия работы.</p>
             </div>
             <div class="essay-block">
-              <div class="essay-label">Почему это важно</div>
-              <p class="essay-body">Технологические циклы коротки. Навыки, актуальные два года назад, сегодня могут быть частично устаревшими. Понимание этого помогает адаптироваться раньше и точнее выбирать обучение.</p>
+              <div class="essay-label">С чего начать обучение</div>
+              <p class="essay-body">Посмотрите, какие технологии повторяются в интересующих вас вакансиях. Сравните этот список с тем, что вы уже умеете.</p>
             </div>
             <div class="essay-block">
-              <div class="essay-label">Два контура данных</div>
-              <p class="essay-body">Сравнивайте актуальный срез российского рынка вакансий с долгосрочным историческим датасетом, чтобы отличать временный хайп от структурных сдвигов.</p>
+              <div class="essay-label">Откуда берутся цифры</div>
+              <p class="essay-body">Требования берём из вакансий hh.ru. Для оценки технологий используем ответы разработчиков в опросе Stack Overflow и прогноз на 2027 год.</p>
             </div>
           </div>
         </div>
@@ -1692,25 +1692,37 @@
             </form>
 
             <div class="quick-chips" id="quick-chips">
-              <span class="quick-chips-label">Популярные запросы:</span>
-              <button type="button" class="chip-btn is-active" data-prof="python">Python-разработчик</button>
-              <button type="button" class="chip-btn" data-prof="frontend">Frontend-разработчик</button>
-              <button type="button" class="chip-btn" data-prof="ds">Data Scientist</button>
-              <button type="button" class="chip-btn" data-prof="devops">DevOps-инженер</button>
-              <button type="button" class="chip-btn" data-prof="pm">Product Manager</button>
-              <button type="button" class="chip-btn" data-prof="analyst">Системный аналитик</button>
-            </div>
+              <span class="quick-chips-label">Сравнить примеры · Россия</span>
+<button type="button" class="chip-btn" data-prof="rust" data-query="Разработчик Rust">Ниже · Rust <b>42,74</b></button>
+<button type="button" class="chip-btn" data-prof="fastapi" data-query="Разработчик FastAPI">Средний · FastAPI <b>44,36</b></button>
+<button type="button" class="chip-btn" data-prof="delphi" data-query="Разработчик Delphi">Выше · Delphi <b>46,86</b></button>
+<small class="chip-footnote">Среди этих примеров на момент проверки. Нажатие обновляет расчёт.</small></div>
 
             <!-- Контрол года для вкладки «Исторический датасет» -->
             <!-- Вторая вкладка истории, её ползунок и графики временно отключены. -->
-          </div><p id="search-status" role="status"></p><div id="vacancy-result" class="workbench"></div>
-        </div></section><section class="section demo-section" id="demo"><div class="wrap">
-<div class="eyebrow"><span class="dot"></span> История навыков</div>
-<div class="section-head"><h2>Что говорят<br><span class="serif">данные?</span></h2><p id="sample">Загружаем международную зарплатную выборку…</p></div>
-<div class="workbench"><div class="filters"><label>Навык<select id="skill"></select></label><label>Сравнить с<select id="second"></select></label></div>
-<div id="history-result" aria-live="polite"></div></div>
-<details class="workbench"><summary>Рейтинг навыков по Decay Index</summary><div id="ranking"></div></details>
-</div></section><section class="guess" id="guess"><div><small>Игра по зарплатному опросу</small><h2>Выше или ниже?</h2><p id="guess-question">Подбираем наблюдения…</p></div><div><div id="guess-buttons"><button type="button" data-guess="up" disabled>Выше ↑</button><button type="button" data-guess="down" disabled>Ниже ↓</button></div><p id="guess-answer" role="status"></p><button hidden id="guess-next" type="button">Следующая пара →</button></div></section><section class="method" id="how-it-works">
+          </div><details id="saved-searches" hidden><summary>Мои замеры</summary><div></div></details><p id="search-status" role="status"></p><div id="folio-workspace" hidden>
+<section class="di-sheet"><small>SDM · Прогноз 2027</small><h2 id="di-title"></h2><div id="di-summary"></div></section>
+<section class="folio-layout"><svg id="folio-arrow" aria-hidden="true"><defs><marker id="nib" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8L3 4Z" fill="#87273f"/></marker></defs><path id="arrow-ink" fill="none" stroke="#87273f" stroke-width="1.8" marker-end="url(#nib)"/><circle id="arrow-dot" r="4" fill="#87273f" stroke="#fff4db"/></svg><div class="map-paper"><div id="vac-map" aria-label="Карта вакансий"></div><div class="map-caption"><small>ТАБЛИЦА I · ГЕОГРАФИЯ ВАКАНСИЙ</small><strong id="map-label"></strong></div><svg class="map-compass" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#53493f" stroke-width="0.8" stroke-dasharray="2 2"/>
+          <circle cx="50" cy="50" r="30" fill="none" stroke="#53493f" stroke-width="0.6"/>
+          <polygon points="50,8 55,45 50,50 45,45" fill="#7a1f2b"/>
+          <polygon points="50,92 55,55 50,50 45,55" fill="#53493f"/>
+          <polygon points="8,50 45,45 50,50 45,55" fill="#53493f"/>
+          <polygon points="92,50 55,45 50,50 55,55" fill="#53493f"/>
+          <text x="50" y="7" text-anchor="middle" font-family="Tinos, serif" font-size="8" font-weight="700" fill="#7a1f2b">N</text>
+          <text x="50" y="99" text-anchor="middle" font-family="Tinos, serif" font-size="7" fill="#53493f">S</text>
+          <text x="96" y="53" text-anchor="middle" font-family="Tinos, serif" font-size="7" fill="#53493f">E</text>
+          <text x="4" y="53" text-anchor="middle" font-family="Tinos, serif" font-size="7" fill="#53493f">W</text>
+        </svg><button id="fit-map" type="button" aria-label="Показать всю выборку">⊙</button></div><aside id="vac-dossier" hidden></aside></section>
+<div class="map-ledger"><p id="map-note"></p><details><summary>Указатель вакансий</summary><label>Выбрать досье <select id="vac-picker"></select></label></details></div>
+<section class="calculation"><small>РАСЧЁТ ПО ВЫБОРКЕ</small><h2 id="calc-name"></h2><div id="calc-lines"></div><details><summary>Посмотреть входящие технологии</summary><div id="di-tech"></div></details></section></div><div id="vacancy-result" role="status"></div></div></section>
+<section class="index-plate" aria-labelledby="index-guide">
+<div class="guide-intro"><div><small>Как читать результат</small><h2 id="index-guide">Что означает<br><i>Decay Index?</i></h2></div><p>Это оценка технологий, которые нужны для работы. Чтобы получить её, мы задаём три вопроса о каждой технологии.</p></div>
+<ol class="guide-signals">
+<li><div><small>Adoption</small><h3>Много ли людей этим пользуются?</h3><p>Смотрим, сколько разработчиков отметили технологию в опросе. Затем сравниваем её популярность с другими технологиями той же категории.</p></div><em>15%</em></li>
+<li><div><small>Momentum</small><h3>Станет ли пользователей больше?</h3><p>Модель оценивает, как изменится доля пользователей к 2027 году. Если изменений не ожидается, технология получает 50 баллов из 100. Прогноз роста даёт больше баллов, снижения — меньше.</p></div><em>55%</em></li>
+<li><div><small>Loyalty</small><h3>Хотят ли с ней работать дальше?</h3><p>Берём тех, кто уже пользуется технологией. Если 70 из 100 хотят продолжать, этот показатель равен 70 баллам.</p></div><em>30%</em></li></ol>
+<p class="guide-end"><b>Почему индекс может быть высоким?</b> Чем ниже эти три показателя, тем больше баллов набирает Decay Index. Сильнее всего влияет прогноз изменения популярности: на него приходится 55% оценки. Индекс профессии — среднее по технологиям из её вакансий.</p></section><section class="guess" id="guess"><div><small>Игра по зарплатному опросу</small><h2>Выше или ниже?</h2><p id="guess-question">Подбираем наблюдения…</p></div><div><div id="guess-buttons"><button type="button" data-guess="up" disabled>Выше ↑</button><button type="button" data-guess="down" disabled>Ниже ↓</button></div><p id="guess-answer" role="status"></p><button hidden id="guess-next" type="button">Следующая пара →</button></div></section><section class="method" id="how-it-works">
         <h2 class="section-heading">Как это работает</h2>
 
         <div class="tabs-wrap">
@@ -1727,24 +1739,24 @@
           <div class="accordion-list" id="method-accordion">
             <div class="acc-item is-open">
               <button type="button" class="acc-trigger" aria-expanded="true">
-                <span class="acc-title">Открытые рыночные сигналы</span>
+                <span class="acc-title">Анализ вакансий hh.ru</span>
                 <span class="acc-plus">+</span>
               </button>
-              <div class="acc-body">Мы собираем и анализируем открытые сигналы: вакансии, требования к ролям, темпы внедрения технологий и исторические данные найма. Эти сигналы показывают, как меняется спрос на конкретные навыки, позволяя выявлять рост, плато или спад.</div>
+              <div class="acc-body">Получаем открытые вакансии по выбранной профессии и региону. Из требований выделяем технологии, которые работодатели упоминают при поиске специалистов.</div>
             </div>
             <div class="acc-item">
               <button type="button" class="acc-trigger" aria-expanded="false">
-                <span class="acc-title">Граф зависимостей навыков</span>
+                <span class="acc-title">Исследование технологий</span>
                 <span class="acc-plus">+</span>
               </button>
-              <div class="acc-body">Навыки редко устаревают в изоляции. Мы строим граф связей между фреймворками, языками и инфраструктурой, чтобы замечать сдвиги на уровне экосистемы ещё до того, как они затронут ваш стек.</div>
+              <div class="acc-body">Используем данные Stack Overflow Developer Survey за 2020–2026 годы для изучения распространённости языков программирования, баз данных и веб-технологий.</div>
             </div>
             <div class="acc-item">
               <button type="button" class="acc-trigger" aria-expanded="false">
-                <span class="acc-title">Оценка периода полураспада</span>
+                <span class="acc-title">Сопоставление навыков</span>
                 <span class="acc-plus">+</span>
               </button>
-              <div class="acc-body">Используя анализ выживаемости на исторических когортах найма, мы рассчитываем период полураспада каждой технической компетенции — давая конкретный горизонт для обновления знаний.</div>
+              <div class="acc-body">Сравниваем технологии из вакансий с каталогом Skill Decay Monitor. Находим совпадения и определяем, для каких навыков доступны рассчитанные индексы.</div>
             </div>
           </div>
 
@@ -1834,7 +1846,7 @@
         <a href="#who-its-for">Для кого</a>
         <a href="mailto:hello@skilldecay.ru">hello@skilldecay.ru</a>
       </div>
-      <div class="footer-wordmark" id="footer-wordmark" aria-hidden="true">Монитор Навыков</div>
+      <div class="footer-wordmark" id="footer-wordmark" aria-hidden="true">Skill Decay Monitor</div>
     </footer>
   </div>
 
@@ -2022,27 +2034,63 @@
   // 5. МЕТОДОЛОГИЯ (ВКЛАДКИ + АККОРДЕОН) И «ДЛЯ КОГО»
   // =========================================================
   const tabContent = {
-    signals: [
-      { title: 'Открытые рыночные сигналы', body: 'Мы собираем и анализируем открытые сигналы: вакансии hh.ru, требования к ролям, темпы внедрения технологий и исторические данные найма.' },
-      { title: 'Граф зависимостей навыков', body: 'Навыки редко устаревают в изоляции. Мы строим граф связей между фреймворками, языками и инфраструктурой, чтобы замечать сдвиги заранее.' },
-      { title: 'Оценка периода полураспада', body: 'Используя анализ выживаемости на исторических когортах найма, мы рассчитываем период полураспада каждой технической компетенции.' }
-    ],
-    modeling: [
-      { title: 'Кривые выживаемости технологий', body: 'Каждая технология проходит через пик, плато и замещение. Мы строим математические кривые распада для более чем 1 400 навыков.' },
-      { title: 'Индекс свежести профиля', body: 'Взвешенная метрика, показывающая, какая доля вашего текущего стека остаётся востребованной в новых вакансиях.' },
-      { title: 'Коррекция на сезонность', body: 'Модель отделяет краткосрочный хайп от устойчивого структурного роста, фильтруя рыночный шум.' }
-    ],
-    mapping: [
-      { title: 'Профили реальных ролей', body: 'Сопоставляем наборы навыков с эталонными требованиями к ролям Backend, Frontend, ML, DevOps и Product.' },
-      { title: 'Точки пересечения и переходы', body: 'Находите смежные роли, куда можно перейти с минимальными затратами времени, опираясь на стабильные компетенции.' },
-      { title: 'Сравнение с рынком', body: 'Определите, какие 2–3 навыка дадут максимальный прирост к доходу и устойчивости карьеры.' }
-    ],
-    forecasting: [
-      { title: 'Горизонт 12–36 месяцев', body: 'Прогнозируем траекторию спроса на навыки на ближайшие 1–3 года на основе темпов миграции кодовых баз.' },
-      { title: 'Ранние предупреждения', body: 'Показываем, когда ключевой инструмент переходит в фазу замедления спроса.' },
-      { title: 'Приоритеты обучения', body: 'Выделяем технологии с высоким вкладом в зарплату и долгим периодом полураспада.' }
-    ]
-  };
+  "signals": [
+    {
+      "title": "Анализ вакансий hh.ru",
+      "body": "Получаем открытые вакансии по выбранной профессии и региону. Из требований выделяем технологии, которые работодатели упоминают при поиске специалистов."
+    },
+    {
+      "title": "Исследование технологий",
+      "body": "Используем данные Stack Overflow Developer Survey за 2020–2026 годы для изучения распространённости языков программирования, баз данных и веб-технологий."
+    },
+    {
+      "title": "Сопоставление навыков",
+      "body": "Сравниваем технологии из вакансий с каталогом Skill Decay Monitor. Находим совпадения и определяем, для каких навыков доступны рассчитанные индексы."
+    }
+  ],
+  "modeling": [
+    {
+      "title": "Adoption Index",
+      "body": "Показывает распространённость технологии относительно других инструментов её категории. Рассчитывается по фактическим ответам разработчиков."
+    },
+    {
+      "title": "Loyalty Index",
+      "body": "Отражает долю пользователей технологии, которые хотят продолжать работать с ней. Помогает оценить устойчивость интереса среди разработчиков."
+    },
+    {
+      "title": "Decay Index",
+      "body": "Объединяет распространённость, приверженность и прогнозируемую динамику технологии в один показатель по формуле с весами 15%, 30% и 55%."
+    }
+  ],
+  "mapping": [
+    {
+      "title": "Поиск любой профессии",
+      "body": "Введите название профессии и выберите регион. Система ищет подходящие вакансии и формирует технологический профиль по их требованиям."
+    },
+    {
+      "title": "Карта вакансий",
+      "body": "Вакансии отображаются на интерактивной карте. Выберите светящуюся точку, чтобы открыть карточку с компанией, зарплатой, опытом и ссылкой на hh.ru."
+    },
+    {
+      "title": "Индекс профессии",
+      "body": "Рассчитываем среднее значение Decay Index по найденным технологиям. Показываем, сколько навыков вошло в расчёт и насколько полно представлен профиль профессии."
+    }
+  ],
+  "forecasting": [
+    {
+      "title": "Машинное обучение CatBoost",
+      "body": "Используем модель градиентного бустинга для экспериментального прогнозирования изменений популярности технологий на 2027 год."
+    },
+    {
+      "title": "Momentum Index",
+      "body": "Переводим прогнозируемое изменение распространённости технологии в индекс динамики. Отдельно отображаем ожидаемый рост, стабильность или снижение."
+    },
+    {
+      "title": "Прозрачность результатов",
+      "body": "Показываем три составляющие Decay Index и их вклад в результат. Пользователь видит, какие данные использованы и какие технологии не удалось оценить."
+    }
+  ]
+};
 
   const accordionEl = document.getElementById('method-accordion');
   const cubeSvg = document.getElementById('cube-svg');
@@ -2132,5 +2180,5 @@
   ['how-it-works', 'who-its-for'].forEach(id => { const t = document.getElementById(id); if (t) observer.observe(t); });
 })();
 </script>
-<!-- Контроллер второй вкладки workspace.js временно отключён. --><script defer src="/static/js/analytics.js"></script><script defer src="/static/js/guess.js"></script></body>
+<!-- Контроллер второй вкладки workspace.js временно отключён. --><script defer src="/static/vendor/leaflet/leaflet.js"></script><script defer src="/static/js/folio.js"></script><script defer src="/static/js/analytics.js"></script><script defer src="/static/js/guess.js"></script></body>
 </html>

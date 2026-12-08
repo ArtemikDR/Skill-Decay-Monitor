@@ -17,3 +17,6 @@
 !data/results/vacancy_evidence.json
 !scripts/
 !scripts/developer_account.py
+!ML/
+!ML/data/
+!ML/data/sdm_indices_2027.csv

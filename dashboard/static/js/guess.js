@@ -2,7 +2,8 @@ const professionForm=document.getElementById('search');
 window.selectLabProfession = key => {
   if(professionForm.querySelector('[type=submit]').disabled) return;
   const chip=[...document.querySelectorAll('#quick-chips button')].find(b=>b.dataset.prof===key);
-  document.getElementById('profession-input').value=chip?.textContent.trim() || key;
+  document.getElementById('profession-input').value=chip?.dataset.query || ({python:'Python-разработчик',ds:'Data Scientist',devops:'DevOps-инженер',pm:'Product Manager'})[key] || key;
+  if(chip)document.getElementById('region-select').value='113';
   professionForm.requestSubmit();
 };
 document.querySelectorAll('#quick-chips button').forEach(b=>b.onclick=()=>window.selectLabProfession(b.dataset.prof));

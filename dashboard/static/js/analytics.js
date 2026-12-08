@@ -70,17 +70,9 @@ async function loadHistory() {
   try {
     const data = await fetchData('/api/history');
     histories = data.skills;
-    const names = Object.keys(histories).sort();
-    byId('sample').textContent = fmt(data.records)+' записей · '+data.period.join('–')+' · '+names.length+' навыков. Медианная зарплата в международной выборке — '+fmt(data.median)+' USD.';
-    byId('second').append(new Option('Без сравнения',''));
-    for (const name of names) for (const id of ['skill','second']) byId(id).append(new Option(name,name));
-    if (names.includes('Python')) byId('skill').value = 'Python';
-    renderHistory(); window.dispatchEvent(new Event("history-ready"));
-    const ranked = names.filter(n=>histories[n].decay_index != null).sort((a,b)=>histories[b].decay_index-histories[a].decay_index);
-    byId('ranking').append(table(['Навык','Decay Index','Записей'],ranked.map(n=>[n,fmt(histories[n].decay_index),fmt(histories[n].total_vacancies)])));
-  } catch (err) { byId('sample').textContent = err.message; }
+    window.dispatchEvent(new Event('history-ready'));
+  } catch { byId('guess-question').textContent='История зарплат временно недоступна.'; }
 }
-byId('skill').onchange = byId('second').onchange = renderHistory;
 loadHistory();
 
 function vacancyLink(value) {
@@ -98,26 +90,11 @@ function vacancyLink(value) {
 }
 function renderVacancies(d) {
   const out = byId('vacancy-result');
-  out.append(el('h3',d.query),readings([['Найдено',fmt(d.total_found)],['Обработано',fmt(d.processed_count)],['Медиана зарплаты, ₽',fmt(d.median_salary)],['Средний исторический DI',fmt(d.avg_decay_index)]]));
-  out.append(el('p','Справочная оценка по международной истории навыков: '+labels[d.classification]+'. Навыки найдены в '+d.vacancies_with_skills+' вакансиях. Индекс известен для '+d.skills_with_index+' из '+d.top_skills_count+' навыков в топе.'));
+  renderFolio(d);
   if (d.partial_reason) out.append(el('p','Получена часть выдачи. '+(d.partial_message || 'Повтори поиск позже.')));
   if (d.truncated_by_api) out.append(el('p','Предел выдачи hh.ru — '+fmt(d.result_limit)+' вакансий.'));
   if (d.from_cache) out.append(el('p','Показан недавно полученный результат.'));
-  if (d.top_skills.length) out.append(el('h3','Частые навыки'),table(['Навык','Упоминаний','Доля, %','Исторический DI'],d.top_skills.map(s=>[s['Навык'],s['Упоминаний'],fmt(s['Доля вакансий, %']),fmt(s['Decay Index'])])));
-  if (Object.keys(d.experience_distribution).length) out.append(el('h3','Требуемый опыт'),table(['Опыт','Вакансий'],Object.entries(d.experience_distribution)));
-  let count = 0;
-  const list = el('div');
-  const more = el('button','Ещё вакансии');
-  more.className='btn';
-  function showPage() {
-    const page = d.vacancies.slice(count,count+25);
-    list.append(table(['Должность','Компания','Город','Зарплата','Опыт','Метро','Вакансия'],page.map(v=>[v['Должность'],v['Компания'],v['Город'],v['Зарплата'],v['Опыт'],v['Метро'],vacancyLink(v['Ссылка'])])));
-    count += page.length;
-    more.hidden = count >= d.vacancies.length;
-  }
-  more.onclick = showPage;
-  out.append(el('h3','Открытые вакансии'),list,more);
-  showPage();
+
 }
 byId('search').onsubmit = async event => {
   event.preventDefault();
@@ -125,10 +102,13 @@ byId('search').onsubmit = async event => {
   const button = form.querySelector('button');
   if(button.disabled) return;
   button.disabled = true;
+  byId('folio-workspace').hidden=true;
   byId('vacancy-result').replaceChildren();
   byId('search-status').textContent = 'Получаем страницы выдачи hh.ru…';
   try {
-    const d = await fetchData('/api/vacancies?'+new URLSearchParams(new FormData(form)));
+    const params=new URLSearchParams(new FormData(form));
+    const d=await fetchData('/api/vacancies?'+params);
+    d.searchArea=params.get('area');
     renderVacancies(d);
     byId('search-status').textContent = '';
   } catch (err) { byId('search-status').textContent = err.message; }

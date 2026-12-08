@@ -1,117 +1,114 @@
-﻿category,skill,predicted_status,adoption_share_pct,adoption_index,loyalty_index,momentum_growth_pct,momentum_index,decay_index,needs_review,audit_flags
-Databases,SQLite,STABLE,42.87,96.77,76.13,3.05,57.62,30.95,False,
-Databases,MySQL,STABLE,35.73,93.55,54.9,-1.34,46.64,43.85,False,
-Databases,PostgreSQL,RISING,58.92,100.0,84.38,10.4,76.01,17.88,True,Рост близок к порогу; Избыточно частый статус
-Databases,Oracle,RISING,9.56,74.19,44.22,13.42,83.56,29.65,True,Рост близок к порогу; Интерес ниже Adoption; Низкая Loyalty; Избыточно частый статус; Прошлый тренд падающий
-Databases,Cloud Firestore,RISING,4.91,51.61,47.37,16.12,90.29,28.39,True,Низкая Loyalty; Избыточно частый статус; Прошлый тренд падающий
-Databases,Supabase,RISING,7.87,67.74,53.62,12.12,80.3,29.59,True,Рост близок к порогу; Избыточно частый статус
-Databases,MongoDB,STABLE,19.38,80.65,55.07,4.01,60.03,38.36,False,
-Databases,Redis,STABLE,28.81,90.32,67.61,0.25,50.62,38.33,False,
-Databases,Microsoft SQL Server,STABLE,27.59,87.1,58.73,5.8,64.5,33.84,False,
-Databases,MariaDB,STABLE,20.64,83.87,60.58,7.57,68.92,31.34,False,
-Databases,Cassandra,RISING,2.53,19.35,45.23,30.61,100.0,28.53,True,Низкая Loyalty; Избыточно частый статус; Прошлый тренд падающий
-Databases,Valkey,RISING,5.09,58.06,74.18,51.82,100.0,14.04,False,Избыточно частый статус
-Databases,Amazon Redshift,RISING,2.26,12.9,42.55,19.11,97.79,31.52,True,Низкая Loyalty; Избыточно частый статус
-Databases,H2,RISING,4.76,48.39,50.5,21.87,100.0,22.59,False,Избыточно частый статус
-Databases,Microsoft Access,RISING,4.08,32.26,34.67,23.4,100.0,29.76,True,Интерес ниже Adoption; Низкая Loyalty; Избыточно частый статус; Прошлый тренд падающий
-Databases,DuckDB,RISING,5.82,61.29,69.8,47.82,100.0,14.87,False,Избыточно частый статус
-Databases,Dynamodb,STABLE,9.42,70.97,52.77,7.49,68.73,35.72,False,
-Databases,Databricks SQL,RISING,4.3,38.71,54.87,24.18,100.0,22.73,False,Избыточно частый статус
-Databases,Elasticsearch,STABLE,15.05,77.42,48.96,3.01,57.53,42.06,False,
-Databases,BigQuery,RISING,6.83,64.52,57.04,18.77,96.93,19.9,False,Избыточно частый статус
-Databases,Neo4J,RISING,2.8,22.58,54.92,28.87,100.0,25.14,False,Избыточно частый статус
-Databases,InfluxDB,RISING,3.64,29.03,44.74,18.54,96.35,29.23,True,Низкая Loyalty; Избыточно частый статус
-Databases,"Other, please specify",RISING,4.93,54.84,76.24,31.99,100.0,13.9,False,Избыточно частый статус
-Databases,Clickhouse,RISING,3.61,25.81,66.26,43.45,100.0,21.25,False,Избыточно частый статус
-Databases,Cosmos DB,RISING,4.33,41.94,50.7,16.12,90.3,28.83,False,Избыточно частый статус
-Databases,IBM DB2,RISING,2.27,16.13,36.27,29.27,100.0,31.7,True,Низкая Loyalty; Избыточно частый статус
-Databases,Snowflake,RISING,4.56,45.16,51.19,14.61,86.53,30.28,True,Рост близок к порогу; Избыточно частый статус
-Databases,Firebase Realtime Database,RISING,4.25,35.48,52.85,12.1,80.26,34.68,True,Рост близок к порогу; Избыточно частый статус; Прошлый тренд падающий
-Databases,Pocketbase,RISING,1.08,9.68,55.77,39.03,100.0,26.82,False,Избыточно частый статус
-Databases,Cockroachdb,RISING,0.99,6.45,58.02,38.15,100.0,26.63,False,Избыточно частый статус
-Databases,Datomic,RISING,0.54,3.23,65.22,43.3,100.0,24.95,False,Избыточно частый статус
-Languages,Java,STABLE,27.89,87.76,49.11,-5.22,36.95,51.78,False,
-Languages,HTML/CSS,STABLE,58.97,95.92,59.95,8.1,70.26,28.98,False,
-Languages,Kotlin,RISING,10.95,71.43,55.35,16.31,90.77,22.76,False,Избыточно частый статус
-Languages,SQL,STABLE,59.16,97.96,65.39,4.3,60.74,32.28,False,
-Languages,C++,STABLE,24.6,81.63,56.28,-2.3,44.26,46.53,False,
-Languages,Bash/Shell (all shells),STABLE,51.93,91.84,58.99,6.75,66.88,31.74,False,
-Languages,Python,STABLE,58.76,93.88,63.26,-0.47,48.82,40.09,False,
-Languages,TypeScript,STABLE,44.3,89.8,66.6,0.34,50.85,38.58,False,
-Languages,PowerShell,STABLE,24.94,83.67,39.88,6.06,65.16,39.65,False,
-Languages,Groovy,RISING,3.89,46.94,29.06,10.45,76.11,42.38,True,Рост близок к порогу; Низкая Loyalty; Избыточно частый статус; Прошлый тренд падающий
-Languages,Julia,RISING,1.51,20.41,55.31,37.56,100.0,25.35,False,Избыточно частый статус
-Languages,JavaScript,STABLE,62.78,100.0,53.78,-1.66,45.84,43.65,False,
-Languages,C#,STABLE,27.42,85.71,64.49,-1.05,47.38,41.74,False,
-Languages,Go,RISING,16.72,73.47,60.19,16.08,90.2,21.31,False,Избыточно частый статус
-Languages,Lisp,RISING,2.64,36.73,64.15,34.76,100.0,20.25,False,Избыточно частый статус
-Languages,Rust,RISING,18.24,77.55,78.75,11.88,79.69,20.91,True,Рост близок к порогу; Избыточно частый статус
-Languages,MicroPython,RISING,2.76,38.78,46.71,23.33,100.0,25.17,True,Низкая Loyalty; Избыточно частый статус
-Languages,R,RISING,4.59,57.14,51.38,13.9,84.75,29.4,True,Рост близок к порогу; Избыточно частый статус
-Languages,C,STABLE,22.05,79.59,55.63,-1.63,45.93,46.11,False,
-Languages,MATLAB,RISING,3.68,42.86,31.49,13.22,83.06,38.44,True,Рост близок к порогу; Низкая Loyalty; Избыточно частый статус
-Languages,Assembly,RISING,7.32,67.35,57.59,24.55,100.0,17.62,False,Избыточно частый статус
-Languages,VBA,STABLE,3.96,48.98,28.03,9.7,74.24,43.41,False,
-Languages,Delphi,RISING,1.91,26.53,45.67,31.94,100.0,27.32,True,Низкая Loyalty; Избыточно частый статус; Прошлый тренд падающий
-Languages,Visual Basic (.Net),RISING,4.0,51.02,35.5,26.26,100.0,26.7,True,Низкая Loyalty; Избыточно частый статус; Прошлый тренд падающий
-Languages,Lua,STABLE,9.53,69.39,47.92,7.28,68.19,37.71,False,
-Languages,Fortran,RISING,1.72,24.49,42.47,26.92,100.0,28.59,True,Низкая Loyalty; Избыточно частый статус
-Languages,PHP,STABLE,17.88,75.51,46.54,7.53,68.83,36.86,False,
-Languages,Perl,RISING,3.86,44.9,39.47,25.89,100.0,26.42,True,Низкая Loyalty; Избыточно частый статус
-Languages,Nix,RISING,4.47,55.1,62.43,34.94,100.0,18.01,False,Избыточно частый статус
-Languages,Ruby,RISING,5.91,61.22,53.69,12.2,80.51,30.43,True,Рост близок к порогу; Избыточно частый статус
-Languages,OCaml,RISING,1.19,10.2,59.44,49.46,100.0,25.64,False,Избыточно частый статус
-Languages,Scala,RISING,2.22,28.57,48.99,20.78,100.0,26.02,True,Низкая Loyalty; Избыточно частый статус; Прошлый тренд падающий
-Languages,Swift,RISING,5.94,65.31,63.03,25.96,100.0,16.29,False,Избыточно частый статус
-Languages,Objective-C,RISING,2.56,32.65,27.84,13.33,83.34,40.91,True,Рост близок к порогу; Низкая Loyalty; Избыточно частый статус
-Languages,GDScript,RISING,4.1,53.06,60.79,36.02,100.0,18.8,False,Избыточно частый статус
-Languages,Dart,RISING,4.98,59.18,52.98,20.28,100.0,20.23,True,Избыточно частый статус; Прошлый тренд падающий
-Languages,Zig,RISING,2.86,40.82,66.48,37.69,100.0,18.93,False,Избыточно частый статус
-Languages,Haskell,RISING,2.33,30.61,56.57,42.21,100.0,23.44,False,Избыточно частый статус
-Languages,Gleam,RISING,1.26,16.33,60.93,50.4,100.0,24.27,False,Избыточно частый статус
-Languages,Elixir,RISING,2.63,34.69,71.84,51.62,100.0,18.24,False,Избыточно частый статус
-Languages,Solidity,RISING,0.85,4.08,54.44,34.07,100.0,28.06,False,Избыточно частый статус
-Languages,"Other, please specify",RISING,5.92,63.27,76.78,28.5,100.0,12.48,False,Избыточно частый статус
-Languages,Ada,RISING,1.24,13.27,55.0,35.22,100.0,26.51,False,Избыточно частый статус
-Languages,Clojure,RISING,1.34,18.37,57.96,35.7,100.0,24.86,False,Избыточно частый статус
-Languages,Erlang,RISING,1.57,22.45,58.79,50.05,100.0,24.0,False,Избыточно частый статус
-Languages,Mojo,RISING,0.59,2.04,61.67,39.09,100.0,26.19,False,Избыточно частый статус
-Languages,F#,RISING,1.24,13.27,59.29,33.68,100.0,25.22,False,Избыточно частый статус
-Languages,COBOL,RISING,1.08,8.16,38.89,28.04,100.0,32.11,True,Низкая Loyalty; Избыточно частый статус
-Languages,Prolog,RISING,0.93,6.12,42.31,29.23,100.0,31.39,True,Низкая Loyalty; Избыточно частый статус; Прошлый тренд падающий
-Web,React,STABLE,42.81,97.22,63.29,-2.1,44.75,41.82,False,
-Web,jQuery,STABLE,20.37,88.89,36.73,6.44,66.09,39.3,False,
-Web,Node.js,STABLE,47.9,100.0,62.58,-1.92,45.19,41.37,False,
-Web,Next.js,STABLE,21.26,94.44,52.33,0.75,51.86,41.61,False,
-Web,SvelteKit,RISING,5.78,38.89,75.87,49.08,100.0,16.41,False,Избыточно частый статус
-Web,Svelte,RISING,8.05,61.11,73.57,43.76,100.0,13.76,False,Избыточно частый статус
-Web,Deno,RISING,4.18,30.56,61.85,37.23,100.0,21.86,False,Избыточно частый статус
-Web,FastAPI,RISING,19.11,86.11,69.84,10.17,75.42,24.65,True,Рост близок к порогу; Избыточно частый статус
-Web,Express,STABLE,16.11,77.78,50.47,3.56,58.91,40.79,False,
-Web,Django,RISING,11.65,63.89,59.07,13.58,83.96,26.52,True,Рост близок к порогу; Избыточно частый статус; Прошлый тренд падающий
-Web,WordPress,RISING,13.71,72.22,36.71,14.87,87.17,30.21,True,Рост близок к порогу; Интерес ниже Adoption; Низкая Loyalty; Избыточно частый статус
-Web,ASP.NET Core,RISING,20.54,91.67,76.61,10.63,76.58,21.15,True,Рост близок к порогу; Избыточно частый статус
-Web,Blazor,RISING,6.95,52.78,65.34,26.56,100.0,17.48,False,Избыточно частый статус
-Web,ASP.NET,STABLE,14.34,75.0,43.84,8.9,72.25,35.86,False,
-Web,Flask,STABLE,12.9,66.67,52.08,4.59,61.47,40.57,False,
-Web,htmx,RISING,5.57,36.11,69.98,43.99,100.0,18.59,False,Избыточно частый статус
-Web,AngularJS,STABLE,6.15,47.22,29.71,4.63,61.56,50.15,False,
-Web,Vue,RISING,17.81,83.33,63.24,13.88,84.69,21.95,True,Рост близок к порогу; Избыточно частый статус
-Web,Spring Boot,RISING,13.2,69.44,67.66,12.8,82.0,24.19,True,Рост близок к порогу; Избыточно частый статус; Прошлый тренд падающий
-Web,Angular,STABLE,16.49,80.56,58.16,8.72,71.79,30.98,False,
-Web,Laravel,RISING,7.88,58.33,59.66,20.62,100.0,18.35,True,Избыточно частый статус; Прошлый тренд падающий
-Web,Axum,RISING,3.73,25.0,85.57,24.81,100.0,15.58,False,Избыточно частый статус
-Web,Symfony,RISING,4.13,27.78,62.54,20.05,100.0,22.07,False,Избыточно частый статус
-Web,"Other, please specify",RISING,7.29,55.56,87.8,29.06,100.0,10.33,False,Избыточно частый статус
-Web,Remix,RISING,1.78,8.33,47.22,24.08,100.0,29.58,True,Низкая Loyalty; Избыточно частый статус
-Web,Nuxt.js,RISING,4.56,33.33,59.1,28.51,100.0,22.27,False,Избыточно частый статус
-Web,Hono,RISING,2.86,19.44,61.18,27.87,100.0,23.73,False,Избыточно частый статус
-Web,Astro,RISING,6.37,50.0,72.71,46.36,100.0,15.69,False,Избыточно частый статус
-Web,Phoenix,RISING,2.63,16.67,80.89,31.88,100.0,18.23,False,Избыточно частый статус
-Web,NestJS,RISING,6.03,44.44,59.02,19.95,99.88,20.69,True,Избыточно частый статус; Прошлый тренд падающий
-Web,Preact,RISING,1.94,11.11,62.09,33.02,100.0,24.71,False,Избыточно частый статус
-Web,Fastify,RISING,3.57,22.22,53.71,16.76,91.91,30.0,False,Избыточно частый статус
-Web,Koa,RISING,0.92,2.78,51.95,26.0,100.0,29.0,False,Избыточно частый статус
-Web,SolidJS,RISING,1.56,5.56,66.67,34.11,100.0,24.16,False,Избыточно частый статус
-Web,Ruby on Rails,RISING,5.86,41.67,69.03,27.71,100.0,18.04,False,Избыточно частый статус
-Web,Drupal,RISING,2.07,13.89,51.66,24.37,100.0,27.42,False,Избыточно частый статус
+﻿category,skill,predicted_status,adoption_share_pct,adoption_index,loyalty_index,momentum_growth_pct,momentum_index,decay_index
+Databases,SQLite,STABLE,42.87,96.67,76.13,5.76,64.41,27.24
+Databases,PostgreSQL,STABLE,58.92,100.0,84.38,8.46,71.14,20.56
+Databases,MySQL,STABLE,35.73,93.33,54.9,-8.72,28.19,54.03
+Databases,Oracle,STABLE,9.56,73.33,44.22,-4.52,38.71,54.44
+Languages,Python,STABLE,58.76,93.75,63.26,-1.35,46.62,41.32
+Languages,Julia,STABLE,1.51,20.83,55.31,9.14,72.84,40.22
+Languages,JavaScript,STABLE,62.78,100.0,53.78,-3.52,41.19,46.21
+Languages,Java,STABLE,27.89,87.5,49.11,-3.54,41.14,49.52
+Languages,SQL,STABLE,59.16,97.92,65.39,-0.91,47.72,39.45
+Languages,Bash/Shell (all shells),STABLE,51.93,91.67,58.99,-1.1,47.24,42.57
+Languages,Kotlin,STABLE,10.95,70.83,55.35,2.37,55.92,42.01
+Languages,C++,STABLE,24.6,81.25,56.28,-1.14,47.15,45.0
+Languages,TypeScript,STABLE,44.3,89.58,66.6,-0.79,48.02,40.17
+Languages,PowerShell,STABLE,24.94,83.33,39.88,-2.64,43.39,51.67
+Languages,HTML/CSS,STABLE,58.97,95.83,59.95,-1.79,45.52,42.6
+Languages,Groovy,STABLE,3.89,47.92,29.06,-0.69,48.27,57.55
+Databases,Cloud Firestore,STABLE,4.91,53.33,47.37,-3.19,42.04,54.67
+Databases,MongoDB,STABLE,19.38,80.0,55.07,-7.14,32.15,53.8
+Databases,Supabase,STABLE,7.87,66.67,53.62,-0.58,48.55,47.21
+Databases,Redis,STABLE,28.81,90.0,67.61,-3.04,42.4,42.9
+Web,Deno,STABLE,4.18,31.43,61.85,8.44,71.09,37.63
+Web,FastAPI,STABLE,19.11,85.71,69.84,-4.44,38.9,44.8
+Web,Node.js,STABLE,47.9,100.0,62.58,-7.0,32.49,48.36
+Web,React,STABLE,42.81,97.14,63.29,-6.06,34.86,47.27
+Web,Svelte,RISING,8.05,60.0,73.57,16.74,91.85,18.41
+Web,Next.js,STABLE,21.26,94.29,52.33,-8.23,29.43,53.97
+Web,SvelteKit,RISING,5.78,40.0,75.87,22.91,100.0,16.24
+Web,jQuery,STABLE,20.37,88.57,36.73,-7.56,31.1,58.59
+Web,Django,STABLE,11.65,62.86,59.07,-4.08,39.81,50.95
+Web,Express,STABLE,16.11,77.14,50.47,-6.71,33.22,55.02
+Languages,Visual Basic (.Net),STABLE,4.0,52.08,35.5,-0.75,48.12,55.07
+Languages,Go,STABLE,16.72,72.92,60.19,1.86,54.64,40.95
+Languages,C#,STABLE,27.42,85.42,64.49,-1.81,45.48,42.83
+Languages,MATLAB,STABLE,3.68,43.75,31.49,-0.69,48.26,57.45
+Languages,Fortran,STABLE,1.72,25.0,42.47,-3.32,41.7,60.57
+Languages,Delphi,STABLE,1.91,27.08,45.67,0.92,52.3,53.47
+Languages,MicroPython,STABLE,2.76,39.58,46.71,-6.25,34.37,61.15
+Languages,Assembly,STABLE,7.32,66.67,57.59,3.37,58.43,40.59
+Languages,Lua,STABLE,9.53,68.75,47.92,-4.12,39.7,53.48
+Languages,R,STABLE,4.59,58.33,51.38,-2.93,42.66,52.37
+Languages,Rust,RISING,18.24,77.08,78.75,11.52,78.8,21.47
+Languages,VBA,STABLE,3.96,50.0,28.03,-0.13,49.66,56.78
+Languages,Lisp,STABLE,2.64,37.5,64.15,7.55,68.87,37.25
+Languages,C,STABLE,22.05,79.17,55.63,-2.05,44.87,46.76
+Databases,Microsoft SQL Server,STABLE,27.59,86.67,58.73,-5.38,36.54,49.28
+Databases,MariaDB,STABLE,20.64,83.33,60.58,-5.66,35.86,49.6
+Web,WordPress,STABLE,13.71,71.43,36.71,-3.68,40.79,55.84
+Web,ASP.NET Core,STABLE,20.54,91.43,76.61,1.62,54.04,33.58
+Web,Blazor,STABLE,6.95,54.29,65.34,7.39,68.47,34.6
+Web,ASP.NET,STABLE,14.34,74.29,43.84,-5.04,37.41,55.13
+Databases,Valkey,RISING,5.09,56.67,74.18,36.48,100.0,14.25
+Databases,Cassandra,STABLE,2.53,20.0,45.23,0.03,50.07,55.89
+Web,Flask,STABLE,12.9,65.71,52.08,-6.2,34.51,55.54
+Databases,Amazon Redshift,STABLE,2.26,13.33,42.55,-0.91,47.72,58.99
+Web,htmx,RISING,5.57,37.14,69.98,12.6,81.5,28.61
+Languages,PHP,STABLE,17.88,75.0,46.54,-3.09,42.28,51.53
+Databases,H2,STABLE,4.76,50.0,50.5,-2.24,44.4,52.93
+Web,AngularJS,STABLE,6.15,48.57,29.71,-3.06,42.36,60.5
+Languages,Perl,STABLE,3.86,45.83,39.47,-2.1,44.74,56.68
+Databases,DuckDB,RISING,5.82,60.0,69.8,21.22,100.0,15.06
+Databases,Microsoft Access,STABLE,4.08,33.33,34.67,-2.42,43.96,60.42
+Web,Vue,STABLE,17.81,82.86,63.24,-0.66,48.35,42.01
+Languages,Nix,STABLE,4.47,56.25,62.43,9.58,73.96,32.16
+Languages,Ruby,STABLE,5.91,62.5,53.69,-3.14,42.14,51.34
+Web,Spring Boot,STABLE,13.2,68.57,67.66,-1.35,46.64,43.76
+Languages,OCaml,STABLE,1.19,10.42,59.44,5.14,62.84,46.04
+Databases,Databricks SQL,STABLE,4.3,40.0,54.87,4.74,61.85,43.52
+Databases,Dynamodb,STABLE,9.42,70.0,52.77,-5.18,37.04,53.3
+Databases,Elasticsearch,STABLE,15.05,76.67,48.96,-7.73,30.68,56.94
+Web,Angular,STABLE,16.49,80.0,58.16,-4.95,37.61,49.87
+Languages,Swift,STABLE,5.94,64.58,63.03,2.9,57.25,39.92
+Languages,Objective-C,STABLE,2.56,33.33,27.84,0.97,52.42,57.82
+Languages,Scala,STABLE,2.22,29.17,48.99,3.18,57.94,49.06
+Languages,GDScript,STABLE,4.1,54.17,60.79,6.7,66.75,36.92
+Databases,BigQuery,STABLE,6.83,63.33,57.04,-1.76,45.61,48.3
+Web,Laravel,STABLE,7.88,57.14,59.66,-0.81,47.98,47.14
+Web,Axum,RISING,3.73,25.71,85.57,10.0,75.0,29.22
+Languages,Dart,STABLE,4.98,60.42,52.98,-1.12,47.2,49.08
+Web,Symfony,STABLE,4.13,28.57,62.54,2.37,55.92,46.2
+Languages,Zig,STABLE,2.86,41.67,66.48,6.12,65.3,37.89
+Languages,Haskell,STABLE,2.33,31.25,56.57,5.93,64.82,42.69
+Web,Remix,STABLE,1.78,8.57,47.22,0.29,50.73,56.65
+Web,Nuxt.js,STABLE,4.56,34.29,59.1,7.04,67.61,39.94
+Databases,Neo4J,STABLE,2.8,23.33,54.92,4.61,61.52,46.19
+Languages,Gleam,STABLE,1.26,16.67,60.93,5.35,63.37,44.37
+Web,Hono,STABLE,2.86,20.0,61.18,9.65,74.12,37.88
+Web,Astro,RISING,6.37,51.43,72.71,23.77,100.0,15.47
+Languages,Elixir,RISING,2.63,35.42,71.84,12.96,82.39,27.82
+Web,Phoenix,RISING,2.63,17.14,80.89,10.25,75.64,31.56
+Databases,InfluxDB,STABLE,3.64,30.0,44.74,-2.86,42.85,58.51
+Web,NestJS,STABLE,6.03,45.71,59.02,1.92,54.79,45.3
+Languages,Solidity,STABLE,0.85,4.17,54.44,4.64,61.59,49.17
+Web,Preact,RISING,1.94,11.43,62.09,10.17,75.42,38.18
+Databases,Clickhouse,RISING,3.61,26.67,66.26,17.68,94.19,24.32
+Languages,Ada,STABLE,1.24,13.54,55.0,5.83,64.57,45.96
+Languages,Clojure,RISING,1.34,18.75,57.96,12.69,81.72,34.85
+Languages,Mojo,STABLE,0.59,2.08,61.67,7.03,67.57,44.02
+Languages,Erlang,STABLE,1.57,22.92,58.79,3.94,59.84,46.01
+Languages,F#,STABLE,1.24,13.54,59.29,7.75,69.37,42.03
+Web,Koa,STABLE,0.92,2.86,51.95,-0.02,49.95,56.51
+Web,SolidJS,RISING,1.56,5.71,66.67,14.03,85.07,32.35
+Web,Fastify,STABLE,3.57,22.86,53.71,-0.89,47.78,54.18
+Web,Ruby on Rails,STABLE,5.86,42.86,69.03,6.16,65.4,36.89
+Databases,Cosmos DB,STABLE,4.33,43.33,50.7,-2.75,43.13,54.57
+Databases,IBM DB2,STABLE,2.27,16.67,36.27,-0.88,47.79,60.33
+Web,Drupal,STABLE,2.07,14.29,51.66,-1.49,46.27,56.91
+Languages,COBOL,STABLE,1.08,8.33,38.89,0.14,50.35,59.39
+Databases,Snowflake,STABLE,4.56,46.67,51.19,1.63,54.06,47.91
+Databases,Firebase Realtime Database,STABLE,4.25,36.67,52.85,-2.27,44.33,54.26
+Databases,Pocketbase,STABLE,1.08,10.0,55.77,2.38,55.94,51.0
+Databases,Cockroachdb,STABLE,0.99,6.67,58.02,4.72,61.79,47.61
+Languages,Prolog,STABLE,0.93,6.25,42.31,3.4,58.5,54.19
+Databases,Datomic,STABLE,0.54,3.33,65.22,7.5,68.75,42.12
