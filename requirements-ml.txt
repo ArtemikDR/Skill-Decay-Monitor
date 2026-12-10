@@ -1,0 +1,7 @@
+# Training has its own environment; the website does not import these packages.
+numpy>=1.26,<3
+pandas>=2.2,<4
+catboost==1.2.10
+scikit-learn==1.9.1
+joblib==1.6.0
+scipy==1.17.1

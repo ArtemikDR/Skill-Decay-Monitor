@@ -15,14 +15,15 @@ DATA = BASE / "data"
 SOURCE = DATA / "forecast_2027.csv"
 
 
-def calculate_adoption():
-    if not SOURCE.exists():
+def calculate_adoption(source=SOURCE, output_dir=DATA, base_year=2026):
+    source, output_dir = Path(source), Path(output_dir)
+    if not source.exists():
         raise FileNotFoundError(
-            f"Не найден {SOURCE}"
+            f"Не найден {source}"
         )
 
     df = pd.read_csv(
-        SOURCE,
+        source,
         encoding="utf-8-sig",
     )
 
@@ -86,7 +87,7 @@ def calculate_adoption():
     ]
 
     result.to_csv(
-        DATA / "adoption_index_2026.csv",
+        output_dir / f"adoption_index_{base_year}.csv",
         index=False,
         encoding="utf-8-sig",
     )
