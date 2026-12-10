@@ -108,6 +108,11 @@ def home() -> Any:
     return app.send_static_file("index.html")
 
 
+@app.get("/healthz")
+def health_check() -> Any:
+    return jsonify(status="ok")
+
+
 @app.get("/api/vacancy-evidence")
 def vacancy_evidence() -> Any:
     return send_file(ROOT / 'data/results/vacancy_evidence.json', mimetype='application/json')

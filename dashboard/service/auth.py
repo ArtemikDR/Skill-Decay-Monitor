@@ -11,10 +11,16 @@ import hmac
 import os
 
 LOGIN = os.environ.get("SDM_DEVELOPER_LOGIN", "grande_inkvisitor")
-PASSWORD_SALT = bytes.fromhex(os.environ.get("SDM_DEVELOPER_PASSWORD_SALT", "0974067e9c9048773a9a76cb8924d414"))
-PASSWORD_HASH = os.environ.get("SDM_DEVELOPER_PASSWORD_HASH", "2a3d43d5ca61508f304a3f281813803781ec217fdf2ee88db9b55e1286c17c9e")
+PASSWORD_SALT = os.environ.get("SDM_DEVELOPER_PASSWORD_SALT", "")
+PASSWORD_HASH = os.environ.get("SDM_DEVELOPER_PASSWORD_HASH", "")
 
 
 def verify_password(password: str) -> bool:
-    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), PASSWORD_SALT, 310_000).hex()
+    if not PASSWORD_SALT or not PASSWORD_HASH:
+        return False
+    try:
+        salt = bytes.fromhex(PASSWORD_SALT)
+    except ValueError:
+        return False
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, 310_000).hex()
     return hmac.compare_digest(digest, PASSWORD_HASH)
