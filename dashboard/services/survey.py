@@ -1,6 +1,15 @@
+# =============================================================================
+# Модуль: dashboard/services/survey.py
+# Назначение: Подготовка каталога технологий по ежегодным опросам разработчиков.
+# Входные данные: CSV с годовыми показателями Stack Overflow Developer Survey.
+# Выходные данные: Каталог технологий с динамикой доли и зарплат.
+# Зависимости: csv, src.analytics.survey_trend.
+# Версия: 0.9
+# =============================================================================
 import csv
 from functools import cache
 from pathlib import Path
+from typing import Any
 
 from src.analytics.survey_trend import salary_baselines, trend
 
@@ -8,7 +17,7 @@ SOURCE = Path(__file__).resolve().parents[2] / "data/results/stackoverflow_annua
 
 
 @cache
-def survey_catalog():
+def survey_catalog() -> list[dict[str, Any]]:
     groups = {}
     with SOURCE.open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream):

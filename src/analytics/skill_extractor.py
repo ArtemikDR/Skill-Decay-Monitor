@@ -5,7 +5,7 @@
 #             в текстовых полях (job_title, role_family, label, description) через регулярные выражения.
 # Входные данные: DataFrame pandas с текстовыми колонками.
 # Выходные данные: DataFrame с добавленной колонкой extracted_skills (list).
-# Автор: Мешков Артём | Дата: 2026 | Версия: 0.3.0
+# Автор: Мешков Артём | Дата: 2026 | Версия: 0.9
 # =============================================================================
 import re
 import pandas as pd
@@ -14,12 +14,12 @@ from typing import List, Dict, Set
 
 class SkillExtractor:
     """ """
-    def __init__(self):
+    def __init__(self) -> None:
         """
 
         """
         # словарь с работами, \b это границы слова чтобы код не искал одно внутри другого, \ это обработка спец символов а r значит чтобы питон их игнорил а как ровного пацана обработал
-        self.skills_dict = {
+        self.skills_dict: Dict[str, str] = {
             # Языки программирования
             "Python": r"\bpython\b",
             "R": r"\br\b|\blanguage r\b",
@@ -64,7 +64,7 @@ class SkillExtractor:
         }
 
         # компилируем выражения с высокой скоростью
-        self.compiled_patterns = {
+        self.compiled_patterns: Dict[str, re.Pattern[str]] = {
             skill: re.compile(pattern, re.IGNORECASE) # компилируем,игнорируя регистр
             for skill, pattern in self.skills_dict.items() # перебираем ключи и значения словаря выше
         }

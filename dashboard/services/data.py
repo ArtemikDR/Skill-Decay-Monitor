@@ -1,5 +1,14 @@
+# =============================================================================
+# Модуль: dashboard/services/data.py
+# Назначение: Подготовка исторического каталога навыков и расчётных метрик.
+# Входные данные: CSV с вакансиями и заработными платами.
+# Выходные данные: История зарплат, спроса и индексов в формате словаря.
+# Зависимости: pandas, src.analytics.metrics_calculator, src.analytics.skill_extractor.
+# Версия: 0.9
+# =============================================================================
 from functools import cache
 from pathlib import Path
+from typing import Any
 
 import pandas as pd
 
@@ -11,7 +20,7 @@ DATASET = ROOT / "data" / "Initial data" / "ai_jobs_salaries_clean.csv"
 
 
 @cache
-def history_catalog():
+def history_catalog() -> dict[str, Any]:
     frame = pd.read_csv(DATASET, low_memory=False)
     for field in ("salary_in_usd", "work_year"):
         frame[field] = pd.to_numeric(frame[field], errors="coerce")

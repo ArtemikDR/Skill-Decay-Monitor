@@ -1,13 +1,22 @@
+# =============================================================================
+# Модуль: src/analytics/survey_trend.py
+# Назначение: Расчёт динамики распространённости технологий по данным опроса.
+# Входные данные: Годовые доли упоминаний и медианные зарплаты разработчиков.
+# Выходные данные: Индекс, статус динамики и поясняющие показатели.
+# Зависимости: Стандартные математические библиотеки Python.
+# Версия: 0.9
+# =============================================================================
 """Динамика доли пользователей и относительной зарплаты в одном опросе."""
 from math import exp, expm1, isclose, log, log1p, sqrt
 from statistics import median
+from typing import Any
 
 
 SHARE_WEIGHT = 0.4
 ANNUAL_BAND = 0.10
 
 
-def comparable(first, last):
+def comparable(first: dict[str, Any], last: dict[str, Any]) -> bool:
     return last["year"] > first["year"] and all(
         0 < year["mentions"] <= year["answered"]
         and year["paid"] >= 30
@@ -17,7 +26,7 @@ def comparable(first, last):
     )
 
 
-def salary_baselines(items, start, stop):
+def salary_baselines(items: list[dict[str, Any]], start: int, stop: int) -> dict[str, float]:
     changes = {}
     for item in items:
         first, last = item["years"][start], item["years"][stop]
@@ -27,7 +36,7 @@ def salary_baselines(items, start, stop):
     return {category: median(values) for category, values in changes.items()}
 
 
-def direction(log_growth, band=ANNUAL_BAND):
+def direction(log_growth: float, band: float = ANNUAL_BAND) -> str:
     limit = log1p(band)
     if isclose(abs(log_growth), limit, abs_tol=1e-12):
         return "STABLE"
@@ -38,7 +47,8 @@ def direction(log_growth, band=ANNUAL_BAND):
     return "STABLE"
 
 
-def trend(first, last, salary_baseline, weight=SHARE_WEIGHT, band=ANNUAL_BAND):
+def trend(first: dict[str, Any], last: dict[str, Any], salary_baseline: float | None,
+          weight: float = SHARE_WEIGHT, band: float = ANNUAL_BAND) -> dict[str, Any]:
     if not comparable(first, last) or salary_baseline is None:
         return {"method": "survey_trend_v2", "index": None, "status": "UNKNOWN",
                 "share_change_pct": None, "salary_change_pct": None, "signal_annual_pct": None,

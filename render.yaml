@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: skill-decay-monitor
+    branch: new
+    runtime: docker
+    region: frankfurt
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    disk:
+      name: sdm-profiles
+      mountPath: /var/lib/skill-decay
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000
+      - key: SDM_PROFILE_DIR
+        value: /var/lib/skill-decay
+      - key: SDM_HTTPS
+        value: "1"
+      - key: SDM_SESSION_SECRET
+        generateValue: true
+      - key: SDM_DEVELOPER_LOGIN
+        value: grande_inkvisitor
+      - key: SDM_DEVELOPER_PASSWORD_SALT
+        sync: false
+      - key: SDM_DEVELOPER_PASSWORD_HASH
+        sync: false
+

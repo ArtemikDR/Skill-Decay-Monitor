@@ -6,7 +6,7 @@
 # Входные данные: data/Initial data/ai_jobs_salaries_clean.csv (72k+ записей)
 # Выходные данные: data/results/skill_decay_results.csv (метрики SGR, DV, DI)
 # Зависимости: pandas, SkillExtractor, MetricsCalculator
-# Автор: Мешков Артём | Дата: 2026 | Версия: 0.3.0
+# Автор: Мешков Артём | Дата: 2026 | Версия: 0.9
 # =============================================================================
 
 import pandas as pd
@@ -14,7 +14,7 @@ from src.analytics.skill_extractor import SkillExtractor #импорт клас�
 from src.analytics.metrics_calculator import MetricsCalculator #рассчитывание метрик импорт тоже
 
 
-def main():
+def main() -> None:
     print("~" * 60)
     print("SKILL DECAY MONITOR")
     print("~" * 60)

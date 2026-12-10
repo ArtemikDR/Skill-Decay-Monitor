@@ -6,7 +6,7 @@
 # Выходные данные: Словарь с классификацией, статистикой и списком вакансий.
 # Автор: Мешков Артём
 # Дата: 2026
-# Версия: 3.0
+# Версия: 0.9
 # =============================================================================
 
 import re
@@ -15,14 +15,14 @@ from src.analytics.skill_extractor import SkillExtractor #класс котор�
 import pandas as pd #для чтения csv
 import numpy as np #для метрики и чиселок
 from pathlib import Path #путь
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 from collections import Counter #считает сколько раз встретился навык
 
 
 class HHAnalyzer: #класс который собирает статистику из ответа хх
     """Анализатор вакансий от API hh.ru с классификацией перспективности."""
 
-    def __init__(self): #вызывается когда делаем HHAnalyzer(), self это наш объект
+    def __init__(self) -> None: #вызывается когда делаем HHAnalyzer(), self это наш объект
         """Инициализация: загружаем Decay Index из CSV."""
         project_root = Path(__file__).resolve().parent.parent.parent #берем путь этого файла и поднимаемся
         self.decay_path = project_root / 'data' / 'results' / 'skill_decay_results.csv' #собираем путь к америка фембоям
@@ -63,12 +63,12 @@ class HHAnalyzer: #класс который собирает статистик
 
         return None
 
-    def _extract_skills_from_json(self, vacancy: Dict) -> List[str]: #берем одну вакансию словарем, вернем список ее навыков
+    def _extract_skills_from_json(self, vacancy: Dict[str, Any]) -> List[str]: #берем одну вакансию словарем, вернем список ее навыков
         """Собирает навыки из полей вакансии без повторов внутри одной записи."""
         skills = {}
         known_names = {name.casefold(): name for name in self.skill_extractor.skills_dict} # casefold убирает различия регистра
 
-        def add_skill(name): #внутренняя функция чтобы одинаково добавлять навыки из разных полей
+        def add_skill(name: Any) -> None: #внутренняя функция чтобы одинаково добавлять навыки из разных полей
             if not isinstance(name, str) or not name.strip():
                 return
             name = name.strip()
@@ -91,7 +91,7 @@ class HHAnalyzer: #класс который собирает статистик
 
         return list(skills.values()) #берем значения словаря и возвращаем обычный список навыков
 
-    def analyze_profession_with_verdict(self, vacancies_data: Dict, query: str) -> Dict: #основной метод, на вход ответ хх и запрос, обратно вся статистика словарем
+    def analyze_profession_with_verdict(self, vacancies_data: Dict[str, Any], query: str) -> Dict[str, Any]: #основной метод, на вход ответ хх и запрос, обратно вся статистика словарем
         """
         Анализирует JSON-ответ от API hh.ru и выдаёт вердикт о перспективности.
 

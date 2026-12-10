@@ -6,19 +6,19 @@
 # Классификация: RISING, STABLE, DECLINING, OBSOLETE.
 # Входные данные: DataFrame с колонками work_year, salary_in_usd, extracted_skills.
 # Выходные данные: DataFrame с итоговыми метриками и категориями навыков.
-# Автор: Мешков Артём | Дата: 2026 | Версия: 0.3.0
+# Автор: Мешков Артём | Дата: 2026 | Версия: 0.9
 # =============================================================================
 import pandas as pd
 import numpy as np
-from typing import Dict, List
+from typing import Any, Dict
 
 
 class MetricsCalculator:
 
-    def __init__(self, df: pd.DataFrame): #принимает датасетс данными о работах семпаев(который мы сделали новый)
+    def __init__(self, df: pd.DataFrame) -> None: #принимает датасетс данными о работах семпаев(который мы сделали новый)
         self.df = df.copy() #чтобы исходняк не трогали создаем копию в селф(харм) (принцип иммутабельности)
 
-    def calculate_salary_growth_rate(self, skill: str) -> Dict: #принимаем скилл а вернем словарь с метриками цыфрами для введнего навфка
+    def calculate_salary_growth_rate(self, skill: str) -> Dict[str, Any]: #принимаем скилл а вернем словарь с метриками цыфрами для введнего навфка
         skill_data = self.df[self.df['extracted_skills'].apply(lambda x: skill in x)] #берем новую колонку и проверяем есть ли навык в списке и оставляем ток трушных
 
         if len(skill_data) == 0: #если ниче нет прям
@@ -46,7 +46,7 @@ class MetricsCalculator:
             "salary_growth_rate": round(sgr, 2) #округления до 2 знаков
         }
 
-    def calculate_demand_velocity(self, skill: str) -> Dict: #на вход навык на выход слоавь спроса на навык
+    def calculate_demand_velocity(self, skill: str) -> Dict[str, Any]: #на вход навык на выход слоавь спроса на навык
         skill_data = self.df[self.df['extracted_skills'].apply(lambda x: skill in x)] #оставляем только  нужное
 
         if len(skill_data) == 0: #тоже
@@ -74,7 +74,7 @@ class MetricsCalculator:
             "demand_velocity": round(dv, 2) #словарь спроса
         }
 
-    def calculate_decay_index(self, skill: str) -> Dict:
+    def calculate_decay_index(self, skill: str) -> Dict[str, Any]:
         sgr_data = self.calculate_salary_growth_rate(skill) #вызываем прошлые методы для словарей
         dv_data = self.calculate_demand_velocity(skill)
 
@@ -91,7 +91,7 @@ class MetricsCalculator:
         }
 
     @staticmethod
-    def index_from_changes(growth, velocity):
+    def index_from_changes(growth: float, velocity: float) -> float:
         sgr_norm = max(0, min(1, (growth + 50) / 100)) #нормализируем значние(из процентов) к 0-1 и образаем если не попадает в диапазон
         dv_norm = max(0, min(1, velocity / 5)) #тоже самое к 0-1
         decay_index = 1 - (sgr_norm * 0.6 + dv_norm * 0.4) #чем ниже эта переменная тем лучше  значит что навык жив
@@ -107,7 +107,7 @@ class MetricsCalculator:
             return "DECLINING"
         else:
             return "OBSOLETE"
-    def get_skill_history(self, skill: str) -> Dict:
+    def get_skill_history(self, skill: str) -> Dict[str, Any]:
         """
         Возвращает полную историю навыка по годам:
         медианная зарплата, количество вакансий, метрики и вердикт.
