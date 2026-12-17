@@ -1,4 +1,4 @@
-let vacancyMap;
+let vacancyMapResize;
 const compact = value => value == null ? 'Нет данных' : Number(value.toFixed(2)).toLocaleString('ru-RU');
 function renderFolio(d) {
   const p=d.profession, m=p.means, rows=d.vacancies, drawer=byId('vac-dossier');
@@ -40,31 +40,72 @@ function renderFolio(d) {
   for(const t of p.technologies){const detail=el('details');detail.append(el('summary',t.name+' · вакансий: '+t.count+' · DI '+compact(t.decay_index)),
     el('p','Данные SDM: '+(t.valid?'полные':'недостаточно')+' · Adoption '+compact(t.adoption_index)+' · Momentum '+compact(t.momentum_index)+' · Loyalty '+compact(t.loyalty_index)),
     el('p','Прогноз технологии: '+(t.forecast||'Нет данных')+' · Изменение распространённости: '+(t.growth==null?'Нет данных':compact(t.growth)+'%')));tech.append(detail);}
-  if(vacancyMap)vacancyMap.remove();
+  if(vacancyMapResize)vacancyMapResize.disconnect();
   drawer.hidden=true;
-  const map=vacancyMap=L.map('vac-map',{scrollWheelZoom:false}).setView([56,55],4);
-  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-  tiles.once('tileerror',()=>{const hint=el('small',' Часть картографической подложки недоступна. Координаты меток сохранены.');byId('map-note').append(hint);});
-  const note=byId('map-note'),picker=byId('vac-picker'), layer=L.layerGroup().addTo(map);
-  const cities=new Map(), points=[],centres={'Москва':[55.7558,37.6173],'Санкт-Петербург':[59.9343,30.3351]};
-  const seed=Math.random()*360;
-  picker.replaceChildren(new Option('Выберите объявление',''));
-  rows.forEach((v,i)=>{
-    const city=v['Город'];if(!cities.has(city))cities.set(city,(seed+cities.size*137.508)%360);
-    picker.add(new Option(v['Должность']+' · '+city,String(i)));
-    const exact=Number.isFinite(v.latitude)&&Number.isFinite(v.longitude)&&Math.abs(v.latitude)<=85&&Math.abs(v.longitude)<=180;
-    const ll=exact?[v.latitude,v.longitude]:centres[city];
-    if(ll)points.push({ll,i,city,exact});
+  const surface=byId('vac-map'),note=byId('map-note'),picker=byId('vac-picker');
+  const canvas=el('canvas'),ctx=canvas.getContext('2d');
+  canvas.id='vacancy-points';canvas.tabIndex=rows.length?0:-1;
+  canvas.setAttribute('aria-label','Вакансии: '+rows.length+' точек. Стрелки выбирают точку, Enter открывает досье.');
+  canvas.setAttribute('role','group');
+  const svgNS='http://www.w3.org/2000/svg';
+  const guides=document.createElementNS(svgNS,'svg'),paper=el('div'),zoomControls=el('div');
+  guides.id='vacancy-map-guides';guides.setAttribute('aria-hidden','true');guides.setAttribute('hidden','');
+  const rays=Array.from({length:4},()=>{
+    const ray=document.createElementNS(svgNS,'path');ray.setAttribute('pathLength','1');guides.append(ray);return ray;
   });
+  paper.className='vacancy-map-background';paper.setAttribute('aria-hidden','true');
+  zoomControls.className='vacancy-map-zoom';zoomControls.setAttribute('role','group');zoomControls.setAttribute('aria-label','Масштаб карты');
+  function zoomButton(label,icon){
+    const button=el('button',icon);button.type='button';button.setAttribute('aria-label',label);
+    zoomControls.append(button);return button;
+  }
+  const minus=zoomButton('Уменьшить карту','−'),plus=zoomButton('Увеличить карту','+');
+  surface.replaceChildren(paper,canvas,guides,zoomControls);
+  let exactCount=0,centerCount=0;
+  const choices=document.createDocumentFragment();choices.append(new Option('Выберите объявление',''));
+  rows.forEach((v,i)=>{
+    const city=v['Город'];
+    choices.append(new Option(v['Должность']+' · '+city,String(i)));
+    const exact=Number.isFinite(v.latitude)&&Number.isFinite(v.longitude)&&Math.abs(v.latitude)<=85&&Math.abs(v.longitude)<=180;
+    if(exact)exactCount++;
+    else if(city==='Москва'||city==='Санкт-Петербург')centerCount++;
+  });
+  picker.replaceChildren(choices);
   byId('map-label').textContent=d.query;
-  note.textContent='Точные адреса: '+points.filter(p=>p.exact).length+'. По центру города: '+points.filter(p=>!p.exact).length+'. Без геопривязки: '+(rows.length-points.length)+'. Все объявления доступны в списке.';
-  const anchors=new Map();
+  note.textContent='Точные адреса: '+exactCount+'. По центру города: '+centerCount+'. Без геопривязки: '+(rows.length-exactCount-centerCount)+'. Все объявления доступны в списке.';
+  let layout=[],positions=[],width=0,height=0,pitch=0,radius=0,hover=-1,keyboard=-1,animations=[];
+  let zoom=1,offsetX=0,offsetY=0,drag=null,ignoreClick=false;
+  const maxZoom=4;
+  const ink=['#ad3331','#4b7863','#a96a39','#705178','#527883','#76633f','#974962','#7b5439'];
+  const halos=ink.map(color=>{
+    const sprite=el('canvas');sprite.width=sprite.height=48;
+    const c=sprite.getContext('2d'),g=c.createRadialGradient(24,24,0,24,24,24);
+    g.addColorStop(0,color+'c0');g.addColorStop(.35,color+'80');g.addColorStop(1,color+'00');
+    c.fillStyle=g;c.fillRect(0,0,48,48);return sprite;
+  });
+  function project(p){return {x:p.x*zoom+offsetX,y:p.y*zoom+offsetY};}
+  function showGuide(i,animate=true){
+    const p=layout[i];hover=p?i:-1;canvas.dataset.pointHover=String(hover>=0);
+    if(!p){
+      guides.setAttribute('hidden','');animations.forEach(a=>a.cancel());animations=[];return;
+    }
+    const {x,y}=project(p);
+    if(x<0||x>width||y<0||y>height){showGuide(-1);return;}
+    const paths=[`M ${x} 0 V ${y}`,`M ${x} ${height} V ${y}`,`M 0 ${y} H ${x}`,`M ${width} ${y} H ${x}`];
+    rays.forEach((ray,j)=>ray.setAttribute('d',paths[j]));
+    guides.removeAttribute('hidden');
+    if(animate){
+      animations.forEach(a=>a.cancel());animations=[];
+      if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+        animations=rays.map(ray=>ray.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:420,easing:'cubic-bezier(.27,.65,.41,1)'}));
+    }
+  }
   function arrow(){
-    const svg=byId('folio-arrow'),anchor=anchors.get(Number(picker.value));
+    const svg=byId('folio-arrow'),anchor=layout[Number(picker.value)];
     svg.style.visibility='hidden';
     if(!anchor||drawer.hidden||!picker.value)return;
-    const rect=svg.parentElement.getBoundingClientRect(),r=anchor.getBoundingClientRect(),box=drawer.getBoundingClientRect(),view=byId('vac-map').getBoundingClientRect();
-    let x=r.left+r.width/2,y=r.top+r.height/2;
+    const rect=svg.parentElement.getBoundingClientRect(),r=canvas.getBoundingClientRect(),box=drawer.getBoundingClientRect(),view=surface.getBoundingClientRect();
+    const point=project(anchor);let x=r.left+point.x,y=r.top+point.y;
     if(x<view.left||x>view.right||y<view.top||y>view.bottom)return;
     x-=rect.left;y-=rect.top;
     const stacked=box.top>=view.bottom,ex=stacked?box.left+box.width*.5-rect.left:box.left-rect.left-2,ey=stacked?box.top-rect.top-3:box.top-rect.top+Math.min(155,box.height*.3);
@@ -84,17 +125,147 @@ function renderFolio(d) {
     if(group?.length>1){const choices=el('select');group.forEach(q=>choices.add(new Option(rows[q.i]['Должность'],q.i)));choices.value=i;choices.onchange=()=>open(+choices.value,group);drawer.append(el('p','В этой группе: '+group.length),choices);}
   }
   picker.onchange=()=>{if(picker.value!=='')open(+picker.value);};
-  function fit(){if(points.length)map.fitBounds(points.map(p=>p.ll),{padding:[35,45],maxZoom:points.every(q=>!q.exact)?11:15});}
-  function draw(){
-    anchors.clear();layer.clearLayers();const groups=new Map();
-    for(const p of points){const xy=map.project(p.ll);const k=p.city+'|'+Math.floor(xy.x/36)+'|'+Math.floor(xy.y/36);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p);}
-    for(const group of groups.values()){const p=group[0];const dot=el('span',group.length>1?String(group.length):'');dot.style.setProperty('--h',cities.get(p.city));dot.className='glow-pin';
-      const marker=L.marker(p.ll,{title:p.city+' · '+group.length,icon:L.divIcon({html:dot,className:'folio-pin',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(layer);
-      group.forEach(q=>anchors.set(q.i,marker.getElement()));
-      marker.on('click',()=>open(p.i,group));marker.getElement().onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(p.i,group);}};}
+  function scatter(fieldWidth,fieldHeight){
+    // Seeded dart throwing: irregular positions, no visible grid or point collisions.
+    let seed=2166136261;
+    for(const c of String(d.query))seed=Math.imul(seed^c.charCodeAt(0),16777619);
+    const random=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)/4294967296;};
+    if(!seed)seed=1;
+    const minGap=Math.sqrt(fieldWidth*fieldHeight/Math.max(1,rows.length))*.51;
+    const points=[];
+    for(let i=0;i<rows.length;i++){
+      let best,bestDistance=-1;
+      for(let attempt=0;attempt<24;attempt++){
+        const x=random(),y=random();let distance=Infinity;
+        for(const p of points){
+          const q=((p.x-x)*fieldWidth)**2+((p.y-y)*fieldHeight)**2;
+          if(q<distance)distance=q;
+          if(distance<=bestDistance)break;
+        }
+        if(distance>bestDistance){bestDistance=distance;best={x,y};}
+        if(distance>=minGap**2)break;
+      }
+      best.color=Math.floor(random()*ink.length);points.push(best);
+    }
+    return points;
   }
-  map.on('move zoomend resize',()=>requestAnimationFrame(arrow)); map.on('zoomend',draw);fit();draw();byId('fit-map').onclick=fit;
-  const size=new ResizeObserver(()=>map.invalidateSize());size.observe(byId('vac-map'));map.once('unload',()=>size.disconnect());
+  function paint(){
+    if(!ctx||!width||!height)return;
+    const dpr=canvas.width/width;
+    ctx.setTransform(dpr,0,0,canvas.height/height,0,0);
+    ctx.clearRect(0,0,width,height);
+    paper.style.transform=`translate(${offsetX}px,${offsetY}px) scale(${zoom})`;
+    const dot=Math.min(8,radius*Math.sqrt(zoom));
+    const halo=Math.max(dot*1.6,Math.min(dot*2.85,pitch*zoom*.51));
+    for(const p of layout){
+      const {x,y}=project(p);
+      if(x<-halo||x>width+halo||y<-halo||y>height+halo)continue;
+      ctx.drawImage(halos[p.color],x-halo,y-halo,halo*2,halo*2);
+      ctx.beginPath();ctx.fillStyle=ink[p.color];ctx.arc(x,y,dot,0,Math.PI*2);ctx.fill();
+    }
+    canvas.dataset.zoomed=String(zoom>1);
+    minus.disabled=zoom<=1;plus.disabled=zoom>=maxZoom;
+    showGuide(hover,false);arrow();
+  }
+  function constrain(){
+    offsetX=Math.max(width*(1-zoom),Math.min(0,offsetX));
+    offsetY=Math.max(height*(1-zoom),Math.min(0,offsetY));
+  }
+  function draw(){
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!ctx||!w||!h)return;
+    if(w===width&&h===height){arrow();return;}
+    if(width){offsetX*=w/width;offsetY*=h/height;}
+    width=w;height=h;constrain();
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    const insetX=Math.min(27,width*.10),insetTop=80,insetBottom=62;
+    const fieldWidth=width-2*insetX,fieldHeight=Math.max(1,height-insetTop-insetBottom);
+    if(!positions.length)positions=scatter(fieldWidth,fieldHeight);
+    layout=positions.map(p=>({x:insetX+p.x*fieldWidth,y:insetTop+p.y*fieldHeight,color:p.color}));
+    pitch=Math.sqrt(fieldWidth*fieldHeight/Math.max(1,layout.length));
+    let minSquared=Infinity;
+    for(let i=0;i<layout.length;i++)for(let j=0;j<i;j++)
+      minSquared=Math.min(minSquared,(layout[i].x-layout[j].x)**2+(layout[i].y-layout[j].y)**2);
+    radius=Math.min(4.5,Math.max(1,pitch*.20),Math.sqrt(minSquared)*.46);
+    paint();
+  }
+  function zoomAt(next,x=width/2,y=height/2){
+    next=Math.max(1,Math.min(maxZoom,next));
+    if(next===zoom)return;
+    const factor=next/zoom;offsetX=x-(x-offsetX)*factor;offsetY=y-(y-offsetY)*factor;
+    zoom=next;constrain();showGuide(-1);paint();
+  }
+  minus.onclick=()=>zoomAt(zoom/1.35);
+  plus.onclick=()=>zoomAt(zoom*1.35);
+  canvas.addEventListener('wheel',e=>{
+    if(!e.ctrlKey&&!e.metaKey&&document.activeElement!==canvas)return;
+    e.preventDefault();
+    const r=canvas.getBoundingClientRect();
+    zoomAt(zoom*Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.003),e.clientX-r.left,e.clientY-r.top);
+  },{passive:false});
+  function find(e){
+    if(canvas.clientWidth!==width||canvas.clientHeight!==height)draw();
+    const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+    const limit=Math.min(e.pointerType==='touch'?22:13,Math.max(6,pitch*.65*zoom));
+    let index=-1,best=limit*limit;
+    for(let i=0;i<layout.length;i++){
+      const p=project(layout[i]),distance=(p.x-x)**2+(p.y-y)**2;
+      if(p.x>=0&&p.x<=width&&p.y>=0&&p.y<=height&&distance<best){best=distance;index=i;}
+    }
+    return index;
+  }
+  canvas.onpointerdown=e=>{
+    ignoreClick=false;
+    if(zoom>1&&e.button===0&&e.isPrimary)drag={id:e.pointerId,x:e.clientX,y:e.clientY,ox:offsetX,oy:offsetY,moved:false};
+  };
+  canvas.onpointermove=e=>{
+    if(drag?.id===e.pointerId){
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(!drag.moved&&Math.hypot(dx,dy)>4){
+        drag.moved=true;canvas.setPointerCapture(e.pointerId);canvas.dataset.dragging='true';showGuide(-1);
+      }
+      if(drag.moved){offsetX=drag.ox+dx;offsetY=drag.oy+dy;constrain();paint();return;}
+    }
+    if(e.pointerType==='touch')return;
+    const i=find(e);if(i!==hover)showGuide(i);
+  };
+  function finishDrag(e){
+    if(drag?.id!==e.pointerId)return;
+    ignoreClick=drag.moved;drag=null;delete canvas.dataset.dragging;
+  }
+  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=finishDrag;
+  canvas.onpointerleave=canvas.onblur=()=>{showGuide(-1);if(drag&&!drag.moved)drag=null;};
+  canvas.onclick=e=>{if(ignoreClick){ignoreClick=false;return;}const i=find(e);if(i>=0){keyboard=i;open(i);} };
+  const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  canvas.onkeydown=e=>{
+    if(canvas.clientWidth!==width||canvas.clientHeight!==height)draw();
+    const key=e.key,dir=directions[key];
+    if(key==='+'||key==='='||key==='−'||key==='-'){e.preventDefault();zoomAt(zoom*(key==='+'||key==='='?1.35:1/1.35));return;}
+    if(!rows.length||!(['Enter',' ','Home','End'].includes(key)||dir))return;
+    e.preventDefault();
+    if(key==='Home')keyboard=0;
+    else if(key==='End')keyboard=rows.length-1;
+    else if(keyboard<0)keyboard=picker.value===''?0:Number(picker.value);
+    else if(dir){
+      const origin=layout[keyboard];let next=keyboard,best=Infinity;
+      for(let i=0;i<layout.length;i++){
+        const dx=layout[i].x-origin.x,dy=layout[i].y-origin.y;
+        const along=dx*dir[0]+dy*dir[1],across=dx*dir[1]+dy*dir[0];
+        if(along<=0)continue;
+        const score=along*along+across*across*3;
+        if(score<best){best=score;next=i;}
+      }
+      keyboard=next;
+    }
+    const p=project(layout[keyboard]);
+    if(p.x<0||p.x>width||p.y<0||p.y>height){offsetX+=width/2-p.x;offsetY+=height/2-p.y;constrain();paint();}
+    showGuide(keyboard);
+    if(key==='Enter'||key===' ')open(keyboard);
+  };
+  byId('fit-map').onclick=()=>{zoom=1;offsetX=offsetY=0;showGuide(-1);paint();};
+  vacancyMapResize=new ResizeObserver(draw);vacancyMapResize.observe(surface);
+  draw();
 }
 const measurementKey='sdm-measurements-v1';
 function readMeasurements(){
