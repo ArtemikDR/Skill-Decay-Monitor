@@ -1,0 +1,5547 @@
+{
+  "source": "Stack Overflow Developer Survey (2021–2026)",
+  "data_license": "ODbL 1.0",
+  "cell_license": "DbCL 1.0",
+  "notice": "Source: Stack Exchange Inc. https://survey.stackoverflow.co/; adapted aggregates, no respondent-level data.",
+  "category": "IDE",
+  "forecast_year": 2027,
+  "holdout_year": 2026,
+  "method": "Same answered-category denominator as version 1.0; 2025 routing and options changed. 2020 collaboration-tool question excluded. Source years 2021–2026, no global developer-population claims. 2026 holdout target data not used in candidate selection.",
+  "sources": [
+    {
+      "year": 2021,
+      "file": "2021.csv",
+      "sha256": "1ba4560d4cf84756ad7d0f88f796a1cf5c0abded14e7637fa4e7db3bcd3b5126",
+      "rows": 83439,
+      "columns": {
+        "IDE": [
+          "NEWCollabToolsHaveWorkedWith",
+          "NEWCollabToolsWantToWorkWith"
+        ]
+      },
+      "answered": {
+        "IDE": 81234
+      },
+      "technologies": 21,
+      "source": "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2021/results.csv"
+    },
+    {
+      "year": 2022,
+      "file": "2022.csv",
+      "sha256": "adcbfc17e2a91bb8fe5e09665c55e20df3b5b7c69f2cdbad1f6c3771e220f034",
+      "rows": 73268,
+      "columns": {
+        "IDE": [
+          "NEWCollabToolsHaveWorkedWith",
+          "NEWCollabToolsWantToWorkWith"
+        ]
+      },
+      "answered": {
+        "IDE": 70347
+      },
+      "technologies": 27,
+      "source": "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2022/results.csv"
+    },
+    {
+      "year": 2023,
+      "file": "2023.csv",
+      "sha256": "828874a3cf0fa1bbb4c3da6a87e5822b8563bbc04b21f9869479480dbcff410c",
+      "rows": 89184,
+      "columns": {
+        "IDE": [
+          "NEWCollabToolsHaveWorkedWith",
+          "NEWCollabToolsWantToWorkWith"
+        ]
+      },
+      "answered": {
+        "IDE": 85864
+      },
+      "technologies": 39,
+      "source": "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2023/results.csv"
+    },
+    {
+      "year": 2024,
+      "file": "2024.csv",
+      "sha256": "7f2c2dbf6989d00b80a7351de4bb3af4b52b21cc52d5c947891bbc4f4e5cbe49",
+      "rows": 65437,
+      "columns": {
+        "IDE": [
+          "NEWCollabToolsHaveWorkedWith",
+          "NEWCollabToolsWantToWorkWith"
+        ]
+      },
+      "answered": {
+        "IDE": 57592
+      },
+      "technologies": 35,
+      "source": "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2024/results.csv"
+    },
+    {
+      "year": 2025,
+      "file": "2025.csv",
+      "sha256": "2d1f65308877282edfb4470520eabbc08cb499118432a3dcec6a66c086aa2baa",
+      "rows": 49191,
+      "columns": {
+        "IDE": [
+          "DevEnvsHaveWorkedWith",
+          "DevEnvsWantToWorkWith"
+        ]
+      },
+      "answered": {
+        "IDE": 26019
+      },
+      "technologies": 27,
+      "source": "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2025/results.csv"
+    },
+    {
+      "year": 2026,
+      "file": "2026.csv",
+      "sha256": "ad520b4d5d71f240141e63f0d6f81a3b1898cbdc69efe9ea985496533b15fc2c",
+      "rows": 30903,
+      "columns": {
+        "IDE": [
+          "DevIDEHaveWorkedWith",
+          "DevIDEWantToWorkWith"
+        ]
+      },
+      "answered": {
+        "IDE": 13120
+      },
+      "technologies": 30,
+      "source": "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2026/survey_results_public.csv"
+    }
+  ],
+  "coverage": [
+    {
+      "target_year": 2022,
+      "included": 21
+    },
+    {
+      "target_year": 2023,
+      "included": 25,
+      "missing_in_next_survey": 2
+    },
+    {
+      "target_year": 2024,
+      "included": 34,
+      "missing_in_next_survey": 5
+    },
+    {
+      "target_year": 2025,
+      "included": 17,
+      "missing_in_next_survey": 18
+    },
+    {
+      "target_year": 2026,
+      "missing_in_next_survey": 5,
+      "included": 22
+    }
+  ],
+  "training_samples": 97,
+  "training_targets": {
+    "2024": 34,
+    "2023": 25,
+    "2022": 21,
+    "2025": 17
+  },
+  "selected": {
+    "name": "catboost_d3",
+    "kind": "catboost",
+    "depth": 3,
+    "half_life": null,
+    "include_counts": false,
+    "alpha": 10.0,
+    "loss": "Huber:delta=0.35",
+    "center_wave": false
+  },
+  "pooled_training": true,
+  "shrink": 0.25,
+  "model_training_samples": 496,
+  "holdout": {
+    "n": 17,
+    "accuracy": 0.6470588235294118,
+    "balanced_accuracy": 0.3333333333333333,
+    "macro_f1": 0.2619047619047619,
+    "declining_recall": 0.0,
+    "momentum_mae_pp": 7.61389568165242,
+    "growth_bias_pp": 2.6505827692602097,
+    "adoption_mae_pp": 1.32180011002727,
+    "actual_counts": {
+      "DECLINING": 4,
+      "STABLE": 11,
+      "RISING": 2
+    },
+    "predicted_counts": {
+      "DECLINING": 0,
+      "STABLE": 17,
+      "RISING": 0
+    },
+    "confusion_labels": [
+      "DECLINING",
+      "STABLE",
+      "RISING"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        11,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ]
+    ]
+  },
+  "baseline_persistence": {
+    "n": 17,
+    "accuracy": 0.6470588235294118,
+    "balanced_accuracy": 0.3333333333333333,
+    "macro_f1": 0.2619047619047619,
+    "declining_recall": 0.0,
+    "momentum_mae_pp": 7.600118939305809,
+    "growth_bias_pp": 2.617454651186521,
+    "adoption_mae_pp": 1.3192980961159446,
+    "actual_counts": {
+      "DECLINING": 4,
+      "STABLE": 11,
+      "RISING": 2
+    },
+    "predicted_counts": {
+      "DECLINING": 0,
+      "STABLE": 17,
+      "RISING": 0
+    },
+    "confusion_labels": [
+      "DECLINING",
+      "STABLE",
+      "RISING"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        11,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ]
+    ]
+  },
+  "evaluation_note": "Second diagnostic evaluation on 2026 after an initial IDE-only experiment; all candidate selection based on earlier IDE targets, not 2026. A future wave is needed for fully independent final confirmation.",
+  "baseline_previous_growth": {
+    "n": 17,
+    "accuracy": 0.47058823529411764,
+    "balanced_accuracy": 0.5151515151515151,
+    "macro_f1": 0.35714285714285715,
+    "declining_recall": 0.0,
+    "momentum_mae_pp": 11.655231177042719,
+    "growth_bias_pp": 8.910802910547993,
+    "adoption_mae_pp": 1.8933084153048305,
+    "actual_counts": {
+      "DECLINING": 4,
+      "STABLE": 11,
+      "RISING": 2
+    },
+    "predicted_counts": {
+      "DECLINING": 1,
+      "STABLE": 10,
+      "RISING": 6
+    },
+    "confusion_labels": [
+      "DECLINING",
+      "STABLE",
+      "RISING"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        4,
+        0
+      ],
+      [
+        1,
+        6,
+        4
+      ],
+      [
+        0,
+        0,
+        2
+      ]
+    ]
+  },
+  "validation": [
+    {
+      "config": {
+        "name": "no_change",
+        "kind": "no_change",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.7352941176470589,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.2824858757062147,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 7.017238850295994,
+          "growth_bias_pp": 2.0048122279793774,
+          "adoption_mae_pp": 0.35172890394503087,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 34,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.971413778020034,
+          "growth_bias_pp": -6.293348259361471,
+          "adoption_mae_pp": 1.3297089938835869,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.994326314158014,
+      "mean_adoption_mae_pp": 0.8407189489143089,
+      "mean_macro_f1": 0.26469972797656416
+    },
+    {
+      "config": {
+        "name": "ridge_01",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 0.1,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 0.25,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.6764705882352942,
+          "balanced_accuracy": 0.3066666666666667,
+          "macro_f1": 0.26900584795321636,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 7.243540107476694,
+          "growth_bias_pp": 0.3742194659446914,
+          "adoption_mae_pp": 0.38611764622942396,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 1,
+            "STABLE": 32,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              1,
+              23,
+              1
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.247990536757868,
+          "growth_bias_pp": -6.781307609515083,
+          "adoption_mae_pp": 1.234584675155369,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.74576532211728,
+      "mean_adoption_mae_pp": 0.8103511606923965,
+      "mean_macro_f1": 0.25795971410006496
+    },
+    {
+      "config": {
+        "name": "ridge_01",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 0.1,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 0.5,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.6176470588235294,
+          "balanced_accuracy": 0.3644444444444444,
+          "macro_f1": 0.3558974358974359,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 9.887526995335588,
+          "growth_bias_pp": -1.2563732960899936,
+          "adoption_mae_pp": 0.6165889292291438,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 7,
+            "STABLE": 25,
+            "RISING": 2
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              4,
+              19,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 9.681801141367108,
+          "growth_bias_pp": -7.269266959668694,
+          "adoption_mae_pp": 1.1859299579443279,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 9.784664068351347,
+      "mean_adoption_mae_pp": 0.9012594435867358,
+      "mean_macro_f1": 0.3014055080721747
+    },
+    {
+      "config": {
+        "name": "ridge_01",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 0.1,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.35333333333333333,
+          "macro_f1": 0.3223174214606283,
+          "declining_recall": 0.5,
+          "momentum_mae_pp": 16.23313143002678,
+          "growth_bias_pp": -4.517558820159365,
+          "adoption_mae_pp": 1.1603781489338105,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 13,
+            "STABLE": 18,
+            "RISING": 3
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              3,
+              2,
+              1
+            ],
+            [
+              9,
+              14,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.7058823529411765,
+          "balanced_accuracy": 0.7222222222222222,
+          "macro_f1": 0.6952380952380953,
+          "declining_recall": 1.0,
+          "momentum_mae_pp": 9.293866197650992,
+          "growth_bias_pp": -8.245185659975917,
+          "adoption_mae_pp": 1.183697086638859,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 1,
+            "STABLE": 15,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              5,
+              1
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 12.763498813838886,
+      "mean_adoption_mae_pp": 1.1720376177863348,
+      "mean_macro_f1": 0.5087777583493618
+    },
+    {
+      "config": {
+        "name": "ridge_1",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 1,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 0.25,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.6764705882352942,
+          "balanced_accuracy": 0.3066666666666667,
+          "macro_f1": 0.26900584795321636,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 7.2046396507355,
+          "growth_bias_pp": 0.40457641695763813,
+          "adoption_mae_pp": 0.37366475373756103,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 1,
+            "STABLE": 32,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              1,
+              23,
+              1
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.261937815179376,
+          "growth_bias_pp": -6.78879068769598,
+          "adoption_mae_pp": 1.2400953683490907,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.733288732957439,
+      "mean_adoption_mae_pp": 0.8068800610433259,
+      "mean_macro_f1": 0.25795971410006496
+    },
+    {
+      "config": {
+        "name": "ridge_1",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 1,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 0.5,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.6176470588235294,
+          "balanced_accuracy": 0.3644444444444444,
+          "macro_f1": 0.3558974358974359,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 9.762332901198798,
+          "growth_bias_pp": -1.1956593940641012,
+          "adoption_mae_pp": 0.5905367308915188,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 7,
+            "STABLE": 25,
+            "RISING": 2
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              4,
+              19,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 9.709695698210123,
+          "growth_bias_pp": -7.284233116030488,
+          "adoption_mae_pp": 1.1969513443317708,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 9.736014299704461,
+      "mean_adoption_mae_pp": 0.8937440376116448,
+      "mean_macro_f1": 0.3014055080721747
+    },
+    {
+      "config": {
+        "name": "ridge_1",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 1,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.35333333333333333,
+          "macro_f1": 0.3223174214606283,
+          "declining_recall": 0.5,
+          "momentum_mae_pp": 15.955695846558982,
+          "growth_bias_pp": -4.39613101610758,
+          "adoption_mae_pp": 1.107915811279485,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 13,
+            "STABLE": 18,
+            "RISING": 3
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              3,
+              2,
+              1
+            ],
+            [
+              9,
+              14,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.7058823529411765,
+          "balanced_accuracy": 0.7222222222222222,
+          "macro_f1": 0.6952380952380953,
+          "declining_recall": 1.0,
+          "momentum_mae_pp": 9.32500231874781,
+          "growth_bias_pp": -8.275117972699503,
+          "adoption_mae_pp": 1.2016764060062102,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 1,
+            "STABLE": 15,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              5,
+              1
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 12.640349082653396,
+      "mean_adoption_mae_pp": 1.1547961086428475,
+      "mean_macro_f1": 0.5087777583493618
+    },
+    {
+      "config": {
+        "name": "ridge_10",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 0.25,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.6764705882352942,
+          "balanced_accuracy": 0.3066666666666667,
+          "macro_f1": 0.26900584795321636,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 7.00232169506778,
+          "growth_bias_pp": 0.3448774349496018,
+          "adoption_mae_pp": 0.35631545024944283,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 1,
+            "STABLE": 32,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              1,
+              23,
+              1
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.35273420659679,
+          "growth_bias_pp": -6.846793922565299,
+          "adoption_mae_pp": 1.26446399058751,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.677527950832285,
+      "mean_adoption_mae_pp": 0.8103897204184763,
+      "mean_macro_f1": 0.25795971410006496
+    },
+    {
+      "config": {
+        "name": "ridge_10",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 0.5,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.6764705882352942,
+          "balanced_accuracy": 0.39111111111111113,
+          "macro_f1": 0.3853630646083476,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 9.200583165768082,
+          "growth_bias_pp": -1.3150573580801743,
+          "adoption_mae_pp": 0.5489827237065336,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 5,
+            "STABLE": 28,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              3,
+              21,
+              1
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 9.891288481044953,
+          "growth_bias_pp": -7.400239585769127,
+          "adoption_mae_pp": 1.2456885888086098,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 9.545935823406516,
+      "mean_adoption_mae_pp": 0.8973356562575716,
+      "mean_macro_f1": 0.3161383224276306
+    },
+    {
+      "config": {
+        "name": "ridge_10",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.47058823529411764,
+          "balanced_accuracy": 0.34,
+          "macro_f1": 0.3015503875968992,
+          "declining_recall": 0.5,
+          "momentum_mae_pp": 14.705773446685916,
+          "growth_bias_pp": -4.634926944139725,
+          "adoption_mae_pp": 1.0173394931809085,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 14,
+            "STABLE": 18,
+            "RISING": 2
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              3,
+              3,
+              0
+            ],
+            [
+              10,
+              13,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.7058823529411765,
+          "balanced_accuracy": 0.7222222222222222,
+          "macro_f1": 0.6952380952380953,
+          "declining_recall": 1.0,
+          "momentum_mae_pp": 9.51895716788459,
+          "growth_bias_pp": -8.507130912176784,
+          "adoption_mae_pp": 1.2741058489984787,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 1,
+            "STABLE": 15,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              5,
+              1
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 12.112365307285252,
+      "mean_adoption_mae_pp": 1.1457226710896937,
+      "mean_macro_f1": 0.4983942414174973
+    },
+    {
+      "config": {
+        "name": "ridge_100",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 100,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 0.25,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.7352941176470589,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.2824858757062147,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 6.628883202524623,
+          "growth_bias_pp": -0.09087733533421602,
+          "adoption_mae_pp": 0.31661815269216154,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 34,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.763310576967067,
+          "growth_bias_pp": -7.2093882150186985,
+          "adoption_mae_pp": 1.3257662796602292,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.696096889745846,
+      "mean_adoption_mae_pp": 0.8211922161761953,
+      "mean_macro_f1": 0.26469972797656416
+    },
+    {
+      "config": {
+        "name": "ridge_100",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 100,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 0.5,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.6176470588235294,
+          "balanced_accuracy": 0.27999999999999997,
+          "macro_f1": 0.2545454545454546,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 7.731359334555887,
+          "growth_bias_pp": -2.1865668986478086,
+          "adoption_mae_pp": 0.4423302376084655,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 3,
+            "STABLE": 30,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              3,
+              21,
+              1
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.833122862630306,
+          "growth_bias_pp": -8.125428170675926,
+          "adoption_mae_pp": 1.3826398164119,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 9.282241098593097,
+      "mean_adoption_mae_pp": 0.9124850270101827,
+      "mean_macro_f1": 0.2507295173961841
+    },
+    {
+      "config": {
+        "name": "ridge_100",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 100,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.47058823529411764,
+          "balanced_accuracy": 0.29777777777777775,
+          "macro_f1": 0.27758284600389865,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 11.333936993203615,
+          "growth_bias_pp": -6.377946025274994,
+          "adoption_mae_pp": 0.7929575310179545,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 13,
+            "STABLE": 20,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              10,
+              14,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.6470588235294118,
+          "balanced_accuracy": 0.6666666666666666,
+          "macro_f1": 0.5897435897435898,
+          "declining_recall": 1.0,
+          "momentum_mae_pp": 11.502453623830213,
+          "growth_bias_pp": -9.95750808199038,
+          "adoption_mae_pp": 1.5492848688234235,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 1,
+            "STABLE": 16,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 11.418195308516914,
+      "mean_adoption_mae_pp": 1.171121199920689,
+      "mean_macro_f1": 0.4336632178737442
+    },
+    {
+      "config": {
+        "name": "catboost_d2",
+        "kind": "catboost",
+        "depth": 2,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 0.25,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 465,
+          "n": 34,
+          "accuracy": 0.7352941176470589,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.2824858757062147,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 6.576846233846907,
+          "growth_bias_pp": 0.1549933781995666,
+          "adoption_mae_pp": 0.33685043118120095,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 34,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 16,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.918857075822274,
+          "growth_bias_pp": -6.621066387478777,
+          "adoption_mae_pp": 1.3300814513526242,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.74785165483459,
+      "mean_adoption_mae_pp": 0.8334659412669125,
+      "mean_macro_f1": 0.26469972797656416
+    },
+    {
+      "config": {
+        "name": "catboost_d2",
+        "kind": "catboost",
+        "depth": 2,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 0.5,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 465,
+          "n": 34,
+          "accuracy": 0.6764705882352942,
+          "balanced_accuracy": 0.34888888888888886,
+          "macro_f1": 0.34074074074074073,
+          "declining_recall": 0.16666666666666666,
+          "momentum_mae_pp": 8.275805695994647,
+          "growth_bias_pp": -1.694825471580244,
+          "adoption_mae_pp": 0.5089920496768716,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 3,
+            "STABLE": 30,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              5,
+              0
+            ],
+            [
+              2,
+              22,
+              1
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 16,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.866300373624513,
+          "growth_bias_pp": -6.9487845155960795,
+          "adoption_mae_pp": 1.3304539088216618,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 9.57105303480958,
+      "mean_adoption_mae_pp": 0.9197229792492667,
+      "mean_macro_f1": 0.2938271604938272
+    },
+    {
+      "config": {
+        "name": "catboost_d2",
+        "kind": "catboost",
+        "depth": 2,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 465,
+          "n": 34,
+          "accuracy": 0.4411764705882353,
+          "balanced_accuracy": 0.28444444444444444,
+          "macro_f1": 0.2671451355661882,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 12.867917388267959,
+          "growth_bias_pp": -5.394463171139866,
+          "adoption_mae_pp": 0.9354800768231052,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 13,
+            "STABLE": 19,
+            "RISING": 2
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              10,
+              13,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 16,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.861691486539694,
+          "growth_bias_pp": -7.604220771830687,
+          "adoption_mae_pp": 1.3435082432032999,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 11.864804437403826,
+      "mean_adoption_mae_pp": 1.1394941600132025,
+      "mean_macro_f1": 0.2570293579065509
+    },
+    {
+      "config": {
+        "name": "catboost_d3",
+        "kind": "catboost",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 0.25,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 584,
+          "n": 34,
+          "accuracy": 0.7352941176470589,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.2824858757062147,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 6.594833891365141,
+          "growth_bias_pp": 0.30883184434752403,
+          "adoption_mae_pp": 0.32244784903264123,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 34,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 18,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.885867522706071,
+          "growth_bias_pp": -6.589671673187719,
+          "adoption_mae_pp": 1.3310360065682119,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.740350707035606,
+      "mean_adoption_mae_pp": 0.8267419278004265,
+      "mean_macro_f1": 0.26469972797656416
+    },
+    {
+      "config": {
+        "name": "catboost_d3",
+        "kind": "catboost",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 0.5,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 584,
+          "n": 34,
+          "accuracy": 0.6764705882352942,
+          "balanced_accuracy": 0.34888888888888886,
+          "macro_f1": 0.34074074074074073,
+          "declining_recall": 0.16666666666666666,
+          "momentum_mae_pp": 8.388709566206545,
+          "growth_bias_pp": -1.3871485392843292,
+          "adoption_mae_pp": 0.4880752347337573,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 3,
+            "STABLE": 30,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              5,
+              0
+            ],
+            [
+              2,
+              22,
+              1
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 18,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.80032126739211,
+          "growth_bias_pp": -6.885995087013966,
+          "adoption_mae_pp": 1.332363019252837,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 9.594515416799329,
+      "mean_adoption_mae_pp": 0.9102191269932972,
+      "mean_macro_f1": 0.2938271604938272
+    },
+    {
+      "config": {
+        "name": "catboost_d3",
+        "kind": "catboost",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 584,
+          "n": 34,
+          "accuracy": 0.47058823529411764,
+          "balanced_accuracy": 0.29777777777777775,
+          "macro_f1": 0.28619528619528617,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 13.045542946686705,
+          "growth_bias_pp": -4.779109306548035,
+          "adoption_mae_pp": 0.8967419629697474,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 12,
+            "STABLE": 19,
+            "RISING": 3
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              9,
+              14,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 18,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.70541002724648,
+          "growth_bias_pp": -7.478641914666461,
+          "adoption_mae_pp": 1.3412444801023051,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 11.875476486966592,
+      "mean_adoption_mae_pp": 1.1189932215360263,
+      "mean_macro_f1": 0.26655443322109984
+    },
+    {
+      "config": {
+        "name": "catboost_d3_half2",
+        "kind": "catboost",
+        "depth": 3,
+        "half_life": 2.0,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 0.25,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 584,
+          "n": 34,
+          "accuracy": 0.7352941176470589,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.2824858757062147,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 6.603591770792523,
+          "growth_bias_pp": 0.25704696403588045,
+          "adoption_mae_pp": 0.3280115683238918,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 34,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 18,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.88583650568423,
+          "growth_bias_pp": -6.518216888151569,
+          "adoption_mae_pp": 1.3306517454929476,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.744714138238376,
+      "mean_adoption_mae_pp": 0.8293316569084197,
+      "mean_macro_f1": 0.26469972797656416
+    },
+    {
+      "config": {
+        "name": "catboost_d3_half2",
+        "kind": "catboost",
+        "depth": 3,
+        "half_life": 2.0,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 0.5,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 584,
+          "n": 34,
+          "accuracy": 0.6764705882352942,
+          "balanced_accuracy": 0.34888888888888886,
+          "macro_f1": 0.34074074074074073,
+          "declining_recall": 0.16666666666666666,
+          "momentum_mae_pp": 8.483080008984926,
+          "growth_bias_pp": -1.490718299907616,
+          "adoption_mae_pp": 0.5024993495259877,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 3,
+            "STABLE": 30,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              5,
+              0
+            ],
+            [
+              2,
+              22,
+              1
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 18,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.800259233348426,
+          "growth_bias_pp": -6.743085516941667,
+          "adoption_mae_pp": 1.3315944971023086,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 9.641669621166676,
+      "mean_adoption_mae_pp": 0.9170469233141482,
+      "mean_macro_f1": 0.2938271604938272
+    },
+    {
+      "config": {
+        "name": "catboost_d3_half2",
+        "kind": "catboost",
+        "depth": 3,
+        "half_life": 2.0,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 584,
+          "n": 34,
+          "accuracy": 0.47058823529411764,
+          "balanced_accuracy": 0.29777777777777775,
+          "macro_f1": 0.28619528619528617,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 13.253780954737927,
+          "growth_bias_pp": -4.9862488277946095,
+          "adoption_mae_pp": 0.928101065907108,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 12,
+            "STABLE": 19,
+            "RISING": 3
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              9,
+              14,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 18,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.646926576632437,
+          "growth_bias_pp": -7.192822774521866,
+          "adoption_mae_pp": 1.3345407975135546,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 11.950353765685183,
+      "mean_adoption_mae_pp": 1.1313209317103312,
+      "mean_macro_f1": 0.26655443322109984
+    },
+    {
+      "config": {
+        "name": "catboost_mae_d2",
+        "kind": "catboost",
+        "depth": 2,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "MAE",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 0.25,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 202,
+          "n": 34,
+          "accuracy": 0.7352941176470589,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.2824858757062147,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 6.587661397807658,
+          "growth_bias_pp": 0.14324286341872805,
+          "adoption_mae_pp": 0.31961517987727334,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 34,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 46,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.820908971354578,
+          "growth_bias_pp": -7.231435278459817,
+          "adoption_mae_pp": 1.3275159381264687,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.704285184581117,
+      "mean_adoption_mae_pp": 0.823565559001871,
+      "mean_macro_f1": 0.26469972797656416
+    },
+    {
+      "config": {
+        "name": "catboost_mae_d2",
+        "kind": "catboost",
+        "depth": 2,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "MAE",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 0.5,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 202,
+          "n": 34,
+          "accuracy": 0.7058823529411765,
+          "balanced_accuracy": 0.3622222222222222,
+          "macro_f1": 0.34788359788359785,
+          "declining_recall": 0.16666666666666666,
+          "momentum_mae_pp": 7.774438889720652,
+          "growth_bias_pp": -1.7183265011419213,
+          "adoption_mae_pp": 0.4528039579408061,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 3,
+            "STABLE": 31,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              5,
+              0
+            ],
+            [
+              2,
+              23,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 46,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.897751732568235,
+          "growth_bias_pp": -8.169522297558164,
+          "adoption_mae_pp": 1.3567620193212,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 9.336095311144444,
+      "mean_adoption_mae_pp": 0.904782988631003,
+      "mean_macro_f1": 0.29739858906525574
+    },
+    {
+      "config": {
+        "name": "catboost_mae_d2",
+        "kind": "catboost",
+        "depth": 2,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "MAE",
+        "center_wave": false
+      },
+      "pooled": false,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 202,
+          "n": 34,
+          "accuracy": 0.4411764705882353,
+          "balanced_accuracy": 0.28444444444444444,
+          "macro_f1": 0.2717258261933904,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 11.741919830123408,
+          "growth_bias_pp": -5.44146523026322,
+          "adoption_mae_pp": 0.8190179298851283,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 13,
+            "STABLE": 18,
+            "RISING": 3
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              10,
+              13,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 46,
+          "n": 17,
+          "accuracy": 0.6470588235294118,
+          "balanced_accuracy": 0.6666666666666666,
+          "macro_f1": 0.5897435897435898,
+          "declining_recall": 1.0,
+          "momentum_mae_pp": 11.668857492646527,
+          "growth_bias_pp": -10.045696335754856,
+          "adoption_mae_pp": 1.5064888678962032,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 1,
+            "STABLE": 16,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 11.705388661384967,
+      "mean_adoption_mae_pp": 1.1627533988906658,
+      "mean_macro_f1": 0.4307347079684901
+    },
+    {
+      "config": {
+        "name": "ridge_01",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 0.1,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 0.25,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.7352941176470589,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.2824858757062147,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 6.635604918305453,
+          "growth_bias_pp": -0.21384511479482537,
+          "adoption_mae_pp": 0.32355814632765173,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 34,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.885118874788938,
+          "growth_bias_pp": -7.735860312186113,
+          "adoption_mae_pp": 1.306929405080707,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.760361896547195,
+      "mean_adoption_mae_pp": 0.8152437757041794,
+      "mean_macro_f1": 0.26469972797656416
+    },
+    {
+      "config": {
+        "name": "ridge_01",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 0.1,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 0.5,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.6764705882352942,
+          "balanced_accuracy": 0.34888888888888886,
+          "macro_f1": 0.3333333333333333,
+          "declining_recall": 0.16666666666666666,
+          "momentum_mae_pp": 7.649541372169589,
+          "growth_bias_pp": -2.432502457569028,
+          "adoption_mae_pp": 0.43791692799519605,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 4,
+            "STABLE": 30,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              5,
+              0
+            ],
+            [
+              3,
+              22,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 11.275754739592848,
+          "growth_bias_pp": -9.178372365010757,
+          "adoption_mae_pp": 1.361505961132424,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 9.462648055881218,
+      "mean_adoption_mae_pp": 0.89971144456381,
+      "mean_macro_f1": 0.2901234567901234
+    },
+    {
+      "config": {
+        "name": "ridge_01",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 0.1,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.47058823529411764,
+          "balanced_accuracy": 0.29777777777777775,
+          "macro_f1": 0.27758284600389865,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 11.378247255839058,
+          "growth_bias_pp": -6.869817143117434,
+          "adoption_mae_pp": 0.7897574605019939,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 13,
+            "STABLE": 20,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              10,
+              14,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5294117647058824,
+          "balanced_accuracy": 0.6,
+          "macro_f1": 0.38888888888888884,
+          "declining_recall": 1.0,
+          "momentum_mae_pp": 12.91330176396791,
+          "growth_bias_pp": -12.063396470660043,
+          "adoption_mae_pp": 1.5870046489491882,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 3,
+            "STABLE": 14,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              8,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 12.145774509903484,
+      "mean_adoption_mae_pp": 1.188381054725591,
+      "mean_macro_f1": 0.3332358674463938
+    },
+    {
+      "config": {
+        "name": "ridge_1",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 1,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 0.25,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.7352941176470589,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.2824858757062147,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 6.624354817861229,
+          "growth_bias_pp": -0.1890944784871474,
+          "adoption_mae_pp": 0.3207901490498874,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 34,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.884631325608872,
+          "growth_bias_pp": -7.727455802589181,
+          "adoption_mae_pp": 1.3097517821197298,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.75449307173505,
+      "mean_adoption_mae_pp": 0.8152709655848086,
+      "mean_macro_f1": 0.26469972797656416
+    },
+    {
+      "config": {
+        "name": "ridge_1",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 1,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 0.5,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.6764705882352942,
+          "balanced_accuracy": 0.34888888888888886,
+          "macro_f1": 0.3333333333333333,
+          "declining_recall": 0.16666666666666666,
+          "momentum_mae_pp": 7.619833789051798,
+          "growth_bias_pp": -2.383001184953672,
+          "adoption_mae_pp": 0.4324706263721863,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 4,
+            "STABLE": 30,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              5,
+              0
+            ],
+            [
+              3,
+              22,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 11.27114731802904,
+          "growth_bias_pp": -9.161563345816894,
+          "adoption_mae_pp": 1.366751356436236,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 9.44549055354042,
+      "mean_adoption_mae_pp": 0.8996109914042111,
+      "mean_macro_f1": 0.2901234567901234
+    },
+    {
+      "config": {
+        "name": "ridge_1",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 1,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.47058823529411764,
+          "balanced_accuracy": 0.29777777777777775,
+          "macro_f1": 0.27758284600389865,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 11.302382730687336,
+          "growth_bias_pp": -6.770814597886721,
+          "adoption_mae_pp": 0.7771457358854338,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 13,
+            "STABLE": 20,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              10,
+              14,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.6333333333333333,
+          "macro_f1": 0.46222222222222226,
+          "declining_recall": 1.0,
+          "momentum_mae_pp": 12.892776333601564,
+          "growth_bias_pp": -12.02977843227232,
+          "adoption_mae_pp": 1.595653482380258,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 2,
+            "STABLE": 15,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              9,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 12.09757953214445,
+      "mean_adoption_mae_pp": 1.186399609132846,
+      "mean_macro_f1": 0.36990253411306045
+    },
+    {
+      "config": {
+        "name": "ridge_10",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 0.25,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.7352941176470589,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.2824858757062147,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 6.565091164161853,
+          "growth_bias_pp": -0.005294082940322879,
+          "adoption_mae_pp": 0.31193700403798963,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 34,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.877026402261308,
+          "growth_bias_pp": -7.650293019805264,
+          "adoption_mae_pp": 1.3257529409146496,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.72105878321158,
+      "mean_adoption_mae_pp": 0.8188449724763196,
+      "mean_macro_f1": 0.26469972797656416
+    },
+    {
+      "config": {
+        "name": "ridge_10",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 0.5,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.6764705882352942,
+          "balanced_accuracy": 0.34888888888888886,
+          "macro_f1": 0.3333333333333333,
+          "declining_recall": 0.16666666666666666,
+          "momentum_mae_pp": 7.467045038611328,
+          "growth_bias_pp": -2.0154003938600225,
+          "adoption_mae_pp": 0.4191611103698545,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 4,
+            "STABLE": 30,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              5,
+              0
+            ],
+            [
+              3,
+              22,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 11.215283616024879,
+          "growth_bias_pp": -9.007237780249056,
+          "adoption_mae_pp": 1.3948933552646827,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 9.341164327318104,
+      "mean_adoption_mae_pp": 0.9070272328172686,
+      "mean_macro_f1": 0.2901234567901234
+    },
+    {
+      "config": {
+        "name": "ridge_10",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.5294117647058824,
+          "balanced_accuracy": 0.3244444444444445,
+          "macro_f1": 0.3053817271589487,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 10.825775893821495,
+          "growth_bias_pp": -6.035613015699423,
+          "adoption_mae_pp": 0.7395176240477093,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 11,
+            "STABLE": 22,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              8,
+              16,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.6333333333333333,
+          "macro_f1": 0.46222222222222226,
+          "declining_recall": 1.0,
+          "momentum_mae_pp": 12.691568318026212,
+          "growth_bias_pp": -11.721127301136642,
+          "adoption_mae_pp": 1.6373653405752968,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 2,
+            "STABLE": 15,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              9,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 11.758672105923853,
+      "mean_adoption_mae_pp": 1.188441482311503,
+      "mean_macro_f1": 0.38380197469058547
+    },
+    {
+      "config": {
+        "name": "ridge_100",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 100,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 0.25,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.7352941176470589,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.2824858757062147,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 6.534411888320244,
+          "growth_bias_pp": 0.47993535130277604,
+          "adoption_mae_pp": 0.31112883131556857,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 34,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.824555255746935,
+          "growth_bias_pp": -7.316570933905571,
+          "adoption_mae_pp": 1.3311233633898396,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.67948357203359,
+      "mean_adoption_mae_pp": 0.8211260973527041,
+      "mean_macro_f1": 0.26469972797656416
+    },
+    {
+      "config": {
+        "name": "ridge_100",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 100,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 0.5,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.7058823529411765,
+          "balanced_accuracy": 0.32,
+          "macro_f1": 0.27586206896551724,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 7.009057877916597,
+          "growth_bias_pp": -1.0449415253738243,
+          "adoption_mae_pp": 0.3756619251948404,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 1,
+            "STABLE": 33,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              1,
+              24,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.986384074233388,
+          "growth_bias_pp": -8.339793608449668,
+          "adoption_mae_pp": 1.396041485792066,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.997720976074993,
+      "mean_adoption_mae_pp": 0.8858517054934532,
+      "mean_macro_f1": 0.2613878246062154
+    },
+    {
+      "config": {
+        "name": "ridge_100",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 100,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.6176470588235294,
+          "balanced_accuracy": 0.3644444444444444,
+          "macro_f1": 0.3485714285714286,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 9.302850460899387,
+          "growth_bias_pp": -4.094695278727026,
+          "adoption_mae_pp": 0.6101546988380679,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 8,
+            "STABLE": 25,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              5,
+              19,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.6470588235294118,
+          "balanced_accuracy": 0.6666666666666666,
+          "macro_f1": 0.5897435897435898,
+          "declining_recall": 1.0,
+          "momentum_mae_pp": 11.798111393430503,
+          "growth_bias_pp": -10.386238957537865,
+          "adoption_mae_pp": 1.5748936842709276,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 1,
+            "STABLE": 16,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 10.550480927164944,
+      "mean_adoption_mae_pp": 1.0925241915544976,
+      "mean_macro_f1": 0.4691575091575092
+    },
+    {
+      "config": {
+        "name": "catboost_d2",
+        "kind": "catboost",
+        "depth": 2,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 0.25,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 141,
+          "n": 34,
+          "accuracy": 0.7352941176470589,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.2824858757062147,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 6.595486421050532,
+          "growth_bias_pp": 0.6164269640450947,
+          "adoption_mae_pp": 0.3202615297445542,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 34,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 7,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.97301123262793,
+          "growth_bias_pp": -6.475046153170327,
+          "adoption_mae_pp": 1.3355775559084397,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.784248826839232,
+      "mean_adoption_mae_pp": 0.8279195428264969,
+      "mean_macro_f1": 0.26469972797656416
+    },
+    {
+      "config": {
+        "name": "catboost_d2",
+        "kind": "catboost",
+        "depth": 2,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 0.5,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 141,
+          "n": 34,
+          "accuracy": 0.7352941176470589,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.2824858757062147,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 6.8243555387894,
+          "growth_bias_pp": -0.7719582998891875,
+          "adoption_mae_pp": 0.3527220067474068,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 34,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 7,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.974608687235822,
+          "growth_bias_pp": -6.656744046979184,
+          "adoption_mae_pp": 1.3414461179332928,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.899482113012612,
+      "mean_adoption_mae_pp": 0.8470840623403498,
+      "mean_macro_f1": 0.26469972797656416
+    },
+    {
+      "config": {
+        "name": "catboost_d2",
+        "kind": "catboost",
+        "depth": 2,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 141,
+          "n": 34,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3511111111111111,
+          "macro_f1": 0.33378684807256237,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 8.817106493441097,
+          "growth_bias_pp": -3.5487288277577522,
+          "adoption_mae_pp": 0.5581008996630868,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 9,
+            "STABLE": 24,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              6,
+              18,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 7,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.977803596451611,
+          "growth_bias_pp": -7.020139834596896,
+          "adoption_mae_pp": 1.3531832419829988,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 9.897455044946355,
+      "mean_adoption_mae_pp": 0.9556420708230429,
+      "mean_macro_f1": 0.29035021415973794
+    },
+    {
+      "config": {
+        "name": "catboost_d3",
+        "kind": "catboost",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 0.25,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 202,
+          "n": 34,
+          "accuracy": 0.7352941176470589,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.2824858757062147,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 6.456478343316407,
+          "growth_bias_pp": 0.5641888282875233,
+          "adoption_mae_pp": 0.30977378324854615,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 34,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 9,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.891963823401941,
+          "growth_bias_pp": -6.406555938240855,
+          "adoption_mae_pp": 1.3186098117550373,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.674221083359175,
+      "mean_adoption_mae_pp": 0.8141917975017917,
+      "mean_macro_f1": 0.26469972797656416
+    },
+    {
+      "config": {
+        "name": "catboost_d3",
+        "kind": "catboost",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 0.5,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 202,
+          "n": 34,
+          "accuracy": 0.7058823529411765,
+          "balanced_accuracy": 0.32,
+          "macro_f1": 0.27586206896551724,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 7.163070689016032,
+          "growth_bias_pp": -0.87643457140433,
+          "adoption_mae_pp": 0.40987737918697514,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 33,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              24,
+              1
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 9,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.812513868783846,
+          "growth_bias_pp": -6.519763617120241,
+          "adoption_mae_pp": 1.3075106296264885,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.987792278899938,
+      "mean_adoption_mae_pp": 0.8586940044067318,
+      "mean_macro_f1": 0.2613878246062154
+    },
+    {
+      "config": {
+        "name": "catboost_d3",
+        "kind": "catboost",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 202,
+          "n": 34,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3511111111111111,
+          "macro_f1": 0.33378684807256237,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 9.851782123329452,
+          "growth_bias_pp": -3.7576813707880374,
+          "adoption_mae_pp": 0.6930298408157767,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 9,
+            "STABLE": 24,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              6,
+              18,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 9,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.653613959547657,
+          "growth_bias_pp": -6.746178974879011,
+          "adoption_mae_pp": 1.2853122653693898,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 10.252698041438554,
+      "mean_adoption_mae_pp": 0.9891710530925832,
+      "mean_macro_f1": 0.29035021415973794
+    },
+    {
+      "config": {
+        "name": "catboost_d3_half2",
+        "kind": "catboost",
+        "depth": 3,
+        "half_life": 2.0,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 0.25,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 175,
+          "n": 34,
+          "accuracy": 0.7352941176470589,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.2824858757062147,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 6.4681223335719045,
+          "growth_bias_pp": 0.47371570706241384,
+          "adoption_mae_pp": 0.30644859767284904,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 34,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 8,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.936845942578064,
+          "growth_bias_pp": -6.393191370998416,
+          "adoption_mae_pp": 1.3237395279462443,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.702484138074984,
+      "mean_adoption_mae_pp": 0.8150940628095467,
+      "mean_macro_f1": 0.26469972797656416
+    },
+    {
+      "config": {
+        "name": "catboost_d3_half2",
+        "kind": "catboost",
+        "depth": 3,
+        "half_life": 2.0,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 0.5,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 175,
+          "n": 34,
+          "accuracy": 0.7058823529411765,
+          "balanced_accuracy": 0.32,
+          "macro_f1": 0.27586206896551724,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 7.2219838647782115,
+          "growth_bias_pp": -1.0573808138545497,
+          "adoption_mae_pp": 0.4003326250322716,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 33,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              24,
+              1
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 8,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.902278107136093,
+          "growth_bias_pp": -6.49303448263536,
+          "adoption_mae_pp": 1.317770062008902,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 9.062130985957152,
+      "mean_adoption_mae_pp": 0.8590513435205868,
+      "mean_macro_f1": 0.2613878246062154
+    },
+    {
+      "config": {
+        "name": "catboost_d3_half2",
+        "kind": "catboost",
+        "depth": 3,
+        "half_life": 2.0,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 175,
+          "n": 34,
+          "accuracy": 0.5588235294117647,
+          "balanced_accuracy": 0.3377777777777778,
+          "macro_f1": 0.3194444444444445,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 9.9929944080411,
+          "growth_bias_pp": -4.119573855688477,
+          "adoption_mae_pp": 0.6778657654649026,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 10,
+            "STABLE": 23,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              7,
+              17,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 8,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.833142436252153,
+          "growth_bias_pp": -6.692720705909248,
+          "adoption_mae_pp": 1.3058311301342171,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 10.413068422146626,
+      "mean_adoption_mae_pp": 0.9918484477995599,
+      "mean_macro_f1": 0.283179012345679
+    },
+    {
+      "config": {
+        "name": "catboost_mae_d2",
+        "kind": "catboost",
+        "depth": 2,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "MAE",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 0.25,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 339,
+          "n": 34,
+          "accuracy": 0.7352941176470589,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.2824858757062147,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 6.632745643792457,
+          "growth_bias_pp": 0.02797246904290946,
+          "adoption_mae_pp": 0.31625259428086866,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 34,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 1,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 11.132743960163092,
+          "growth_bias_pp": -6.882976868679605,
+          "adoption_mae_pp": 1.3701853907541113,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 8.882744801977774,
+      "mean_adoption_mae_pp": 0.84321899251749,
+      "mean_macro_f1": 0.26469972797656416
+    },
+    {
+      "config": {
+        "name": "catboost_mae_d2",
+        "kind": "catboost",
+        "depth": 2,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "MAE",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 0.5,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 339,
+          "n": 34,
+          "accuracy": 0.7058823529411765,
+          "balanced_accuracy": 0.32,
+          "macro_f1": 0.27586206896551724,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 7.479004291167398,
+          "growth_bias_pp": -1.9488672898935584,
+          "adoption_mae_pp": 0.4304753493344881,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 1,
+            "STABLE": 33,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              1,
+              24,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 1,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 11.344871569742597,
+          "growth_bias_pp": -7.472605477997741,
+          "adoption_mae_pp": 1.4184068253090276,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 9.411937930454998,
+      "mean_adoption_mae_pp": 0.9244410873217579,
+      "mean_macro_f1": 0.2613878246062154
+    },
+    {
+      "config": {
+        "name": "catboost_mae_d2",
+        "kind": "catboost",
+        "depth": 2,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "MAE",
+        "center_wave": false
+      },
+      "pooled": true,
+      "shrink": 1.0,
+      "folds": [
+        {
+          "validation_year": 2024,
+          "iterations": 339,
+          "n": 34,
+          "accuracy": 0.5294117647058824,
+          "balanced_accuracy": 0.3244444444444445,
+          "macro_f1": 0.30595813204508854,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 10.587536894254011,
+          "growth_bias_pp": -5.902546807766493,
+          "adoption_mae_pp": 0.757995877711808,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 12,
+            "STABLE": 21,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              8,
+              16,
+              1
+            ],
+            [
+              2,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "validation_year": 2025,
+          "iterations": 1,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 12.038377318244715,
+          "growth_bias_pp": -8.65186269663401,
+          "adoption_mae_pp": 1.5617691308148929,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_momentum_mae_pp": 11.312957106249364,
+      "mean_adoption_mae_pp": 1.1598825042633505,
+      "mean_macro_f1": 0.2764358561460011
+    }
+  ],
+  "published": false,
+  "passes_quality_gate": false,
+  "candidate_count": 22,
+  "excluded_latest": {
+    "CLion": "нет сопоставимого предыдущего года или мало ответов",
+    "Emacs": "нет сопоставимого предыдущего года или мало ответов",
+    "GitHub Codespaces": "нет сопоставимого предыдущего года или мало ответов",
+    "GoLand": "нет сопоставимого предыдущего года или мало ответов",
+    "Kiro": "нет сопоставимого предыдущего года или мало ответов",
+    "NetBeans": "нет сопоставимого предыдущего года или мало ответов",
+    "Replit": "нет сопоставимого предыдущего года или мало ответов",
+    "RubyMine": "нет сопоставимого предыдущего года или мало ответов"
+  },
+  "model_artifact": "ide_model_2027.cbm",
+  "final_iterations": 10
+}

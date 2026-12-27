@@ -91,6 +91,8 @@ function vacancyLink(value) {
 function renderVacancies(d) {
   const out = byId('vacancy-result');
   renderFolio(d);
+  renderSalary(d.salary_groups);
+  if(d.snapshot_time) out.append(el('p','Замер: '+new Date(d.snapshot_time).toLocaleString('ru-RU')));
   if (d.partial_reason) out.append(el('p','Получена часть выдачи. '+(d.partial_message || 'Повтори поиск позже.')));
   if (d.truncated_by_api) out.append(el('p','Предел выдачи hh.ru — '+fmt(d.result_limit)+' вакансий.'));
   if (d.from_cache) out.append(el('p','Показан недавно полученный результат.'));
@@ -114,3 +116,14 @@ byId('search').onsubmit = async event => {
   } catch (err) { byId('search-status').textContent = err.message; }
   finally { button.disabled = false; }
 };
+
+function renderSalary(data){
+  const out=byId('salary-summary');
+  out.replaceChildren(el('h3','Зарплаты в выборке'));
+  if(!data) {out.append(el('p','Зарплатных данных нет.'));return;}
+  const tax={gross:'До налогов',net:'После налогов',unknown:'Налоговый статус неизвестен'};
+  out.append(el('p','Без зарплаты: '+fmt(data.without_salary)+' из '+fmt(data.total)+'. Сравниваем отдельно период, валюту и налоговый статус. Медиана по полным вилкам при наличии не менее трёх.'));
+  if(!data.groups.length) return;
+  const period={MONTH:'Месяц',YEAR:'Год',HOUR:'Час',DAY:'День',WEEK:'Неделя',PROJECT:'Проект',SHIFT:'Смена',SERVICE:'Услуга',unknown:'Не указан'};
+  out.append(table(['Валюта','Период','Налоговый статус','Вакансий','Односторонних','Медиана'],data.groups.map(g=>[g.currency,period[g.period]||g.period,tax[g.tax],fmt(g.count),fmt(g.one_sided),g.median==null?'Мало данных':fmt(g.median)])));
+}

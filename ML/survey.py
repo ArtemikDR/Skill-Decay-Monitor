@@ -36,12 +36,13 @@ def status(growth):
     return "RISING" if growth > STATUS_LIMIT else "DECLINING" if growth < -STATUS_LIMIT else "STABLE"
 
 
-def parse_skills(value):
+def parse_skills(value, aliases=None):
     value = (value or "").strip()
     if value.upper() in MISSING:
         return None
     # An explicit 'None of these' is an answer; a blank field is not.
-    return {ALIASES.get(s.strip(), s.strip()) for s in value.split(";")
+    aliases = ALIASES if aliases is None else {**ALIASES, **aliases}
+    return {aliases.get(s.strip(), s.strip()) for s in value.split(";")
             if s.strip().upper() not in MISSING and s.strip().casefold() not in NON_SKILLS}
 
 
@@ -53,7 +54,7 @@ def find_file(raw, year):
     raise FileNotFoundError(f"Нет исходных анкет за {year}: ожидается {raw / f'{year}.txt'} или .csv")
 
 
-def read_year(raw, year):
+def read_year(raw, year, categories=None, aliases=None):
     path = find_file(raw, year)
     csv.field_size_limit(10_000_000)
     totals, paired = Counter(), Counter()
@@ -62,7 +63,7 @@ def read_year(raw, year):
         reader = csv.DictReader(stream)
         headers = reader.fieldnames or []
         first = lambda options: next((x for x in options if x in headers), None)
-        columns = {cat: (first(have), first(want)) for cat, (have, want) in CATEGORIES.items() if first(have)}
+        columns = {cat: (first(have), first(want)) for cat, (have, want) in (CATEGORIES if categories is None else categories).items() if first(have)}
         if not columns:
             raise ValueError(f"{path}: не найдены столбцы технологий (проверьте CSV, не Git LFS указатель)")
         valid = first(["valid_response", "ValidResponse", "validResponse"])
@@ -72,12 +73,12 @@ def read_year(raw, year):
                 continue
             rows += 1
             for category, (have_col, want_col) in columns.items():
-                have = parse_skills(row.get(have_col))
+                have = parse_skills(row.get(have_col), aliases)
                 if have is None:
                     continue
                 totals[category] += 1
                 used.update((category, s) for s in have)
-                want = parse_skills(row.get(want_col)) if want_col else None
+                want = parse_skills(row.get(want_col), aliases) if want_col else None
                 if want is None:
                     continue
                 paired[category] += 1

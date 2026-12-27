@@ -29,12 +29,12 @@ def test_private_pins_and_logout(clients):
     a, b = clients
     password = "long profile test password"
     key = survey_catalog()[0]["key"]
-    assert post(a, "register", {"login": "user_one", "password": password}).status_code == 200
+    assert post(a, "register", {"login": "user_one", "password": password, "email": "one@example.invalid"}).status_code == 200
     result = post(a, "pins", {"key": key, "saved": True})
     assert result.json["pins"] == [key]
     assert result.headers["Cache-Control"] == "no-store"
     assert b.get("/api/profile").json["user"] is None
-    assert post(b, "register", {"login": "user_two", "password": password}).json["pins"] == []
+    assert post(b, "register", {"login": "user_two", "password": password, "email": "two@example.invalid"}).json["pins"] == []
     assert post(b, "pins", {"key": key, "saved": False}).json["pins"] == []
     previous = a.get_cookie("sdm_session").value
     assert post(a, "logout", {}).json["user"] is None

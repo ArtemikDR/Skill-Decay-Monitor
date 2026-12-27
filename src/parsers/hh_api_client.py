@@ -81,7 +81,9 @@ class HHApiClient:
             if cached:
                 del self._cache[key]
 
+            started = datetime.now(timezone.utc).isoformat()
             data = self._collect_pages(query, area, per_page)
+            data["snapshot_time"] = started
             if "error" not in data:
                 ttl = self.PARTIAL_CACHE_TTL if data["partial_reason"] else self.CACHE_TTL
                 self._cache[key] = (time.monotonic() + ttl, data)
@@ -91,7 +93,16 @@ class HHApiClient:
         finally:
             self._search_lock.release()
 
-    def _collect_pages(self, query: str, area: str, per_page: int) -> Dict[str, Any]:
+    def search_period(self, query: str, area: str, date_from: str, date_to: str) -> Dict[str, Any]:
+        """Полный диапазон публикаций. Не заменяем его обычной выдачей или кешем."""
+        if not self._search_lock.acquire(blocking=False):
+            return {"error": "Поиск уже выполняется", "error_code": "busy"}
+        try:
+            return self._collect_pages(query, area, self.MAX_PER_PAGE, (date_from, date_to))
+        finally:
+            self._search_lock.release()
+
+    def _collect_pages(self, query: str, area: str, per_page: int, period=None) -> Dict[str, Any]:
         limit_pages = self.MAX_RESULTS // per_page
         items, seen_ids = [], set()
         found, available_pages, pages_fetched = None, limit_pages, 0
@@ -99,7 +110,8 @@ class HHApiClient:
         for page in range(limit_pages):
             if page >= available_pages:
                 break
-            result = self._fetch_page(query, area, per_page, page)
+            result = (self._fetch_page(query, area, per_page, page, period) if period else
+                      self._fetch_page(query, area, per_page, page))
             if "error" in result:
                 if not items:
                     return result
@@ -152,10 +164,12 @@ class HHApiClient:
     def _nonnegative_int(value: Any) -> int | None:
         return value if type(value) is int and value >= 0 else None
 
-    def _fetch_page(self, query: str, area: str, per_page: int, page: int) -> Dict[str, Any]:
+    def _fetch_page(self, query: str, area: str, per_page: int, page: int, period=None) -> Dict[str, Any]:
         url = f"{self.base_url}/vacancies"
         params = {"text": query, "area": area, "per_page": per_page, "page": page,
                   "only_with_salary": False}
+        if period:
+            params.update(date_from=period[0], date_to=period[1])
         remaining = math.ceil(self.retry_at - time.monotonic())
         if remaining > 0:
             return self._rate_limit_error(remaining)

@@ -1,0 +1,10 @@
+{
+  "source": "https://www.onetcenter.org/dl_files/database/db_31_1_csv/software_skills.csv",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "74d3f02019cac94044b066a70c04acad15e051d8921516d78f63f5c4124d393a",
+  "input_rows": 31821,
+  "it_linkages": 5461,
+  "candidate_names": 1358,
+  "us_it_occupations": 27,
+  "notice": "Source: O*NET 31.1 Database by U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), CC BY 4.0. Vekha filtered and grouped the data. USDOL/ETA has not approved, endorsed, or tested these modifications. Candidates include generic descriptions and synonyms, require human review, and do not have a Decay Index."
+}

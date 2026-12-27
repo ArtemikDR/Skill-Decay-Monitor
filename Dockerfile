@@ -6,8 +6,11 @@ COPY src src
 COPY dashboard dashboard
 COPY data data
 COPY ML/data/sdm_indices_2027.csv ML/data/sdm_indices_2027.csv
+COPY ML/data/vekha_ide_observed_2026.csv ML/data/vekha_ide_observed_2026.csv
+COPY ML/data/vekha_cloud_observed_2026.csv ML/data/vekha_cloud_observed_2026.csv
 COPY serve.py .
 COPY scripts/developer_account.py scripts/developer_account.py
+COPY scripts/weekly_report.py scripts/weekly_report.py
 ENV HOST=0.0.0.0 PORT=10000
 EXPOSE 10000
 ENV SDM_PROFILE_DIR=/var/lib/skill-decay

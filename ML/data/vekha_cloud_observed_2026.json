@@ -1,0 +1,66 @@
+{
+  "sources": [
+    {
+      "year": 2025,
+      "file": "2025.csv",
+      "sha256": "2d1f65308877282edfb4470520eabbc08cb499118432a3dcec6a66c086aa2baa",
+      "rows": 49191,
+      "columns": {
+        "CloudTools": [
+          "PlatformHaveWorkedWith",
+          "PlatformWantToWorkWith"
+        ]
+      },
+      "answered": {
+        "CloudTools": 24258
+      },
+      "technologies": 42,
+      "source": "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2025/results.csv"
+    },
+    {
+      "year": 2026,
+      "file": "2026.csv",
+      "sha256": "ad520b4d5d71f240141e63f0d6f81a3b1898cbdc69efe9ea985496533b15fc2c",
+      "rows": 30903,
+      "columns": {
+        "CloudTools": [
+          "CloudPlatHaveWorkedWith",
+          "CloudPlatWantToWorkWith"
+        ]
+      },
+      "answered": {
+        "CloudTools": 10759
+      },
+      "technologies": 56,
+      "source": "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2026/survey_results_public.csv"
+    }
+  ],
+  "data_license": "ODbL 1.0; DbCL 1.0",
+  "observed_count": 35,
+  "matched_2025_2026": 36,
+  "excluded": {
+    "Bazel": "absent from exact/semantically identical 2025 answer options",
+    "CMake": "absent from exact/semantically identical 2025 answer options",
+    "Conda": "absent from exact/semantically identical 2025 answer options",
+    "Docker / Docker Compose": "absent from exact/semantically identical 2025 answer options",
+    "Fly.io": "absent from exact/semantically identical 2025 answer options",
+    "Helm": "absent from exact/semantically identical 2025 answer options",
+    "Hetzner Cloud": "absent from exact/semantically identical 2025 answer options",
+    "Nix": "already in baseline catalogue",
+    "OVHcloud": "absent from exact/semantically identical 2025 answer options",
+    "OpenShift": "absent from exact/semantically identical 2025 answer options",
+    "OpenTofu": "absent from exact/semantically identical 2025 answer options",
+    "Oracle Cloud Infrastructure (OCI)": "absent from exact/semantically identical 2025 answer options",
+    "Pulumi": "absent from exact/semantically identical 2025 answer options",
+    "Rancher": "absent from exact/semantically identical 2025 answer options",
+    "Render": "absent from exact/semantically identical 2025 answer options",
+    "RubyGems / Bundler": "absent from exact/semantically identical 2025 answer options",
+    "Scaleway": "absent from exact/semantically identical 2025 answer options",
+    "Supabase": "already in baseline catalogue",
+    "Vultr": "absent from exact/semantically identical 2025 answer options",
+    "Winget": "absent from exact/semantically identical 2025 answer options",
+    "uv": "absent from exact/semantically identical 2025 answer options"
+  },
+  "forecast_available": false,
+  "notice": "Source: Stack Exchange Inc. https://survey.stackoverflow.co/; adapted aggregates. The denominator is respondents answering the combined category, not all developers. No DI, Momentum or 2027 prediction."
+}

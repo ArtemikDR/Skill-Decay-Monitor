@@ -21,6 +21,8 @@ from dashboard.profile import profile
 from dashboard.services.data import ROOT, history_catalog
 from dashboard.services.survey import survey_catalog
 from dashboard.services.profession import analyse
+from dashboard.services.watch_tokens import sign
+from dashboard.services.salary import summary as salary_summary
 from src.analytics.hh_analyzer import HHAnalyzer
 from src.parsers.hh_api_client import HHApiClient
 
@@ -148,6 +150,14 @@ def vacancies() -> Any:
         return jsonify(data), status
     result = HHAnalyzer().analyze_profession_with_verdict(data, query)
     result["profession"] = analyse(data.get("items", []), result.get("vacancies", []))
+    result["salary_groups"] = salary_summary(data.get("items", []))
+    # Старое поле не должно смешивать несовместимые валюты и периоды.
+    groups = result["salary_groups"]["groups"]
+    result["median_salary"] = groups[0]["median"] if len(groups) == 1 else None
+    result["snapshot_time"] = data.get("snapshot_time")
+    for technology in result["profession"]["technologies"]:
+        if len(technology["name"]) <= 200:
+            technology["watch_token"] = sign(query, area, technology["name"])
     for key in ("partial_reason", "partial_message", "retry_after", "truncated_by_api", "result_limit", "from_cache"):
         result[key] = data.get(key)
     return jsonify(result)

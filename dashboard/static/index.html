@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Skill Decay Monitor — Аналитика полураспада профессиональных компетенций</title>
+<title>Веха — зарплаты и навыки профессий</title>
+<link rel="icon" href="/static/brand/signal-fold.svg">
+<link rel="stylesheet" href="/static/css/profile.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Tinos:wght@400&display=swap" rel="stylesheet">
@@ -1569,7 +1571,7 @@
   <div class="header-shell" id="header-shell">
     <div class="container">
       <header>
-        <a href="#top" class="brand" aria-label="Skill Decay Monitor">
+        <a href="#top" class="brand" aria-label="Веха">
           <!-- Авторский логотип: знак полураспада (орбитальный ромб + кривая распада + точка ядра) -->
           <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
             <rect x="2" y="2" width="32" height="32" rx="9" fill="#7d223e"/>
@@ -1579,8 +1581,8 @@
             <circle cx="26.5" cy="19.5" r="1.7" fill="#f5f0ea" fill-opacity="0.7"/>
           </svg>
           <span class="brand-text">
-            <span class="brand-name">Skill Decay Monitor</span>
-            <span class="brand-sub">Half-Life Analytics</span>
+            <span class="brand-name">Веха</span>
+            <span class="brand-sub">Аналитика профессий</span>
           </span>
         </a>
 
@@ -1591,7 +1593,7 @@
           <a href="#who-its-for" data-section="who-its-for">Для кого</a>
         </nav>
 
-        <div class="nav-actions">
+        <div class="nav-actions"><button type="button" class="btn-outline" id="profile-open">Войти</button>
           <!-- Ссылка на вторую вкладку временно отключена. -->
           <a href="#analytics" class="btn-pill btn-pill-sm" id="nav-market-btn">
             <span>Поиск профессий</span>
@@ -1609,10 +1611,10 @@
     <main id="top">
       <section class="hero">
         <h1 class="hero-title">
-          <span class="hero-line-wrap"><span class="hero-line" data-delay="0">Какие навыки нужны</span></span>
-          <span class="hero-line-wrap"><span class="hero-line" data-delay="120">для вашей профессии?</span></span>
+          <span class="hero-line-wrap"><span class="hero-line" data-delay="0">Знайте, за что платят</span></span>
+          <span class="hero-line-wrap"><span class="hero-line" data-delay="120">в вашей профессии</span></span>
         </h1>
-        <p class="hero-lead">Введите название профессии. Вы увидите, что требуют работодатели, где открыты вакансии и какие технологии стоит изучить ближе.</p>
+        <p class="hero-lead">Введите профессию, выберите регион. Сравните зарплаты и требования работодателей, а нужные навыки сохраните для еженедельного отчёта.</p>
         <div class="hero-cta-wrap">
           <a href="#analytics" class="btn-pill btn-pill-lg">
             <span>Открыть поиск профессий</span>
@@ -1621,13 +1623,13 @@
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </a>
-          <span class="hero-hint"><span class="hero-hint-dot"></span>Российский рынок (hh.ru) + история зарплат</span>
+          <span class="hero-hint"><span class="hero-hint-dot"></span>Вакансии hh.ru + опросы разработчиков</span>
         </div>
 
         <div class="hero-lower">
-          <div class="dot-frame" id="hero-dot-frame" role="img" aria-label="Интерактивное поле 65 сигналов полураспада навыков">
+          <div class="dot-frame" id="hero-dot-frame" role="img" aria-label="Иллюстрация: 65 интерактивных узлов, не данные вакансий">
             <canvas id="hero-canvas"></canvas>
-            <div class="dot-frame-badge">Наведите или кликните по узлу</div>
+            <div class="dot-frame-badge">Иллюстрация · выберите узел</div>
             <div class="dot-frame-tooltip" id="hero-tooltip"><strong>Выбранный узел:</strong> Распределённое кэширование</div>
           </div>
 
@@ -1637,12 +1639,12 @@
               <p class="essay-body">Откройте вакансию на карте, чтобы посмотреть требования, зарплату и условия работы.</p>
             </div>
             <div class="essay-block">
-              <div class="essay-label">С чего начать обучение</div>
-              <p class="essay-body">Посмотрите, какие технологии повторяются в интересующих вас вакансиях. Сравните этот список с тем, что вы уже умеете.</p>
+              <div class="essay-label">За какими навыками следить</div>
+              <p class="essay-body">Выберите технологии из результатов поиска. В профиле можно следить за изменением их доли в вакансиях отдельно для каждой профессии и региона.</p>
             </div>
             <div class="essay-block">
               <div class="essay-label">Откуда берутся цифры</div>
-              <p class="essay-body">Требования берём из вакансий hh.ru. Для оценки технологий используем ответы разработчиков в опросе Stack Overflow и прогноз на 2027 год.</p>
+              <p class="essay-body">Требования берём из вакансий hh.ru. Для оценки технологий используем ответы разработчиков в опросе Stack Overflow и прогноз на 2027 год. Для 57 дополнительных инструментов и сред разработки есть отдельные наблюдения 2026 года без прогноза DI.</p>
             </div>
           </div>
         </div>
@@ -1701,7 +1703,7 @@
             <!-- Контрол года для вкладки «Исторический датасет» -->
             <!-- Вторая вкладка истории, её ползунок и графики временно отключены. -->
           </div><details id="saved-searches" hidden><summary>Мои замеры</summary><div></div></details><p id="search-status" role="status"></p><div id="folio-workspace" hidden>
-<section class="di-sheet"><small>SDM · Прогноз 2027</small><h2 id="di-title"></h2><div id="di-summary"></div></section>
+<section id="salary-summary" class="salary-summary" aria-label="Зарплаты"></section><section class="di-sheet"><small>Веха · Прогноз 2027</small><h2 id="di-title"></h2><div id="di-summary"></div></section>
 <section class="folio-layout"><svg id="folio-arrow" aria-hidden="true"><defs><marker id="nib" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8L3 4Z" fill="#87273f"/></marker></defs><path id="arrow-ink" fill="none" stroke="#87273f" stroke-width="1.8" marker-end="url(#nib)"/><circle id="arrow-dot" r="4" fill="#87273f" stroke="#fff4db"/></svg><div class="map-paper"><div id="vac-map" aria-label="Карта вакансий"></div><div class="map-caption"><small>ТАБЛИЦА I · ВАКАНСИИ</small><strong id="map-label"></strong></div><svg class="map-compass" viewBox="0 0 100 100" aria-hidden="true">
           <circle cx="50" cy="50" r="38" fill="none" stroke="#53493f" stroke-width="0.8" stroke-dasharray="2 2"/>
           <circle cx="50" cy="50" r="30" fill="none" stroke="#53493f" stroke-width="0.6"/>
@@ -1756,7 +1758,7 @@
                 <span class="acc-title">Сопоставление навыков</span>
                 <span class="acc-plus">+</span>
               </button>
-              <div class="acc-body">Сравниваем технологии из вакансий с каталогом Skill Decay Monitor. Находим совпадения и определяем, для каких навыков доступны рассчитанные индексы.</div>
+              <div class="acc-body">Сравниваем технологии из вакансий с каталогом Веха. Находим совпадения и определяем, для каких навыков доступны рассчитанные индексы.</div>
             </div>
           </div>
 
@@ -1802,7 +1804,7 @@
           <button type="button" class="audience-row" data-index="2" data-prof="devops">
             <span class="audience-left">
               <span class="audience-name">Инженерные команды</span>
-              <span class="audience-tag">DevOps, матрицы компетенций и планирование обучения</span>
+              <span class="audience-tag">DevOps и инфраструктура</span>
             </span>
             <svg class="audience-tri" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <polygon points="12 5 21 19 3 19"></polygon>
@@ -1846,7 +1848,7 @@
         <a href="#who-its-for">Для кого</a>
         <a class="service-entry" href="/service/login">Служебный вход</a>
       </div>
-      <div class="footer-wordmark" id="footer-wordmark" aria-hidden="true">Skill Decay Monitor</div>
+      <div class="footer-wordmark" id="footer-wordmark" aria-hidden="true">Веха</div>
     </footer>
   </div>
 
@@ -2045,7 +2047,7 @@
     },
     {
       "title": "Сопоставление навыков",
-      "body": "Сравниваем технологии из вакансий с каталогом Skill Decay Monitor. Находим совпадения и определяем, для каких навыков доступны рассчитанные индексы."
+      "body": "Сравниваем технологии из вакансий с каталогом Веха. Находим совпадения и определяем, для каких навыков доступны рассчитанные индексы."
     }
   ],
   "modeling": [
@@ -2180,5 +2182,34 @@
   ['how-it-works', 'who-its-for'].forEach(id => { const t = document.getElementById(id); if (t) observer.observe(t); });
 })();
 </script>
-<!-- Контроллер второй вкладки workspace.js временно отключён. --><script defer src="/static/js/folio.js?v=map03-20261217"></script><script defer src="/static/js/analytics.js"></script><script defer src="/static/js/guess.js"></script></body>
+<!-- Контроллер второй вкладки workspace.js временно отключён. --><script defer src="/static/js/folio.js?v=map03-20261217"></script><script defer src="/static/js/analytics.js"></script><script defer src="/static/js/guess.js"></script><dialog id="profile-dialog" aria-labelledby="profile-title">
+  <div class="profile-head"><h2 id="profile-title">Профиль Вехи</h2><button id="profile-close" type="button" aria-label="Закрыть">×</button></div>
+  <p id="profile-status" role="status"></p>
+  <section id="profile-guest">
+    <form id="profile-login"><h3>Войти</h3>
+      <label>Логин<input name="login" required autocomplete="username"></label>
+      <label>Пароль<input name="password" type="password" required autocomplete="current-password"></label>
+      <button class="btn-pill btn-pill-sm" type="submit">Войти</button>
+    </form>
+    <details><summary>Создать профиль</summary>
+      <form id="profile-register">
+        <label>Логин<input name="login" required pattern="[A-Za-z0-9_]{3,32}" autocomplete="username"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Пароль (от 12 символов)<input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+        <button class="btn-pill btn-pill-sm" type="submit">Создать</button>
+      </form>
+    </details>
+  </section>
+  <section id="profile-member" hidden>
+    <p id="profile-identity"></p>
+    <p id="profile-delivery"></p>
+    <form id="profile-email"><label>Email для отчётов<input name="email" required type="email" autocomplete="email"></label><button class="btn-outline" type="submit">Сохранить</button></form>
+    <p id="profile-email-status"></p>
+    <button type="button" class="btn-outline" id="profile-code">Запросить код</button>
+    <form id="profile-verify" hidden><label>Код из письма<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code"></label><button class="btn-outline" type="submit">Подтвердить</button></form>
+    <h3>Навыки в отчёте</h3><div id="profile-watches"></div>
+    <p>Удалите все записи, чтобы остановить отчёты.</p>
+    <button id="profile-logout" type="button" class="btn-outline">Выйти</button>
+  </section>
+</dialog><script defer src="/static/js/profile.js"></script></body>
 </html>

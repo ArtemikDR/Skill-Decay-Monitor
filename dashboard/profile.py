@@ -21,6 +21,8 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from dashboard.services.accounts import DEVELOPER, SESSION_SECONDS, admit_attempt, connect, digest
 from dashboard.services.survey import survey_catalog
+from dashboard.services.watch_tokens import verify
+from dashboard.services import report_mail
 
 profile = Blueprint("profile", __name__, url_prefix="/api/profile")
 COOKIE = "sdm_session"
@@ -66,11 +68,18 @@ def private_response(response: Any) -> Any:
 def state() -> Any:
     user = None
     keys = []
+    email = None
+    watches = []
     if g.user is not None:
         user = {"login": g.user["login"], "role": g.user["role"]}
         rows = g.db.execute("SELECT skill FROM pins WHERE user_id=? ORDER BY rowid", (g.user["id"],))
         keys = [row["skill"] for row in rows]
-    response = jsonify(user=user, pins=keys, csrf=digest("csrf:" + g.token))
+        address = g.db.execute("SELECT address, verified FROM emails WHERE user_id=?", (g.user["id"],)).fetchone()
+        email = dict(address) if address else None
+        watches = [dict(row) for row in g.db.execute(
+            "SELECT id, query, area, skill FROM watches WHERE user_id=? ORDER BY id", (g.user["id"],))]
+
+    response = jsonify(user=user, pins=keys, email=email, watches=watches, delivery=report_mail.mode(), csrf=digest("csrf:" + g.token))
     if request.cookies.get(COOKIE) != g.token:
         response.set_cookie(COOKIE, g.token, max_age=SESSION_SECONDS, httponly=True,
                             secure=request.is_secure or os.getenv("SDM_HTTPS") == "1",
@@ -105,6 +114,15 @@ def credentials() -> tuple[str, str]:
     return login, password
 
 
+def valid_email(value):
+    if not isinstance(value, str) or len(value) > 254:
+        return None
+    value = value.strip()
+    if not re.fullmatch(r"[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}", value):
+        return None
+    return value
+
+
 @profile.post("/register")
 def register() -> Any:
     login, password = credentials()
@@ -114,12 +132,16 @@ def register() -> Any:
         return jsonify(error="Слишком много регистраций. Повторите через 15 минут."), 429
     if login.casefold() == DEVELOPER.casefold():
         return jsonify(error="Этот логин занят."), 409
+    address = valid_email(request.get_json().get("email"))
+    if not address:
+        return jsonify(error="Введите действующий адрес электронной почты."), 400
     hashed = generate_password_hash(password)
     try:
         with g.db:
             user = g.db.execute("""
                 INSERT INTO users(login,password_hash) VALUES (?,?) RETURNING id,login,role
             """, (login, hashed)).fetchone()
+            g.db.execute("INSERT INTO emails(user_id,address) VALUES (?,?)", (user["id"], address))
     except sqlite3.IntegrityError:
         return jsonify(error="Этот логин занят."), 409
     return change_session(user)
@@ -161,4 +183,112 @@ def pins() -> Any:
             g.db.execute("INSERT OR IGNORE INTO pins VALUES (?, ?)", (g.user["id"], key))
         else:
             g.db.execute("DELETE FROM pins WHERE user_id=? AND skill=?", (g.user["id"], key))
+    return state()
+
+
+@profile.post("/email")
+def set_email():
+    if g.user is None:
+        return jsonify(error="Войдите в профиль."), 401
+    address = valid_email(request.get_json().get("email"))
+    if not address:
+        return jsonify(error="Проверьте адрес."), 400
+    uid = g.user["id"]
+    with g.db:
+        previous = g.db.execute("SELECT address FROM emails WHERE user_id=?", (uid,)).fetchone()
+        if previous is None or previous["address"] != address:
+            g.db.execute("""INSERT INTO emails(user_id,address) VALUES (?,?)
+                            ON CONFLICT(user_id) DO UPDATE SET address=excluded.address, verified=0""",
+                         (uid, address))
+            g.db.execute("DELETE FROM email_codes WHERE user_id=?", (uid,))
+    return state()
+
+
+@profile.post("/email/code")
+def request_email_code():
+    if g.user is None:
+        return jsonify(error="Войдите в профиль."), 401
+    uid = g.user["id"]
+    email = g.db.execute("SELECT * FROM emails WHERE user_id=?", (uid,)).fetchone()
+    if not email:
+        return jsonify(error="Укажите адрес."), 400
+    if email["verified"]:
+        return state()
+    if report_mail.mode() == "disabled":
+        return jsonify(error="Доставка писем пока не подключена."), 503
+    if not admit_attempt(g.db, "email-code:" + str(uid), 3):
+        return jsonify(error="Повторите через 15 минут."), 429
+    if not admit_attempt(g.db, "email-address:" + digest(email["address"].lower()), 3):
+        return jsonify(error="Повторите через 15 минут."), 429
+    code = f"{secrets.randbelow(1000000):06d}"
+    with g.db:
+        g.db.execute("BEGIN IMMEDIATE")
+        current = g.db.execute("SELECT address, verified FROM emails WHERE user_id=?", (uid,)).fetchone()
+        if not current or current["address"] != email["address"] or current["verified"]:
+            return jsonify(error="Адрес изменился. Запросите новый код."), 409
+        g.db.execute("""INSERT INTO email_codes VALUES (?,?,?)
+                        ON CONFLICT(user_id) DO UPDATE SET code_hash=excluded.code_hash, expires=excluded.expires""",
+                     (uid, generate_password_hash(code), int(time()) + 900))
+    try:
+        report_mail.deliver(email["address"], "Веха: подтверждение почты",
+                            "Ваш код: " + code + ". Действует 15 минут.")
+    except (OSError, RuntimeError):
+        with g.db:
+            g.db.execute("DELETE FROM email_codes WHERE user_id=?", (uid,))
+        return jsonify(error="Не удалось оформить письмо."), 503
+    return state()
+
+
+@profile.post("/email/verify")
+def verify_email():
+    if g.user is None:
+        return jsonify(error="Войдите в профиль."), 401
+    uid, code = g.user["id"], request.get_json().get("code")
+    if not isinstance(code, str) or not re.fullmatch(r"[0-9]{6}", code):
+        return jsonify(error="Введите шесть цифр."), 400
+    if not admit_attempt(g.db, "verify:" + str(uid), 5):
+        return jsonify(error="Повторите через 15 минут."), 429
+    row = g.db.execute("SELECT * FROM email_codes WHERE user_id=?", (uid,)).fetchone()
+    if not row or row["expires"] <= time() or not check_password_hash(row["code_hash"], code):
+        return jsonify(error="Неверный или просроченный код."), 400
+    with g.db:
+        # Только актуальный одноразовый код, даже при одновременных запросах.
+        deleted = g.db.execute("DELETE FROM email_codes WHERE user_id=? AND code_hash=?",
+                               (uid, row["code_hash"])).rowcount
+        if not deleted:
+            return jsonify(error="Код уже использован."), 400
+        g.db.execute("UPDATE emails SET verified=1 WHERE user_id=?", (uid,))
+    return state()
+
+
+@profile.post("/watches")
+def add_watch():
+    if g.user is None:
+        return jsonify(error="Войдите в профиль."), 401
+    selected = verify(request.get_json().get("token"))
+    if not selected:
+        return jsonify(error="Обновите поиск и выберите навык ещё раз."), 400
+    query, area, skill = selected
+    uid = g.user["id"]
+    normalize = lambda value: " ".join(value.split()).casefold()
+    with g.db:
+        g.db.execute("BEGIN IMMEDIATE")
+        count = g.db.execute("SELECT COUNT(*) FROM watches WHERE user_id=?", (uid,)).fetchone()[0]
+        if count >= 50:
+            return jsonify(error="Можно выбрать до 50 навыков."), 409
+        g.db.execute("""INSERT OR IGNORE INTO watches(user_id,query,query_key,area,skill,skill_key)
+                        VALUES (?,?,?,?,?,?)""",
+                     (uid, query, normalize(query), area, skill, normalize(skill)))
+    return state()
+
+
+@profile.post("/watches/remove")
+def remove_watch():
+    if g.user is None:
+        return jsonify(error="Войдите в профиль."), 401
+    watch_id = request.get_json().get("id")
+    if type(watch_id) is not int:
+        return jsonify(error="Неверный навык."), 400
+    with g.db:
+        g.db.execute("DELETE FROM watches WHERE user_id=? AND id=?", (g.user["id"], watch_id))
     return state()

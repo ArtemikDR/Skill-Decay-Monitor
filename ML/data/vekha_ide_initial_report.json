@@ -1,0 +1,1317 @@
+{
+  "source": "Stack Overflow Developer Survey (2021–2026)",
+  "data_license": "ODbL 1.0",
+  "cell_license": "DbCL 1.0",
+  "notice": "Source: Stack Exchange Inc. https://survey.stackoverflow.co/; adapted aggregates, no respondent-level data.",
+  "category": "IDE",
+  "forecast_year": 2027,
+  "holdout_year": 2026,
+  "method": "Same answered-category denominator as version 1.0; 2025 routing and options changed. 2020 collaboration-tool question excluded. Source years 2021–2026, no global developer-population claims. 2026 holdout target data not used in candidate selection.",
+  "sources": [
+    {
+      "year": 2021,
+      "file": "2021.csv",
+      "sha256": "1ba4560d4cf84756ad7d0f88f796a1cf5c0abded14e7637fa4e7db3bcd3b5126",
+      "rows": 83439,
+      "columns": {
+        "IDE": [
+          "NEWCollabToolsHaveWorkedWith",
+          "NEWCollabToolsWantToWorkWith"
+        ]
+      },
+      "answered": {
+        "IDE": 81234
+      },
+      "technologies": 21,
+      "source": "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2021/results.csv"
+    },
+    {
+      "year": 2022,
+      "file": "2022.csv",
+      "sha256": "adcbfc17e2a91bb8fe5e09665c55e20df3b5b7c69f2cdbad1f6c3771e220f034",
+      "rows": 73268,
+      "columns": {
+        "IDE": [
+          "NEWCollabToolsHaveWorkedWith",
+          "NEWCollabToolsWantToWorkWith"
+        ]
+      },
+      "answered": {
+        "IDE": 70347
+      },
+      "technologies": 27,
+      "source": "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2022/results.csv"
+    },
+    {
+      "year": 2023,
+      "file": "2023.csv",
+      "sha256": "828874a3cf0fa1bbb4c3da6a87e5822b8563bbc04b21f9869479480dbcff410c",
+      "rows": 89184,
+      "columns": {
+        "IDE": [
+          "NEWCollabToolsHaveWorkedWith",
+          "NEWCollabToolsWantToWorkWith"
+        ]
+      },
+      "answered": {
+        "IDE": 85864
+      },
+      "technologies": 39,
+      "source": "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2023/results.csv"
+    },
+    {
+      "year": 2024,
+      "file": "2024.csv",
+      "sha256": "7f2c2dbf6989d00b80a7351de4bb3af4b52b21cc52d5c947891bbc4f4e5cbe49",
+      "rows": 65437,
+      "columns": {
+        "IDE": [
+          "NEWCollabToolsHaveWorkedWith",
+          "NEWCollabToolsWantToWorkWith"
+        ]
+      },
+      "answered": {
+        "IDE": 57592
+      },
+      "technologies": 35,
+      "source": "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2024/results.csv"
+    },
+    {
+      "year": 2025,
+      "file": "2025.csv",
+      "sha256": "2d1f65308877282edfb4470520eabbc08cb499118432a3dcec6a66c086aa2baa",
+      "rows": 49191,
+      "columns": {
+        "IDE": [
+          "DevEnvsHaveWorkedWith",
+          "DevEnvsWantToWorkWith"
+        ]
+      },
+      "answered": {
+        "IDE": 26019
+      },
+      "technologies": 27,
+      "source": "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2025/results.csv"
+    },
+    {
+      "year": 2026,
+      "file": "2026.csv",
+      "sha256": "ad520b4d5d71f240141e63f0d6f81a3b1898cbdc69efe9ea985496533b15fc2c",
+      "rows": 30903,
+      "columns": {
+        "IDE": [
+          "DevIDEHaveWorkedWith",
+          "DevIDEWantToWorkWith"
+        ]
+      },
+      "answered": {
+        "IDE": 13120
+      },
+      "technologies": 30,
+      "source": "https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2026/survey_results_public.csv"
+    }
+  ],
+  "coverage": [
+    {
+      "target_year": 2022,
+      "included": 21
+    },
+    {
+      "target_year": 2023,
+      "included": 25,
+      "missing_in_next_survey": 2
+    },
+    {
+      "target_year": 2024,
+      "included": 34,
+      "missing_in_next_survey": 5
+    },
+    {
+      "target_year": 2025,
+      "included": 17,
+      "missing_in_next_survey": 18
+    },
+    {
+      "target_year": 2026,
+      "missing_in_next_survey": 5,
+      "included": 22
+    }
+  ],
+  "training_samples": 97,
+  "training_targets": {
+    "2024": 34,
+    "2023": 25,
+    "2022": 21,
+    "2025": 17
+  },
+  "selected": {
+    "name": "no_change",
+    "kind": "no_change",
+    "depth": 3,
+    "half_life": null,
+    "include_counts": false,
+    "alpha": 10.0,
+    "loss": "Huber:delta=0.35",
+    "center_wave": false
+  },
+  "holdout": {
+    "n": 17,
+    "accuracy": 0.6470588235294118,
+    "balanced_accuracy": 0.3333333333333333,
+    "macro_f1": 0.2619047619047619,
+    "declining_recall": 0.0,
+    "momentum_mae_pp": 7.600118939305809,
+    "growth_bias_pp": 2.617454651186521,
+    "adoption_mae_pp": 1.3192980961159446,
+    "actual_counts": {
+      "DECLINING": 4,
+      "STABLE": 11,
+      "RISING": 2
+    },
+    "predicted_counts": {
+      "DECLINING": 0,
+      "STABLE": 17,
+      "RISING": 0
+    },
+    "confusion_labels": [
+      "DECLINING",
+      "STABLE",
+      "RISING"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        11,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ]
+    ]
+  },
+  "baseline_persistence": {
+    "n": 17,
+    "accuracy": 0.6470588235294118,
+    "balanced_accuracy": 0.3333333333333333,
+    "macro_f1": 0.2619047619047619,
+    "declining_recall": 0.0,
+    "momentum_mae_pp": 7.600118939305809,
+    "growth_bias_pp": 2.617454651186521,
+    "adoption_mae_pp": 1.3192980961159446,
+    "actual_counts": {
+      "DECLINING": 4,
+      "STABLE": 11,
+      "RISING": 2
+    },
+    "predicted_counts": {
+      "DECLINING": 0,
+      "STABLE": 17,
+      "RISING": 0
+    },
+    "confusion_labels": [
+      "DECLINING",
+      "STABLE",
+      "RISING"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        11,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ]
+    ]
+  },
+  "baseline_previous_growth": {
+    "n": 17,
+    "accuracy": 0.47058823529411764,
+    "balanced_accuracy": 0.5151515151515151,
+    "macro_f1": 0.35714285714285715,
+    "declining_recall": 0.0,
+    "momentum_mae_pp": 11.655231177042719,
+    "growth_bias_pp": 8.910802910547993,
+    "adoption_mae_pp": 1.8933084153048305,
+    "actual_counts": {
+      "DECLINING": 4,
+      "STABLE": 11,
+      "RISING": 2
+    },
+    "predicted_counts": {
+      "DECLINING": 1,
+      "STABLE": 10,
+      "RISING": 6
+    },
+    "confusion_labels": [
+      "DECLINING",
+      "STABLE",
+      "RISING"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        4,
+        0
+      ],
+      [
+        1,
+        6,
+        4
+      ],
+      [
+        0,
+        0,
+        2
+      ]
+    ]
+  },
+  "validation": [
+    {
+      "candidate": {
+        "name": "no_change",
+        "kind": "no_change",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "folds": [
+        {
+          "train_target_years": [
+            2022,
+            2023
+          ],
+          "validation_target_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.7352941176470589,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.2824858757062147,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 7.017238850295994,
+          "growth_bias_pp": 2.0048122279793774,
+          "adoption_mae_pp": 0.35172890394503087,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 34,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              25,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "train_target_years": [
+            2022,
+            2023,
+            2024
+          ],
+          "validation_target_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.971413778020034,
+          "growth_bias_pp": -6.293348259361471,
+          "adoption_mae_pp": 1.3297089938835869,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.26469972797656416,
+      "mean_mae_pp": 8.994326314158014
+    },
+    {
+      "candidate": {
+        "name": "ridge_01",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 0.1,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "folds": [
+        {
+          "train_target_years": [
+            2022,
+            2023
+          ],
+          "validation_target_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.35333333333333333,
+          "macro_f1": 0.3223174214606283,
+          "declining_recall": 0.5,
+          "momentum_mae_pp": 16.23313143002678,
+          "growth_bias_pp": -4.517558820159365,
+          "adoption_mae_pp": 1.1603781489338105,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 13,
+            "STABLE": 18,
+            "RISING": 3
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              3,
+              2,
+              1
+            ],
+            [
+              9,
+              14,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "train_target_years": [
+            2022,
+            2023,
+            2024
+          ],
+          "validation_target_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.7058823529411765,
+          "balanced_accuracy": 0.7222222222222222,
+          "macro_f1": 0.6952380952380953,
+          "declining_recall": 1.0,
+          "momentum_mae_pp": 9.293866197650992,
+          "growth_bias_pp": -8.245185659975917,
+          "adoption_mae_pp": 1.183697086638859,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 1,
+            "STABLE": 15,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              5,
+              1
+            ]
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.5087777583493618,
+      "mean_mae_pp": 12.763498813838886
+    },
+    {
+      "candidate": {
+        "name": "ridge_1",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 1,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "folds": [
+        {
+          "train_target_years": [
+            2022,
+            2023
+          ],
+          "validation_target_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.35333333333333333,
+          "macro_f1": 0.3223174214606283,
+          "declining_recall": 0.5,
+          "momentum_mae_pp": 15.955695846558982,
+          "growth_bias_pp": -4.39613101610758,
+          "adoption_mae_pp": 1.107915811279485,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 13,
+            "STABLE": 18,
+            "RISING": 3
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              3,
+              2,
+              1
+            ],
+            [
+              9,
+              14,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "train_target_years": [
+            2022,
+            2023,
+            2024
+          ],
+          "validation_target_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.7058823529411765,
+          "balanced_accuracy": 0.7222222222222222,
+          "macro_f1": 0.6952380952380953,
+          "declining_recall": 1.0,
+          "momentum_mae_pp": 9.32500231874781,
+          "growth_bias_pp": -8.275117972699503,
+          "adoption_mae_pp": 1.2016764060062102,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 1,
+            "STABLE": 15,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              5,
+              1
+            ]
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.5087777583493618,
+      "mean_mae_pp": 12.640349082653396
+    },
+    {
+      "candidate": {
+        "name": "ridge_10",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "folds": [
+        {
+          "train_target_years": [
+            2022,
+            2023
+          ],
+          "validation_target_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.47058823529411764,
+          "balanced_accuracy": 0.34,
+          "macro_f1": 0.3015503875968992,
+          "declining_recall": 0.5,
+          "momentum_mae_pp": 14.705773446685916,
+          "growth_bias_pp": -4.634926944139725,
+          "adoption_mae_pp": 1.0173394931809085,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 14,
+            "STABLE": 18,
+            "RISING": 2
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              3,
+              3,
+              0
+            ],
+            [
+              10,
+              13,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "train_target_years": [
+            2022,
+            2023,
+            2024
+          ],
+          "validation_target_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.7058823529411765,
+          "balanced_accuracy": 0.7222222222222222,
+          "macro_f1": 0.6952380952380953,
+          "declining_recall": 1.0,
+          "momentum_mae_pp": 9.51895716788459,
+          "growth_bias_pp": -8.507130912176784,
+          "adoption_mae_pp": 1.2741058489984787,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 1,
+            "STABLE": 15,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              5,
+              1
+            ]
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.4983942414174973,
+      "mean_mae_pp": 12.112365307285252
+    },
+    {
+      "candidate": {
+        "name": "ridge_100",
+        "kind": "ridge",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 100,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "folds": [
+        {
+          "train_target_years": [
+            2022,
+            2023
+          ],
+          "validation_target_year": 2024,
+          "iterations": null,
+          "n": 34,
+          "accuracy": 0.47058823529411764,
+          "balanced_accuracy": 0.29777777777777775,
+          "macro_f1": 0.27758284600389865,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 11.333936993203615,
+          "growth_bias_pp": -6.377946025274994,
+          "adoption_mae_pp": 0.7929575310179545,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 13,
+            "STABLE": 20,
+            "RISING": 1
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              10,
+              14,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "train_target_years": [
+            2022,
+            2023,
+            2024
+          ],
+          "validation_target_year": 2025,
+          "iterations": null,
+          "n": 17,
+          "accuracy": 0.6470588235294118,
+          "balanced_accuracy": 0.6666666666666666,
+          "macro_f1": 0.5897435897435898,
+          "declining_recall": 1.0,
+          "momentum_mae_pp": 11.502453623830213,
+          "growth_bias_pp": -9.95750808199038,
+          "adoption_mae_pp": 1.5492848688234235,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 1,
+            "STABLE": 16,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.4336632178737442,
+      "mean_mae_pp": 11.418195308516914
+    },
+    {
+      "candidate": {
+        "name": "catboost_d2",
+        "kind": "catboost",
+        "depth": 2,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "folds": [
+        {
+          "train_target_years": [
+            2022,
+            2023
+          ],
+          "validation_target_year": 2024,
+          "iterations": 465,
+          "n": 34,
+          "accuracy": 0.4411764705882353,
+          "balanced_accuracy": 0.28444444444444444,
+          "macro_f1": 0.2671451355661882,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 12.867917388267959,
+          "growth_bias_pp": -5.394463171139866,
+          "adoption_mae_pp": 0.9354800768231052,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 13,
+            "STABLE": 19,
+            "RISING": 2
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              10,
+              13,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "train_target_years": [
+            2022,
+            2023,
+            2024
+          ],
+          "validation_target_year": 2025,
+          "iterations": 16,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.861691486539694,
+          "growth_bias_pp": -7.604220771830687,
+          "adoption_mae_pp": 1.3435082432032999,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.2570293579065509,
+      "mean_mae_pp": 11.864804437403826
+    },
+    {
+      "candidate": {
+        "name": "catboost_d3",
+        "kind": "catboost",
+        "depth": 3,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "folds": [
+        {
+          "train_target_years": [
+            2022,
+            2023
+          ],
+          "validation_target_year": 2024,
+          "iterations": 584,
+          "n": 34,
+          "accuracy": 0.47058823529411764,
+          "balanced_accuracy": 0.29777777777777775,
+          "macro_f1": 0.28619528619528617,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 13.045542946686705,
+          "growth_bias_pp": -4.779109306548035,
+          "adoption_mae_pp": 0.8967419629697474,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 12,
+            "STABLE": 19,
+            "RISING": 3
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              9,
+              14,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "train_target_years": [
+            2022,
+            2023,
+            2024
+          ],
+          "validation_target_year": 2025,
+          "iterations": 18,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.70541002724648,
+          "growth_bias_pp": -7.478641914666461,
+          "adoption_mae_pp": 1.3412444801023051,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.26655443322109984,
+      "mean_mae_pp": 11.875476486966592
+    },
+    {
+      "candidate": {
+        "name": "catboost_d3_half2",
+        "kind": "catboost",
+        "depth": 3,
+        "half_life": 2.0,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "Huber:delta=0.35",
+        "center_wave": false
+      },
+      "folds": [
+        {
+          "train_target_years": [
+            2022,
+            2023
+          ],
+          "validation_target_year": 2024,
+          "iterations": 584,
+          "n": 34,
+          "accuracy": 0.47058823529411764,
+          "balanced_accuracy": 0.29777777777777775,
+          "macro_f1": 0.28619528619528617,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 13.253780954737927,
+          "growth_bias_pp": -4.9862488277946095,
+          "adoption_mae_pp": 0.928101065907108,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 12,
+            "STABLE": 19,
+            "RISING": 3
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              9,
+              14,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "train_target_years": [
+            2022,
+            2023,
+            2024
+          ],
+          "validation_target_year": 2025,
+          "iterations": 18,
+          "n": 17,
+          "accuracy": 0.5882352941176471,
+          "balanced_accuracy": 0.3333333333333333,
+          "macro_f1": 0.24691358024691357,
+          "declining_recall": 0.0,
+          "momentum_mae_pp": 10.646926576632437,
+          "growth_bias_pp": -7.192822774521866,
+          "adoption_mae_pp": 1.3345407975135546,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 0,
+            "STABLE": 17,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.26655443322109984,
+      "mean_mae_pp": 11.950353765685183
+    },
+    {
+      "candidate": {
+        "name": "catboost_mae_d2",
+        "kind": "catboost",
+        "depth": 2,
+        "half_life": null,
+        "include_counts": false,
+        "alpha": 10.0,
+        "loss": "MAE",
+        "center_wave": false
+      },
+      "folds": [
+        {
+          "train_target_years": [
+            2022,
+            2023
+          ],
+          "validation_target_year": 2024,
+          "iterations": 202,
+          "n": 34,
+          "accuracy": 0.4411764705882353,
+          "balanced_accuracy": 0.28444444444444444,
+          "macro_f1": 0.2717258261933904,
+          "declining_recall": 0.3333333333333333,
+          "momentum_mae_pp": 11.741919830123408,
+          "growth_bias_pp": -5.44146523026322,
+          "adoption_mae_pp": 0.8190179298851283,
+          "actual_counts": {
+            "DECLINING": 6,
+            "STABLE": 25,
+            "RISING": 3
+          },
+          "predicted_counts": {
+            "DECLINING": 13,
+            "STABLE": 18,
+            "RISING": 3
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              10,
+              13,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "train_target_years": [
+            2022,
+            2023,
+            2024
+          ],
+          "validation_target_year": 2025,
+          "iterations": 46,
+          "n": 17,
+          "accuracy": 0.6470588235294118,
+          "balanced_accuracy": 0.6666666666666666,
+          "macro_f1": 0.5897435897435898,
+          "declining_recall": 1.0,
+          "momentum_mae_pp": 11.668857492646527,
+          "growth_bias_pp": -10.045696335754856,
+          "adoption_mae_pp": 1.5064888678962032,
+          "actual_counts": {
+            "DECLINING": 1,
+            "STABLE": 10,
+            "RISING": 6
+          },
+          "predicted_counts": {
+            "DECLINING": 1,
+            "STABLE": 16,
+            "RISING": 0
+          },
+          "confusion_labels": [
+            "DECLINING",
+            "STABLE",
+            "RISING"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ]
+        }
+      ],
+      "mean_macro_f1": 0.4307347079684901,
+      "mean_mae_pp": 11.705388661384967
+    }
+  ],
+  "published": false,
+  "passes_quality_gate": false,
+  "candidate_count": 22,
+  "excluded_latest": {
+    "CLion": "нет сопоставимого предыдущего года или мало ответов",
+    "Emacs": "нет сопоставимого предыдущего года или мало ответов",
+    "GitHub Codespaces": "нет сопоставимого предыдущего года или мало ответов",
+    "GoLand": "нет сопоставимого предыдущего года или мало ответов",
+    "Kiro": "нет сопоставимого предыдущего года или мало ответов",
+    "NetBeans": "нет сопоставимого предыдущего года или мало ответов",
+    "Replit": "нет сопоставимого предыдущего года или мало ответов",
+    "RubyMine": "нет сопоставимого предыдущего года или мало ответов"
+  },
+  "model_artifact": "ide_model_2027.json",
+  "final_iterations": null
+}

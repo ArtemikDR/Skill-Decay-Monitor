@@ -1,0 +1,19 @@
+#profile-dialog {width:min(510px,calc(100% - 24px)); max-height:90vh; overflow:auto; margin:auto; padding:24px; background:var(--bg-card); color:var(--ink); border:1px solid var(--line-frame); border-radius:12px; }
+#profile-dialog::backdrop {background:rgba(30,23,22,.55)}
+#profile-dialog p {font-size:13px; line-height:1.55; margin:9px 0}
+.profile-head {display:flex; align-items:center; justify-content:space-between}
+.profile-head h2 {font:28px Tinos,serif}
+#profile-close {font-size:28px; min-width:36px}
+#profile-dialog h3 {margin-top:14px; font-size:17px}
+#profile-dialog form {display:grid; gap:9px; margin:12px 0}
+#profile-dialog label {font-size:13px; display:grid; gap:5px}
+#profile-dialog input {padding:10px; width:100%; min-width:0; border:1px solid var(--line-frame); border-radius:5px; background:white; color:var(--ink);font:inherit}
+#profile-dialog button {justify-self:start}
+#profile-dialog [hidden] {display:none!important}
+#profile-status {color:var(--burgundy-pill)}
+#profile-watches article {padding:12px 0; border-bottom:1px solid var(--line-frame); overflow-wrap:anywhere}
+#profile-watches strong {display:block}
+.salary-summary {padding:24px;margin:12px 0;border:1px solid var(--line-frame);border-radius:8px;background:var(--bg-card)}
+.salary-summary h3 {font:26px Tinos,serif}
+.salary-summary p {font-size:13px;line-height:1.5;margin:12px 0}
+@media (max-width:640px) {.salary-summary {padding:14px} #profile-dialog {padding:16px} #nav-market-btn {display:none}}

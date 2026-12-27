@@ -124,7 +124,7 @@ class HHAnalyzer: #класс который собирает статистик
 
             city = (vac.get('area') or {}).get('name', 'Не указан') #город или регион
 
-            salary_obj = vac.get('salary') #зарплаты с границами и валютой
+            salary_obj = vac.get('salary_range') or vac.get('salary') #зарплаты с границами и валютой
             salary_from = None #пока нижняя граница неизвестна
             salary_to = None #верхняя тоже
             salary_display = '—'
@@ -132,7 +132,7 @@ class HHAnalyzer: #класс который собирает статистик
             if salary_obj: #если объект зарплаты непустой
                 salary_from = salary_obj.get('from') #нижняя граница вилки
                 salary_to = salary_obj.get('to') #верхняя граница вилки
-                currency = salary_obj.get('currency', 'RUR') #код валюты, если ключа нет берем RUR
+                currency = salary_obj.get('currency') or 'валюта не указана' #код валюты, если ключа нет берем RUR
 
                 if salary_from and salary_to: #если обе границы есть
                     median = (salary_from + salary_to) / 2 #середина вилки
@@ -145,6 +145,16 @@ class HHAnalyzer: #класс который собирает статистик
                     salaries.append(salary_to)
                     salary_display = f"до {int(salary_to):,} {currency}" #подпись до такой-то суммы
 
+            if salary_display != '—':
+                mode = salary_obj.get('mode') or {}
+                caption = mode.get('name') if isinstance(mode, dict) else None
+                if caption:
+                    salary_display += " · " + caption
+                gross = salary_obj.get('gross')
+                if gross is True:
+                    salary_display += " · до налогов"
+                elif gross is False:
+                    salary_display += " · после налогов"
             experience = (vac.get('experience') or {}).get('name', 'Не указан') #достаем название опыта
             experience_counts[experience] = experience_counts.get(experience, 0) + 1 #берем счетчик этой категории
 

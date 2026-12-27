@@ -16,6 +16,7 @@ function renderFolio(d) {
   summary.append(scales);
   const facts=el('dl');facts.className='measure-notes';
   const line=(label,text)=>facts.append(el('dt',label),el('dd',text));
+  line('Каталог Вехи',p.indexed_catalog+' технологий с исходными данными DI и '+p.observed_catalog+' технологий с наблюдениями, без рассчитанного DI.');
   line('Основа расчёта',p.matched+' из '+p.total+' технологий имеют полные данные · '+compact(p.coverage)+'% выборки.');
   const forecasts=p.technologies.filter(t=>t.valid && t.growth!=null);
   if(m.decay_index!=null && forecasts.length){
@@ -37,9 +38,10 @@ function renderFolio(d) {
     ledger.append(equation,el('p','У каждой технологии один голос. Например, '+valid[0].name+' упоминается в '+valid[0].count+' вакансиях, но её '+compact(valid[0].decay_index)+' балла прибавляются к сумме только один раз.'));
   }else ledger.append(el('p','Для среднего нужны три технологии с полными данными.'));
   const tech=byId('di-tech');tech.replaceChildren(el('p','Каждая совпавшая технология входит в среднее один раз. Индекс технологии = 0,15 × (100 − Adoption) + 0,55 × (100 − Momentum) + 0,30 × (100 − Loyalty).'));
-  for(const t of p.technologies){const detail=el('details');detail.append(el('summary',t.name+' · вакансий: '+t.count+' · DI '+compact(t.decay_index)),
-    el('p','Данные SDM: '+(t.valid?'полные':'недостаточно')+' · Adoption '+compact(t.adoption_index)+' · Momentum '+compact(t.momentum_index)+' · Loyalty '+compact(t.loyalty_index)),
-    el('p','Прогноз технологии: '+(t.forecast||'Нет данных')+' · Изменение распространённости: '+(t.growth==null?'Нет данных':compact(t.growth)+'%')));tech.append(detail);}
+  for(const t of p.technologies){const detail=el('details');detail.append(el('summary',t.name+' · вакансий: '+t.count+' · DI '+(t.valid?compact(t.decay_index):'индекс пока не рассчитан')),
+    el('p','Данные Вехи: '+(t.valid?'полные':'недостаточно')+' · Adoption '+compact(t.adoption_index)+' · Momentum '+compact(t.momentum_index)+' · Loyalty '+compact(t.loyalty_index)),
+    el('p','Прогноз технологии: '+(t.forecast||'Нет данных')+' · Изменение распространённости: '+(t.growth==null?'Нет данных':compact(t.growth)+'%')));if(t.observed){const o=t.observed;detail.append(el('p','Опрос Stack Overflow '+o.survey_year+' · использовали '+compact(o.adoption_share_pct)+'% из '+o.answered+' ответивших. Хотят продолжать: '+compact(o.loyalty_pct)+'% среди '+o.loyalty_n+' ответивших пользователей. Это наблюдение, не прогноз.'));if(o.observed_change_pp!=null){detail.append(el('p','Наблюдаемое изменение доли с 2025 по 2026 год: '+compact(o.observed_change_pp)+' п.п. (не Momentum).'));}}
+    if(t.watch_token){const watch=el('button','Следить за навыком');watch.type='button';watch.className='btn-outline';watch.onclick=()=>window.vekhaWatch(t.watch_token);detail.append(watch);}tech.append(detail);}
   if(vacancyMapResize)vacancyMapResize.disconnect();
   drawer.hidden=true;
   const surface=byId('vac-map'),note=byId('map-note'),picker=byId('vac-picker');
@@ -120,7 +122,13 @@ function renderFolio(d) {
     const fields=el('dl');
     for(const [label,value] of [['Город',v['Город']],['Адрес',v.address],['Метро',v['Метро']],['Вознаграждение',v['Зарплата']],['Требуемый опыт',v['Опыт']],['Технологии',v.technologies.join(', ')]])
       fields.append(el('dt',label),el('dd',value && value!=='—'?value:'Не указано'));
-    drawer.append(fields);requestAnimationFrame(arrow);
+    drawer.append(fields);
+    if(v.evidence&&Object.keys(v.evidence).length){
+      const evidence=el('details');evidence.append(el('summary','Почему найдены эти навыки'));
+      for(const [name,fragment] of Object.entries(v.evidence)){evidence.append(el('p',name+': '+fragment));}
+      drawer.append(evidence);
+    }
+    requestAnimationFrame(arrow);
     drawer.append(vacancyLink(v['Ссылка']));
     if(group?.length>1){const choices=el('select');group.forEach(q=>choices.add(new Option(rows[q.i]['Должность'],q.i)));choices.value=i;choices.onchange=()=>open(+choices.value,group);drawer.append(el('p','В этой группе: '+group.length),choices);}
   }

@@ -30,7 +30,10 @@ def profile_dir() -> Path:
 def connect() -> sqlite3.Connection:
     folder = profile_dir()
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
-    db = sqlite3.connect(folder / "accounts.sqlite3", timeout=10)
+    db_path = folder / "accounts.sqlite3"
+    db = sqlite3.connect(db_path, timeout=10)
+    if os.name != "nt":
+        db_path.chmod(0o600)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys = ON")
     db.executescript("""
@@ -45,6 +48,32 @@ def connect() -> sqlite3.Connection:
         CREATE TABLE IF NOT EXISTS pins (
             user_id INTEGER NOT NULL REFERENCES users(id), skill TEXT NOT NULL,
             PRIMARY KEY(user_id, skill)
+        );
+        CREATE TABLE IF NOT EXISTS emails (
+            user_id INTEGER PRIMARY KEY REFERENCES users(id),
+            address TEXT NOT NULL,
+            verified INTEGER NOT NULL DEFAULT 0 CHECK(verified IN (0, 1))
+        );
+        CREATE TABLE IF NOT EXISTS email_codes (
+            user_id INTEGER PRIMARY KEY REFERENCES users(id),
+            code_hash TEXT NOT NULL, expires INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS watches (
+            id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id),
+            query TEXT NOT NULL, query_key TEXT NOT NULL, area TEXT NOT NULL,
+            skill TEXT NOT NULL, skill_key TEXT NOT NULL,
+            UNIQUE(user_id,query_key,area,skill_key)
+        );
+        CREATE TABLE IF NOT EXISTS weekly_snapshots (
+            watch_id INTEGER NOT NULL REFERENCES watches(id) ON DELETE CASCADE,
+            week TEXT NOT NULL, status TEXT NOT NULL, method TEXT NOT NULL,
+            found INTEGER, total INTEGER, count INTEGER, di REAL,
+            PRIMARY KEY(watch_id,week)
+        );
+        CREATE TABLE IF NOT EXISTS weekly_deliveries (
+            user_id INTEGER NOT NULL REFERENCES users(id),
+            week TEXT NOT NULL, status TEXT NOT NULL,
+            PRIMARY KEY(user_id,week)
         );
         CREATE TABLE IF NOT EXISTS attempts (
             bucket TEXT PRIMARY KEY, start INTEGER NOT NULL, total INTEGER NOT NULL
