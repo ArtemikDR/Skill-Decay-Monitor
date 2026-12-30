@@ -196,7 +196,7 @@ def vacancies() -> Any:
             response.headers["Retry-After"] = str(data["retry_after"])
         return response, status
     result = HHAnalyzer().analyze_profession_with_verdict(data, query)
-    result["profession"] = analyse(data.get("items", []), result.get("vacancies", []))
+    result["profession"] = analyse(data.get("items", []), result.get("vacancies", []), query=query)
     if not public.public_mode():
         for technology in result["profession"]["technologies"]:
             technology["report_offer"] = report_offer(query, area, technology)

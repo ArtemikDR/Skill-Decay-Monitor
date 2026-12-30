@@ -85,7 +85,7 @@ def test_search_uses_v25_but_keeps_momentum(monkeypatch, tmp_path):
             r = catalog[t["name"]]
             assert t["growth"] == float(r["momentum_growth_pct"])
             assert t["momentum_status"] == r["predicted_status"]
-            assert t["decay_index"] == float(r["decay_index"])
+            assert t["decay_index"] == pytest.approx(.01*(100-float(r["adoption_index"])) + .99*(100-float(r["momentum_index"])), abs=.0051)
 
 
 @pytest.mark.parametrize("damage", ["missing", "year", "duplicate", "mismatch", "votes", "label"])

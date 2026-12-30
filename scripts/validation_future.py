@@ -61,6 +61,7 @@ def prepare(raw: Path, site: Path, archive: Path) -> pd.DataFrame:
         "v28": "789a59f8c26d36aec56053218615b49679b3f101ad6569384e4c00e12befbea6",
         "v29": "5bec9e0863bd1ad2f01dfc015a7078a3d7013e4ef0d32034f2fdd4c320c8feb6",
         "v30": "13164550da1a1ccc58e5a2e05c637f7fb75646a6c82853c28bd1379289234656",
+        "v31": "5b27dc4b8d58c9b0ca6327dd7966332cb0bef01874ac1a4c8c6c5d350165262c",
         CURRENT_VERSION: CURRENT_SHA,
     }
     release = None
@@ -70,7 +71,7 @@ def prepare(raw: Path, site: Path, archive: Path) -> pd.DataFrame:
         if hashlib.sha256(body.encode()).hexdigest() != checksum:
             raise ValueError(f"Changed {name} release")
         table = pd.DataFrame(current()) if name == CURRENT_VERSION else pd.read_csv(path)
-        if name in {"v30", CURRENT_VERSION}:
+        if name in {"v30", "v31", CURRENT_VERSION}:
             table = table.loc[~table.category.isin(EXTENSION)]
         view = table[KEYS + ["status","momentum_growth_pct"]].rename(columns={"status":name})
         view["growth_"+name] = view.pop("momentum_growth_pct").astype(float) / 100
@@ -96,7 +97,7 @@ def evaluate_future(issued: pd.DataFrame, outcomes: dict) -> dict:
     common = ["site", "archive_v12", "stable"]
     if "catboost" in issued:
         common.append("catboost")
-    for version in ("v27", "v28", "v29", "v30", "v31"):
+    for version in ("v27", "v28", "v29", "v30", "v31", "v32"):
         if version not in issued:
             continue
         common.append(version)
@@ -132,7 +133,7 @@ def full_catalog(issued: pd.DataFrame) -> pd.DataFrame:
     extra = pd.concat([pd.read_csv(path), pd.read_csv(llm)], ignore_index=True)
     existing = issued.loc[issued.v30.notna(), KEYS + ["adoption"]]
     all_rows = pd.concat([existing, extra.loc[extra.source_year.eq(2026), KEYS + ["adoption"]]])
-    catalog = pd.DataFrame(current())[KEYS + ["status","momentum_growth_pct"]]
+    catalog = pd.DataFrame(current())[KEYS + ["status","momentum_growth_pct","decline_alert"]]
     table = catalog.rename(columns={"status":CURRENT_VERSION}).merge(all_rows,on=KEYS,how="left",validate="1:1")
     table["growth_"+CURRENT_VERSION] = table.pop("momentum_growth_pct").astype(float) / 100
     if len(table) != CATALOG_SIZE or table.isna().any().any() or table.category.isin(EXTENSION).sum()!=136:
@@ -148,6 +149,12 @@ def evaluate_catalog(catalog: pd.DataFrame, outcomes: dict) -> dict:
         scored, coverage = observe(frame, outcomes)
         report[key] = coverage
         if not scored.empty:
+            if "decline_alert" in scored:
+                alert = scored.decline_alert.astype(str).eq("1")
+                actual = scored.actual_growth.lt(-.10)
+                coverage["strict_alerts"] = dict(confirmed=int((actual & alert).sum()),
+                                                 false=int((~actual & alert).sum()),
+                                                 missed=int((actual & ~alert).sum()))
             version = CURRENT_VERSION if CURRENT_VERSION in scored else "v30"
             coverage["methods"] = summarize(scored, [version, "stable"])
             coverage["mae_pp"] = 100 * (scored.actual_growth - scored["growth_"+version]).abs().mean()
