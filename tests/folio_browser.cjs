@@ -10,7 +10,7 @@ from contextlib import redirect_stdout
 from unittest.mock import patch
 with redirect_stdout(sys.stderr):
     from dashboard.app import app, client
-    skills=['Rust Python Go JavaScript PostgreSQL Vue Django Scala Laravel Express Lua FastAPI C# Docker Redis Kubernetes', 'Rust Java Python SQL C++ Git Node.js', 'Rust TypeScript React Haskell OCaml Svelte Zig ClickHouse Flask', 'Rust Kotlin HTML/CSS Bash C JavaScript Python', 'Rust Python Go Swift Redis FastAPI']
+    skills=['Heroku Webpack MongoDB Rust Python Go JavaScript PostgreSQL Vue Django Scala Laravel Express Lua FastAPI C# Docker Redis Kubernetes', 'Rust Java Python SQL C++ Git Node.js', 'Rust TypeScript React Haskell OCaml Svelte Zig ClickHouse Flask', 'Rust Kotlin HTML/CSS Bash C JavaScript Python', 'Rust Python Go Swift Redis FastAPI']
     raw=[{'id':str(i),'name':'Тестовая вакансия '+str(i),'snippet':{'requirement':skills[i%len(skills)]},'employer':{'name':'Тестовая компания'},'salary':{'from':120000,'to':180000,'currency':'RUR','gross':False}} for i in range(50)]
     with patch.object(client,'search_vacancies',return_value={'items':raw,'found':len(raw)}):
         reply=app.test_client().get('/api/vacancies',query_string={'q':'Разработчик Rust','area':'113'})
@@ -35,6 +35,9 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
     if(scenario==='error')return route.fulfill({status:504,json:{error:'Время ожидания истекло'}});
     const d=structuredClone(fixture);d.query=u.searchParams.get('q');
     if(scenario==='partial')d.partial_reason='timeout';
+    if(d.query==='K8s')d.profession.query_skill='Kubernetes';
+    if(d.query==='postgres')d.profession.query_skill='PostgreSQL';
+    if(d.query==='PyCharm')d.profession.query_skill='PyCharm';
     if(scenario==='short'){
       d.profession.means={};d.profession.technologies.forEach(t=>{t.valid=t.name==='Rust';});
       d.profession.matched=1;d.profession.coverage=100/d.profession.total;
@@ -89,6 +92,12 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
   const result=await q('.result-value strong').innerText();
   assert.equal(result,Number(fixture.profession.means.decay_index.toFixed(2)).toLocaleString('ru-RU'));
   assert.equal(await q('.outlook-row').count(),3);
+  const risk=q('.outlook-row[data-trend=declining]');
+  assert.equal(await risk.locator('.outlook-heading span').innerText(),'Предупреждения (2)');
+  assert((await risk.locator('.outlook-preview').innerText()).includes('Heroku'));
+  assert((await risk.locator('.outlook-preview').innerText()).includes('Webpack'));
+  assert(!(await risk.locator('.outlook-preview').innerText()).includes('MongoDB'));
+  assert((await risk.locator('.outlook-list').textContent()).includes('MongoDB (без предупреждения)'));
   assert.equal(await q('.risk-sources details').count(),3);
   assert.equal(await q('.result-method').getAttribute('open'),null);assert(await q('.pay-groups').isHidden());assert(await q('#vacancy-result').isHidden());
   assert.equal(await q('.calculation').getAttribute('open'),null);
@@ -108,6 +117,21 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
   const widths=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);assert.equal(widths[0],widths[1]);
   assert(await q('.di-sheet').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
   await search('Rust');assert((await q('.result-score').innerText()).includes('Индекс технологии'));const rust=fixture.profession.technologies.find(t=>t.name==='Rust');assert(rust.valid);assert.equal(await q('.result-value strong').innerText(),Number(rust.decay_index.toFixed(2)).toLocaleString('ru-RU'));
+  await search('MongoDB');
+  assert((await q('.exact-trend').innerText()).includes('недостаточно подтверждений'));
+  await search('Heroku');
+  assert((await q('.exact-trend').innerText()).includes('возможен спад'));
+  for(const [alias,name] of [['K8s','Kubernetes'],['postgres','PostgreSQL']]){
+    await search(alias);
+    const t=fixture.profession.technologies.find(x=>x.name===name);
+    assert(t.valid);
+    assert.equal(await q('.result-value strong').innerText(),Number(t.decay_index.toFixed(2)).toLocaleString('ru-RU'));
+    assert.deepEqual(await q('.di-scales progress').evaluateAll(nodes=>nodes.map(x=>x.value)),[t.adoption_index,t.momentum_index,t.loyalty_index]);
+    assert((await q('.measure-notes').textContent()).includes('для '+name+'.'));
+  }
+  await search('PyCharm');
+  assert.equal(await q('.result-value strong').innerText(),'Нет оценки');
+  assert.equal(await q('.di-scales').count(),0);
   scenario='short';await search('Разработчик Rust');assert.equal(await q('.result-value strong').innerText(),'Нет оценки');assert((await q('.result-score').innerText()).includes('минимум три'));
   await search('Rust');assert.equal(await q('.result-value strong').innerText(),Number(rust.decay_index.toFixed(2)).toLocaleString('ru-RU'));
   scenario='none';await search('Rust');assert.equal(await q('.result-value strong').innerText(),'Нет оценки');assert.equal(await q('.result-actions').count(),0);

@@ -85,7 +85,7 @@ def letter(rows: list[sqlite3.Row], week: int, samples: dict) -> tuple[str, str,
             since = " с момента добавления" if row["last_week"] is None else ""
             lines.append(f"  Decay Index {direction}{since} с {fmt(old)} до {fmt(current)} балла.")
             if result.get("model"):
-                lines.append(f"  Модель {result['model']}. Изменение оценки может быть связано с обновлением модели.")
+                lines.append(f"  Модель {result['model']}. Веса индекса 1/99/0. При сравнении со старой формулой разница может быть вызвана пересчётом.")
         updates.append((week, count, total, current, row["id"]))
     lines.extend(["", "Доля считается среди доступных вакансий hh.ru, опубликованных за указанную неделю. "
                   "Наличие навыка определяем по тегам и тексту. Изменение индекса показываем отдельно, "

@@ -81,7 +81,9 @@ def test_v27_cutoffs_and_target_integrity(year):
     assert forecast_v29.OUTPUT.name == "forecast_2027_v29.csv"
     from ML import forecast_v31
     assert forecast_v30.OUTPUT.name == "forecast_2027_v30.csv"
-    assert forecast_v31.OUTPUT == forecast.CURRENT
+    from ML import forecast_v32
+    assert forecast_v31.OUTPUT.name == "forecast_2027_v31.csv"
+    assert forecast_v32.OUTPUT == forecast.CURRENT
     signals = forecast_v28.platform_evidence(year)
     assert signals.source_year.eq(year-1).all()
     assert len(signals) == {2024:23,2025:27,2026:42,2027:56}[year]

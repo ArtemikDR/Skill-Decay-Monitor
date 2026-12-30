@@ -66,3 +66,14 @@
 - На 477 вакансиях из проекта распознано 178 разных технологий. Число совпадений с индексами выросло с 44 до 49. При локальной проверке по РФ запрос «Разработчик Rust» дал 50 вакансий и 30 технологий с индексами из 59. Запрос «Автотестировщик» дал 24 вакансии и 14 индексов из 32. Это разовая функциональная проверка. Публичный запуск и рассылка не выполнялись.
 - Исследовательские файлы в Документы/ChatGPT/SDM не нужны для сайта. f30_github_topics.py, category_mae.py, f30_names_train.py и f30_amplitude.py — проверка альтернативных моделей. f30_retained.py, f30_counts.py, f30_counts.csv и f30_signal.py — динамика лояльной аудитории. f30_source.py, f30_source.csv, f30_transfer.py, f30_tools.csv, f30_extra_test.py и f30_extra_test.csv — источники, перенос модели и проверка числового прогноза. f30_noise.py и f30_evidence.py — проверка влияния шума. f30_gap.py — минимальное число исправлений до Macro F1 85% на обеих выборках.
 - Следующие проверки — снижение числа ложных предупреждений на всех годах и поиск сопоставимых источников. Переименование отложено по просьбе владельца.
+
+## 30.12.2026 · Ядро v32 поверх 96570f5
+
+- ML/forecast_v32.py, ML/data/forecast_2027_v32.csv и ML/data/validation_2026_v32.csv — сверка истории и строгий фильтр. Формулы не менялись. Полная пересборка совпала.
+- dashboard/services/forecast.py, dashboard/services/profession.py, dashboard/app.py, dashboard/static/index.html, dashboard/static/privacy.html, dashboard/static/js/folio.js — версия, сигналы, синонимы и расчёт конкретной технологии. Dockerfile, .dockerignore и .run/Izlom_site.run.xml, .run/Izlom_v32.run.xml — файлы запуска.
+- scripts/validation_future.py, scripts/validate_core.py, scripts/check_ru_market.py — проверка будущей волны, весов и российских данных. docs/product/METRICS.md и ROADMAP.md — результаты и ограничения.
+- tests/test_forecast_results.py, tests/test_decline_alerts.py, tests/test_forecast_v27.py, tests/test_model_audit.py, tests/folio_browser.cjs — 282 теста Python, 6 JS и пять ширин браузера прошли. Публикации нет.
+
+## Изменение весов по решению владельца
+
+ML/decay_score.py, ML/forecast_v32.py и ML/data/forecast_2027_v32.csv — выпуск по весам 1/99/0. dashboard/services/forecast.py, profession.py и weekly_reports.py — контроль, резервный расчёт и оговорка в письмах. dashboard/static/index.html и js/folio.js — формула и разделение замеров. Dockerfile и .dockerignore — модуль расчёта. Обновлены tests/test_forecast_v25.py, test_forecast_v27.py, test_weekly_reports.py и test_decline_alerts.py. Прежние выпуски и исследовательские сравнения сохранены. docs/product/METRICS.md и WEIGHTS.md — уточнение действующих весов.

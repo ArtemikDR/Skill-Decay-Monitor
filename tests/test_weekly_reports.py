@@ -39,7 +39,7 @@ def delivery(tmp_path, monkeypatch):
 def test_window_and_demand(delivery, monkeypatch):
     # При неизменном индексе SQL письмо отражает только динамику вакансий.
     with closing(connect()) as db, db:
-        db.execute("UPDATE report_skills SET last_index=38.21")
+        db.execute("UPDATE report_skills SET last_index=49.54")
     windows = []
     first = [{"id": str(i), "name": "Аналитик", "key_skills": [{"name": "SQL"}] if i else []}
              for i in range(2)]

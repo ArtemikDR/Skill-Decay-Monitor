@@ -1,33 +1,54 @@
 let vacancyMapResize;
 const compact = value => value == null ? 'Нет данных' : Number(value.toFixed(2)).toLocaleString('ru-RU');
 const outlookLabels={DECLINING:'Снижение', STABLE:'Стабильность', RISING:'Рост'};
-const trendAdvice={DECLINING:'Проверьте, где навык ещё нужен, и рассмотрите альтернативы.', STABLE:'Поддерживайте этот навык в рабочем состоянии.', RISING:'Присмотритесь к технологиям с прогнозом роста.'};
+const trendAdvice={DECLINING:'Сверьте этот сигнал с требованиями интересующих вас вакансий.', STABLE:'Поддерживайте этот навык в рабочем состоянии.', RISING:'Присмотритесь к технологиям с прогнозом роста.'};
+function unconfirmed(t){
+  return t.forecast==='DECLINING' && t.decline_alert!==true;
+}
+function direction(t){
+  if(unconfirmed(t))return 'Недостаточно подтверждений';
+  return t.decline_alert?'Возможен спад':outlookLabels[t.forecast]||'Нет данных';
+}
+function guidance(t){
+  if(unconfirmed(t))return 'Сигналы расходятся или не хватает истории. Проверьте текущие вакансии.';
+  return trendAdvice[t.forecast];
+}
 function trendTechnologies(profile){
   return profile.technologies.filter(t=>t.valid && outlookLabels[t.forecast]);
 }
-function renderOutlook(profile){
+function renderOutlook(profile,total){
   const block=el('section');
   block.className='technology-outlook';
   block.setAttribute('aria-label','Прогноз использования технологий');
   block.append(el('h3','Что делать дальше'),el('p','Прогноз популярности технологий на '+profile.forecast_year+' год по мировым опросам, не по числу вакансий.'));
   const all=trendTechnologies(profile);
   for(const [name,title,advice] of [
-    ['DECLINING','Проверить риски','Проверьте, какие из этих навыков всё ещё нужны в вакансиях.'],
+    ['DECLINING','Возможный спад','В скобках указано число вакансий с навыком. Снижение популярности не означает потерю работы.'],
     ['RISING','Присмотреться','Рассмотрите эти технологии для дальнейшего обучения.'],
     ['STABLE','Поддерживать','Навыки с относительно стабильной популярностью.']
   ]){
-    const group=all.filter(t=>t.forecast===name).sort((a,b)=>b.count-a.count || a.name.localeCompare(b.name));
+    const declining=name==='DECLINING';
+    const group=all.filter(t=>t.forecast===name).sort((a,b)=>Number(unconfirmed(a))-Number(unconfirmed(b))||b.count-a.count||a.name.localeCompare(b.name));
+    const visible=group.filter(t=>!unconfirmed(t));
     const line=el('div');line.className='outlook-row';line.dataset.trend=name.toLowerCase();
     const heading=el('div');heading.className='outlook-heading';
-    heading.append(el('b',title),el('span',outlookLabels[name]+' ('+group.length+')'));
+    heading.append(el('b',title),el('span',(declining?'Предупреждения':outlookLabels[name])+' ('+visible.length+')'));
     const content=el('div');content.className='outlook-content';
     if(group.length){
-      const preview=el('p',group.slice(0,3).map(t=>t.name+(t.experimental?'*':'')).join(', '));preview.className='outlook-preview';
-      content.append(preview,el('p',advice));
+      const preview=el('p',visible.slice(0,3).map(t=>
+        t.name+(t.experimental?'*':'')+(name==='DECLINING'?' ('+t.count+' из '+total+')':'')).join(', '));preview.className='outlook-preview';
+      if(visible.length)content.append(preview,el('p',advice));
+      else content.append(el('p','Для предупреждения не хватает подтверждений. Это не исключает спада.'));
+      if(declining&&visible.length)content.append(el('p','В ретроспективе фильтр заметил только 3 из 79 спадов.'));
       const details=el('details');
-      details.append(el('summary','Все технологии ('+group.length+')'));
+      details.append(el('summary',declining?'Разобрать сигналы ('+group.length+')':'Все технологии ('+group.length+')'));
       const list=el('ul');list.className='outlook-list';
-      for(const t of group){const item=el('li');item.append(el('span',t.name+(t.experimental?'*':'')),el('span','Вакансий: '+t.count));list.append(item);}
+      for(const t of group){
+        const item=el('li');
+        const status=declining?(unconfirmed(t)?' (без предупреждения)':' (возможен спад)'):'';
+        item.append(el('span',t.name+(t.experimental?'*':'')+status),el('span','Вакансий: '+t.count));
+        list.append(item);
+      }
       details.append(list);content.append(details);
     }else content.append(el('p','В этой группе нет технологий с прогнозом.'));
     line.append(heading,content);block.append(line);
@@ -39,10 +60,10 @@ function renderForecastMethod(profile){
   const all=trendTechnologies(profile),note=el('div');
   note.className='forecast-method';
   note.append(el('p','Модель: '+profile.forecast_model+'. Изменение в пределах ±10% от уровня 2026 года считается стабильностью.'),
-    el('p',profile.forecast_model==='v31'
+    el('p',profile.forecast_model==='v32'
       ?'Направление и величина изменения для Momentum рассчитываются отдельно. При слабом согласии прогнозов числовая оценка ближе к нулю.'
       :'Направление оценивает модель классификации. Величину изменения для индекса оценивает CatBoost. Оценки могут различаться.'));
-  if(profile.forecast_model==='v31'){
+  if(profile.forecast_model==='v32'){
     if(profile.history_year===2026){
       const checked=all.filter(t=>t.backtest),misses=checked.filter(t=>t.backtest.predicted!==t.backtest.observed);
       note.append(el('p',checked.length?'Проверка за 2026 год: '+(checked.length-misses.length)+' из '+checked.length+' совпадений направления в этой выборке.':'Нет сопоставимых данных для проверки этой выборки за два года.'));
@@ -50,7 +71,11 @@ function renderForecastMethod(profile){
       if(checked.length<all.length)note.append(el('p','Без проверки за 2026 год: '+(all.length-checked.length)+' из '+all.length+'.'));
       note.append(el('p','Прогноз по данным до конца 2025 года сравнивался с опросом 2026 года для технологий нынешней выборки. Прошлые данные также использовались для выбора модели.'));
     }
-    note.append(el('p','За 2024–2026 годы выявлено 43 из 79 спадов. Из 116 предупреждений 73 были ложными. Проверено 437 случаев в четырёх исходных категориях и редакторах. Точность оценки профессии пока не измерена.'));
+    note.append(el('p','В 437 проверках за 2024–2026 годы модель выявила 43 из 79 спадов и ошибочно указала на спад 71 раз. Точность оценки профессии пока не измерена.'));
+  }
+  if(profile.forecast_model==='v32'){
+    note.append(el('p','Для предупреждения нужны согласие двух числовых оценок со снижением более чем на 10%, сокращение постоянной аудитории и снижение активности на GitHub или просмотров в Википедии.'),
+      el('p','При подборе фильтра прошли три сигнала по двум технологиям. Все три совпали с результатом, 76 спадов фильтр пропустил. Для оценки надёжности нужна новая волна опроса.'));
   }
   if(profile.forecast_model==='v25 median1')note.append(el('p','За 2024–2026 годы выявлено 27 из 44 спадов. Из 86 предупреждений 59 были ложными. В 2026 году выявлено 17 из 25 спадов, 9 из 26 предупреждений были ложными. Эти данные использовались для выбора модели. Точность оценки профессии пока не измерена.'));
   return note;
@@ -62,14 +87,17 @@ function renderFolio(d) {
   const summary=byId('di-summary'),valid=p.technologies.filter(t=>t.valid);
   // An exact technology query can show its own index, separate from the sample mean.
   const norm=s=>String(s).trim().toLocaleLowerCase('ru-RU');
-  const exact=p.technologies.find(t=>norm(t.name)===norm(d.query));
-  const score=exact ? (exact.valid?exact.decay_index:null) : m.decay_index;
+  const requested=p.query_skill||d.query;
+  const exact=p.technologies.find(t=>norm(t.name)===norm(requested));
+  const single=Boolean(exact||p.query_skill);
+  const components=single?(exact?.valid?exact:null):m;
+  const score=components?.decay_index??null;
   const names=new Set(valid.map(t=>t.name));
   const covered=rows.filter(v=>v.technologies?.some(name=>names.has(name))).length;
   const extraCount=valid.filter(t=>t.experimental).length;
   const head=el('div');head.className='result-overview';
   const primary=el('div');primary.className='result-score';
-  primary.append(el('span',exact?'Индекс технологии':'Индекс устаревания технологий'));
+  primary.append(el('span',single?'Индекс технологии':'Индекс устаревания технологий'));
   const value=el('div');value.className='result-value';
   value.append(el('strong',score==null?'Нет оценки':compact(score)));
   if(score!=null){
@@ -78,9 +106,11 @@ function renderFolio(d) {
     const legend=el('div');legend.className='result-gauge-labels';legend.append(el('span','0 / Меньше признаков'),el('span','100 / Больше признаков'));
     primary.append(value,gauge,legend);
     const meaning=el('details');meaning.className='index-meaning';meaning.append(el('summary','Что означает этот балл?'),el('p', exact?'Оценка признаков снижения актуальности технологии по опросам и прогнозу.':'Среднее по оценённым технологиям из вакансий. Каждый навык имеет одинаковый вес. Меньший балл означает меньше признаков устаревания.'));meaning.append(el('p','Это не вероятность потери работы и не прогноз исчезновения профессии.'));primary.append(meaning);
-  }else primary.append(value,el('p',exact?'Для этой технологии недостаточно данных.':'Для расчёта нужны минимум три технологии с индексом. Попробуйте расширить поиск.'));
+  }else primary.append(value,el('p',single
+    ?(exact?'Для этой технологии недостаточно данных.':'В описаниях найденных вакансий нет явных упоминаний '+requested+'.')
+    :'Для расчёта нужны минимум три технологии с индексом. Попробуйте расширить поиск.'));
   if(exact){
-    const own=el('p',exact.valid && outlookLabels[exact.forecast]?'Прогноз для '+exact.name+': '+outlookLabels[exact.forecast].toLowerCase()+'. '+trendAdvice[exact.forecast]:'Упоминаний в выборке: '+exact.count+'.');
+    const own=el('p',exact.valid && outlookLabels[exact.forecast]?'Прогноз для '+exact.name+': '+direction(exact).toLowerCase()+'. '+guidance(exact):'Упоминаний в выборке: '+exact.count+'.');
     own.className='exact-trend';primary.append(own);
     if(exact.experimental && exact.valid)primary.append(el('p','Индекс предварительный.'));
     if(m.decay_index!=null)primary.append(el('p','Среднее по технологиям выборки: '+compact(m.decay_index)+' из 100.'));
@@ -96,8 +126,8 @@ function renderFolio(d) {
   if(p.warning)evidence.append(el('p',p.warning));
   head.append(primary,evidence);summary.replaceChildren(head);
   const actions=el('div');actions.className='result-actions';
-  if(exact)actions.setAttribute('aria-label','Технологии из найденных вакансий');
-  if(p.forecast_model && trendTechnologies(p).length)actions.append(renderOutlook(p));
+  if(single)actions.setAttribute('aria-label','Технологии из найденных вакансий');
+  if(p.forecast_model && trendTechnologies(p).length)actions.append(renderOutlook(p,rows.length));
   if(valid.length){
     const leaders=[...valid].sort((a,b)=>b.decay_index-a.decay_index || b.count-a.count).slice(0,3);
     const top=el('section');top.className='risk-sources';top.append(el('h3','Навыки с самым высоким индексом'),el('p','Откройте навык, чтобы увидеть прогноз и вакансии.'));
@@ -108,10 +138,10 @@ function renderFolio(d) {
       item.addEventListener('toggle',()=>{
         if(!item.open || item.children.length>1)return;
         const explanation=el('div');explanation.className='risk-detail';
-        explanation.append(el('p','Прогноз популярности к '+(p.forecast_year||2027)+' году: '+(outlookLabels[t.forecast]||'нет данных')+'.'));
+        explanation.append(el('p','Прогноз популярности к '+(p.forecast_year||2027)+' году: '+direction(t)+'.'));
         explanation.append(el('p','Навык встречается в '+compact(100*t.count/rows.length)+'% найденных вакансий.'));
         if(t.count<3)explanation.append(el('p','Мало упоминаний. Не стоит менять карьерный план только по этой оценке.'));
-        if(trendAdvice[t.forecast])explanation.append(el('p','Что делать: '+trendAdvice[t.forecast]));
+        if(trendAdvice[t.forecast])explanation.append(el('p','Что делать: '+guidance(t)));
         item.append(explanation,el('small','Примеры вакансий с этим навыком'));
         let shown=0;
         rows.forEach((v,i)=>{
@@ -128,7 +158,7 @@ function renderFolio(d) {
   }
   if(actions.children.length)summary.append(actions);
   const footer=el('div');footer.className='result-footer';
-  showMeasurement(d,footer,Boolean(exact));
+  showMeasurement(d,footer,single);
   if(footer.children.length)summary.append(footer);
 
   const method=el('details');method.className='result-method';
@@ -138,26 +168,29 @@ function renderFolio(d) {
   if(d.reused_pages)method.append(el('p','Повторно использовано страниц: '+fmt(d.reused_pages)+'.'));
   method.append(el('p','Индекс не является вероятностью увольнения. Прогноз отражает мировую популярность технологий, а не российский спрос.'));
   showSalary(d,method);
-  if(m.decay_index!=null){
+  if(score!=null){
     const scales=el('div');scales.className='di-scales';
-    for(const [name,key,weight] of [['Популярность','adoption_index',15],['Динамика','momentum_index',55],['Лояльность','loyalty_index',30]]){
-      const block=el('div'),val=m[key];block.append(el('b',name+' ('+weight+'%)'),el('p',compact(val)));
+    for(const [name,key,weight] of [['Популярность','adoption_index',1],['Динамика','momentum_index',99],['Лояльность','loyalty_index',0]]){
+      const block=el('div'),val=components[key];block.append(el('b',name+' ('+weight+'%)'),el('p',compact(val)));
       if(val!=null){const meter=el('progress');meter.max=100;meter.value=val;meter.setAttribute('aria-label',name);block.append(meter,el('small','Вклад в индекс: '+compact(weight*(100-val)/100)+' балла'));}scales.append(block);
     }
     method.append(scales);
   }
   const facts=el('dl');facts.className='measure-notes';
   facts.append(el('dt','Покрытие данных'),el('dd',compact(p.coverage)+'% технологий выборки имеют индекс.'));
-  const forecasts=valid.filter(t=>t.growth!=null);
-  if(m.decay_index!=null && forecasts.length){
+  const forecasts=(single?(exact?.valid?[exact]:[]):valid).filter(t=>t.growth!=null);
+  if(score!=null && forecasts.length){
     const growth=forecasts.reduce((sum,t)=>sum+t.growth,0)/forecasts.length;
-    facts.append(el('dt','Прогноз '+p.momentum_model),el('dd',(growth<0?'Снижение':growth>0?'Рост':'Без изменений')+(growth?' на '+compact(Math.abs(growth))+'%':'')+' в среднем по технологиям с числовым прогнозом.'));
+    facts.append(el('dt','Прогноз '+p.momentum_model),el('dd',(growth<0?'Снижение':growth>0?'Рост':'Без изменений')+(growth?' на '+compact(Math.abs(growth))+'%':'')+(single?' для '+exact.name+'.':' в среднем по технологиям с числовым прогнозом.')));
   }
   method.append(facts);
   if(extraCount)method.append(el('p','Предварительные индексы входят в среднее наравне с остальными. Данных для проверки их точности мало.'));
+  if(single&&exact?.valid&&exact.forecast!==exact.momentum_status){
+    method.append(el('p','Для '+exact.name+' направление прогноза расходится с числовой оценкой для индекса. Учитывайте эту неопределённость.'));
+  }
   if(p.forecast_model&&trendTechnologies(p).length)method.append(renderForecastMethod(p));
   summary.append(method);
-  byId('calc-name').textContent=d.query;
+  byId('calc-name').textContent=single?'Вся выборка по запросу «'+d.query+'»':d.query;
   const ledger=byId('calc-lines');
   ledger.replaceChildren(el('p','Обработано вакансий: '+d.processed_count+'. Технологий найдено: '+p.total+'. В расчёт вошли '+p.matched+'.'));
   if(p.vocabulary_size && p.index_count){
@@ -171,7 +204,7 @@ function renderFolio(d) {
     }
     ledger.append(equation,el('p','Каждая технология входит в среднее один раз независимо от количества упоминаний.'));
   }else ledger.append(el('p','Для среднего нужны три технологии с полными данными.'));
-  const tech=byId('di-tech');tech.replaceChildren(el('p','Индекс технологии = 0,15 × (100 − Adoption) + 0,55 × (100 − Momentum) + 0,30 × (100 − Loyalty).'));
+  const tech=byId('di-tech');tech.replaceChildren(el('p','Индекс технологии = 0,01 × (100 − Adoption) + 0,99 × (100 − Momentum).'));
   for(const t of p.technologies){
     const detail=el('details');
     if(!t.valid){
@@ -181,7 +214,8 @@ function renderFolio(d) {
     }
     detail.append(el('summary',t.name+' (вакансий: '+t.count+', индекс '+compact(t.decay_index)+')'),
     el('p','Adoption: '+compact(t.adoption_index)+', Momentum: '+compact(t.momentum_index)+', Loyalty: '+compact(t.loyalty_index)+'.'),
-    el('p','Направление ('+(p.forecast_model||'нет модели')+'): '+(outlookLabels[t.forecast]||'нет данных')+'.'),
+    el('p','Направление модели ('+(p.forecast_model||'нет модели')+'): '+(outlookLabels[t.forecast]||'нет данных')+
+      (unconfirmed(t)?'. Сигнал не прошёл строгую проверку.':'.')),
     el('p','Для Momentum ('+(p.momentum_model||'нет модели')+'): '+(t.growth==null?'нет данных':compact(t.growth)+'%')+'.'));
     if(t.backtest){
       const check=t.backtest,label=check.predicted===check.observed?'Совпадение':'Ошибка';
@@ -477,12 +511,12 @@ function showMeasurement(d,summary,exact=false){
   const prev=readMeasurements().find(x=>x.key===key);
   const note=el('p');note.className='measurement-feedback';note.setAttribute('role','status');
   if(prev && !prev.complete)note.textContent='Обновите замер: полнота старой выборки неизвестна.';
-  if(prev?.complete && prev.model!==d.profession.momentum_model){
+  if(prev?.complete && (prev.model!==d.profession.momentum_model || prev.weights!=='1/99/0')){
     note.textContent='Модель изменилась. Сохраните новый замер, чтобы сравнивать результаты одной версии.';
   }else if(prev?.complete){const diff=di-prev.di;note.textContent='С замера '+measurementDate(prev.time)+': '+(diff>0?'+':'')+compact(diff)+' балла. Вакансий: было '+prev.count+', сейчас '+d.processed_count+'.';}
   const button=el('button',exact?(prev?'Обновить среднее по выборке':'Сохранить среднее по выборке'):(prev?'Обновить замер':'Сохранить замер в браузере'));button.type='button';button.className='measure-save';button.dataset.key=key;button.dataset.sample=String(exact);
   button.onclick=()=>{try{
-    const item={key,query:d.query,area,region,di,model:d.profession.momentum_model,count:d.processed_count,time:Date.parse(d.sample_started_at)||Date.now(),complete:true};
+    const item={key,query:d.query,area,region,di,weights:'1/99/0',model:d.profession.momentum_model,count:d.processed_count,time:Date.parse(d.sample_started_at)||Date.now(),complete:true};
     const others=readMeasurements().filter(x=>x.key!==key);
     if(others.length>=25){note.textContent='Сохранено 25 замеров. Удалите один, чтобы добавить новый.';return;}
     localStorage.setItem(measurementKey,JSON.stringify([item,...others]));

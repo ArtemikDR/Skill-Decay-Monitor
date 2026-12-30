@@ -19,6 +19,7 @@ from statistics import mean
 from typing import Any
 
 from dashboard.services import forecast
+from ML.decay_score import score
 
 FILE = Path(__file__).resolve().parents[2] / "ML/data/sdm_indices_2027.csv"
 FIELDS = ("adoption_index", "momentum_index", "loyalty_index", "decay_index")
@@ -168,7 +169,7 @@ def read_vocabulary():
     return _load_vocabulary(VOCABULARY, stat.st_mtime_ns, stat.st_size)
 
 
-def analyse(items: list[dict[str, Any]], vacancies: list[dict[str, Any]]) -> dict[str, Any]:
+def analyse(items: list[dict[str, Any]], vacancies: list[dict[str, Any]], query: str = "") -> dict[str, Any]:
     warning = None
     directions = {}
     try:
@@ -176,13 +177,13 @@ def analyse(items: list[dict[str, Any]], vacancies: list[dict[str, Any]]) -> dic
         vocabulary, pattern, exact, size = read_vocabulary()
         catalog = {key(vocabulary[key(row["skill"])]): row for row in forecast.current()}
         if len(catalog) != forecast.CATALOG_SIZE:
-            raise ValueError("Дублирование технологий v31")
+            raise ValueError("Дублирование технологий v32")
         directions = {(row["category"], row["skill"]): row["status"] for row in catalog.values()}
         model, momentum = forecast.CURRENT_VERSION, forecast.NUMERIC_VERSION
         complete = True
     except (OSError, KeyError, TypeError, csv.Error, ValueError):
         complete = False
-        warning = "Выпуск v31 недоступен. "
+        warning = "Выпуск v32 недоступен. "
         try:
             catalog = read_catalog()
         except (OSError, KeyError, ValueError, csv.Error):
@@ -262,11 +263,14 @@ def analyse(items: list[dict[str, Any]], vacancies: list[dict[str, Any]]) -> dic
     technologies = []
     for s,n in counts.most_common():
         row = catalog.get(s,{})
+        if row and not complete:
+            row = dict(row, decay_index=score(row))
         values = [number(row.get(f)) for f in FIELDS]
         valid = bool(row)
         # Направление и числовой прогноз для Momentum проверяются отдельно.
         label = directions.get((row.get("category"), row.get("skill"))) if directions else row.get("predicted_status")
         technologies.append(dict(name=display[s], count=n, valid=valid, forecast=label if valid else None,
+                                 decline_alert=complete and label == "DECLINING" and row.get("decline_alert") == "1",
                                  experimental=row.get("category") in forecast.EXTENSION,
                                  provider=row.get("category") == "LLM",
                                  backtest=(history or {}).get((row.get("category"), row.get("skill"))),
@@ -274,7 +278,10 @@ def analyse(items: list[dict[str, Any]], vacancies: list[dict[str, Any]]) -> dic
                                  growth=number(row.get("momentum_growth_pct")), **dict(zip(FIELDS,values))))
     matched = [t for t in technologies if t["valid"]]
     means = {f: mean(t[f] for t in matched) for f in FIELDS} if len(matched)>=3 else {}
+    # Не подставляем среднее профессии вместо оценки технологии, в том числе для её синонимов.
+    query_skill = vocabulary.get(key(_without_version(query))) if query else None
     return dict(means=means, technologies=technologies, matched=len(matched), total=len(counts), warning=warning,
+                query_skill=query_skill,
                 catalog_ready=bool(catalog) and complete, vocabulary_size=size, index_count=len(catalog),
                 forecast_model=model, forecast_year=2027, momentum_model=momentum,
                 history_year=2026 if history is not None else None,
