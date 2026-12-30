@@ -1548,7 +1548,7 @@
     }
   }
 </style>
-<link rel="stylesheet" href="/static/css/editorial.css?v=35-clean"><link rel="stylesheet" href="/static/css/folio.css?v=37-shard"><link rel="stylesheet" href="/static/css/archive.css?v=reports1">
+<link rel="stylesheet" href="/static/css/editorial.css?v=35-clean"><link rel="stylesheet" href="/static/css/folio.css?v=38-glass"><link rel="stylesheet" href="/static/css/archive.css?v=reports1">
 {% if not public %}<link rel="stylesheet" href="/static/css/account.css?v=v25a">{% endif %}
 </head>
 <body>
@@ -1679,25 +1679,18 @@
     <p id="search-status" role="status">Подключаем поиск…</p>
   </div>
   <div id="search-wait-art" hidden aria-hidden="true">
-    <svg class="wait-glass" viewBox="-210 -210 1444 1444" xmlns="http://www.w3.org/2000/svg" focusable="false">
-      <defs>
-        <clipPath id="wait-tile"><rect width="1024" height="1024" rx="222"/></clipPath>
-        <clipPath id="wait-shard-clip"><path d="M804 337 L875 291 Q886 284 885 299 L870 360 Q867 369 857 363 L809 348 Q802 344 804 337Z"/></clipPath>
-        <mask id="wait-body-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
-          <rect width="1024" height="1024" fill="white"/>
-          <path d="M804 337 L875 291 Q886 284 885 299 L870 360 Q867 369 857 363 L809 348 Q802 344 804 337Z" fill="black"/>
-        </mask>
-        <linearGradient id="wait-shard-background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#311b3d"/><stop offset="1" stop-color="#171425"/></linearGradient>
-      </defs>
-      <g class="wait-spin">
-        <g clip-path="url(#wait-tile)">
-          <rect width="1024" height="1024" fill="url(#wait-shard-background)"/>
-          <image class="wait-logo-body" href="/static/brand/izlom-glass.webp?v=36" width="1024" height="1024" mask="url(#wait-body-mask)"/>
-        </g>
-        <g class="wait-shard">
-          <image href="/static/brand/izlom-glass.webp?v=36" width="1024" height="1024" clip-path="url(#wait-shard-clip)"/>
-        </g>
-      </g>
+    <canvas class="glass-canvas"></canvas>
+    <svg class="glass-callouts" viewBox="0 0 600 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="glass-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 7 3.5 0 7" fill="none" stroke="#812540" stroke-width="1"/></marker></defs>
+      <path class="glass-body-line" fill="none" stroke="#812540" marker-end="url(#glass-arrow)" vector-effect="non-scaling-stroke"/>
+      <path class="glass-shard-line" fill="none" stroke="#812540" marker-end="url(#glass-arrow)" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <span class="glass-label glass-body-label">Текущий навык</span>
+    <span class="glass-label glass-shard-label">Сигнал снижения</span>
+    <svg class="glass-fallback" viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <defs><linearGradient id="glass-fallback-rim" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8e6ff"/><stop offset=".23" stop-color="#986bb9"/><stop offset=".45" stop-color="#b3dce6"/><stop offset=".72" stop-color="#f8d4a9"/><stop offset="1" stop-color="#684867"/></linearGradient></defs>
+      <path d="M105 64 Q157 22 230 51 Q273 82 247 147 L202 202 Q153 236 107 195 L65 138 Q40 102 105 64Z M124 87 Q156 60 196 80 Q228 99 210 133 L183 167 Q160 185 139 166 L109 128 Q91 104 124 87Z" fill="url(#glass-fallback-rim)" fill-rule="evenodd" stroke="#fff9f1" stroke-width="3"/>
+      <path d="M238 65 270 88 250 121 219 96Z" fill="url(#glass-fallback-rim)" stroke="#fff9f1" stroke-width="3"/>
     </svg>
   </div>
 </div><div id="vacancy-result" role="status"></div><div id="folio-workspace" hidden>
@@ -2213,5 +2206,5 @@
 })();
 </script>
 <!-- Контроллер второй вкладки workspace.js временно отключён. -->
-<script defer src="/static/js/folio.js?v=36-brand"></script><script defer src="/static/js/analytics.js?v=36-brand"></script>{% if not public %}<script defer src="/static/js/account.js?v=35-clean"></script>{% endif %}</body>
+<script defer src="/static/js/izlom-loader.bundle.js?v=38-glass"></script><script defer src="/static/js/folio.js?v=36-brand"></script><script defer src="/static/js/analytics.js?v=36-brand"></script>{% if not public %}<script defer src="/static/js/account.js?v=35-clean"></script>{% endif %}</body>
 </html>

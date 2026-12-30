@@ -18,7 +18,7 @@ with redirect_stdout(sys.stderr):
 print(json.dumps(reply.get_json(),ensure_ascii=True))
 `],{encoding:'utf8',maxBuffer:10*1024*1024}));
 (async()=>{
- const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,headless:true,args:['--no-sandbox']});
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const base=process.env.SDM_TEST_URL||'http://127.0.0.1:48982';
  try{
  for(const width of [320,390,768,1280,1440]){
@@ -47,7 +47,7 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
   assert.equal(await q('#guess').count(),0);
   assert.equal(await q('.hero-brand-panel').count(),0);
   assert(await q('#search-wait-art').isHidden());
-  assert.equal(await page.request.get(base+'/static/brand/izlom-glass.webp').then(r=>r.status()),200);
+  assert.equal(await page.request.get(base+'/static/js/izlom-loader.bundle.js').then(r=>r.status()),200);
   if(process.env.SDM_SCREENSHOTS&&[390,1280].includes(width))await q('.hero').screenshot({path:`${process.env.SDM_SCREENSHOTS}/hero-${width}.png`,style:'#header-shell,.scroll-progress{visibility:hidden!important}.hero-line,.hero-lead,.hero-cta-wrap{opacity:1!important;transform:none!important}'});
   await q('.hero-cta-wrap [data-search-focus]').click();
   assert.equal(await page.evaluate(()=>document.activeElement?.id),'profession-input');
@@ -61,23 +61,24 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
   assert.equal(await q('#search').getAttribute('aria-busy'),'true');
   assert(await q('#search [type=submit]').isDisabled());
   assert(await q('#folio-workspace').isHidden());
-  assert.equal(await q('.wait-glass').evaluate(e=>getComputedStyle(e).animationName),width===1280?'glass-spin':'none');
-  assert.equal(await q('.wait-shard').evaluate(e=>getComputedStyle(e).animationName),width===1280?'glass-shard-flight':'none');
+  await page.waitForFunction(()=>['webgl','fallback'].includes(document.getElementById('search-wait-art').dataset.renderer));
   if(width===1280){
-    const sample=async time=>q('.wait-glass').evaluate((svg,time)=>{
-      for(const a of svg.getAnimations({subtree:true})){a.pause();a.currentTime=time;}
-      return [getComputedStyle(svg).transform,getComputedStyle(svg.querySelector('.wait-shard')).transform];
+    const sample=async time=>q('#search-wait-art').evaluate((stage,time)=>{
+      if(!stage.previewFrame(time))throw Error('WebGL renderer unavailable');
+      return {phase:stage.dataset.phase,flight:Number(stage.dataset.flight)};
     },time);
-    const start=await sample(0),flight=await sample(1700),end=await sample(5000);
-    assert.notEqual(flight[0],start[0]);assert.notEqual(flight[1],start[1]);
-    assert.equal(end[1],start[1]);
+    assert.equal(await q('#search-wait-art').getAttribute('data-renderer'),'webgl');
+    const start=await sample(0),flight=await sample(4.2),end=await sample(7.7);
+    assert.deepEqual(start,{phase:'assembled',flight:0});
+    assert.deepEqual(flight,{phase:'floating',flight:1});
+    assert.deepEqual(end,{phase:'assembled',flight:0});
+    assert.equal(await q('.glass-shard-label').innerText(),'Сигнал снижения');
     if(process.env.SDM_ANIMATION_FRAMES){
-      for(let i=0;i<48;i++){
-        await sample(i*5200/48);
+      for(let i=0;i<64;i++){
+        await sample(i*8/64);
         await q('#search-wait-art').screenshot({path:`${process.env.SDM_ANIMATION_FRAMES}/frame-${String(i).padStart(3,'0')}.png`,style:'#header-shell,.scroll-progress{visibility:hidden!important}'});
       }
     }
-    await q('.wait-glass').evaluate(svg=>{for(const a of svg.getAnimations({subtree:true}))a.play();});
   }
   assert(await q('#search-feedback').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
   if(process.env.SDM_SCREENSHOTS&&[390,1280].includes(width))await q('#search-feedback').screenshot({path:`${process.env.SDM_SCREENSHOTS}/wait-${width}.png`,style:'#header-shell,.scroll-progress{visibility:hidden!important}'});
