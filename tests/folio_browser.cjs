@@ -22,12 +22,16 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
  const base=process.env.SDM_TEST_URL||'http://127.0.0.1:48982';
  try{
  for(const width of [320,390,768,1280,1440]){
-  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'}),errors=[];
+  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:width===1280?'no-preference':'reduce'}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  let scenario='full';
-  await page.route('**/*',route=>{
+  let scenario='full',releaseFirst,firstGate=new Promise(resolve=>{releaseFirst=resolve;});
+  let first=true,retries=0;
+  await page.route('**/*',async route=>{
     const u=new URL(route.request().url());if(u.origin!==base)return route.abort();
     if(u.pathname!=='/api/vacancies')return route.continue();
+    if(first){first=false;await firstGate;}
+    if(scenario==='retry' && retries++===0)return route.fulfill({status:503,headers:{'Retry-After':'1'},json:{error:'Временно занято',error_code:'busy'}});
+    if(scenario==='empty')return route.fulfill({json:{vacancies:[]}});
     if(scenario==='error')return route.fulfill({status:504,json:{error:'Время ожидания истекло'}});
     const d=structuredClone(fixture);d.query=u.searchParams.get('q');
     if(scenario==='partial')d.partial_reason='timeout';
@@ -41,7 +45,22 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
   await page.goto(base,{waitUntil:'domcontentloaded'});
   const q=id=>page.locator(id);
   const search=async text=>{await q('#profession-input').fill(text);await q('#search [type=submit]').click();await q('#search-status').waitFor({state:'hidden',timeout:15000}).catch(()=>{});};
-  await search('Разработчик Rust');await q('.result-score').waitFor();
+  await q('#profession-input').fill('Разработчик Rust');
+  await q('#search [type=submit]').click();
+  await q('#search-wait-art').waitFor();
+  assert.equal(await q('#search-wait-query').innerText(),'Разработчик Rust');
+  assert.equal(await q('#search-wait-region').innerText(),'Вся Россия');
+  assert(await q('#search-status').innerText().then(s=>s.includes('Ищем вакансии')));
+  assert.equal(await q('#search').getAttribute('aria-busy'),'true');
+  assert(await q('#search [type=submit]').isDisabled());
+  assert(await q('#folio-workspace').isHidden());
+  assert.equal(await q('.wait-scan').evaluate(e=>getComputedStyle(e).animationName),width===1280?'wait-scan':'none');
+  assert(await q('#search-feedback').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  if(process.env.SDM_SCREENSHOTS&&[390,1280].includes(width))await q('#search-feedback').screenshot({path:`${process.env.SDM_SCREENSHOTS}/wait-${width}.png`,style:'#header-shell,.scroll-progress{visibility:hidden!important}'});
+  releaseFirst();
+  await q('.result-score').waitFor();
+  assert(await q('#search-wait-art').isHidden());
+  assert.equal(await q('#search').getAttribute('aria-busy'),null);
   const result=await q('.result-value strong').innerText();
   assert.equal(result,Number(fixture.profession.means.decay_index.toFixed(2)).toLocaleString('ru-RU'));
   assert.equal(await q('.outlook-row').count(),3);
@@ -68,7 +87,14 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
   await search('Rust');assert.equal(await q('.result-value strong').innerText(),Number(rust.decay_index.toFixed(2)).toLocaleString('ru-RU'));
   scenario='none';await search('Rust');assert.equal(await q('.result-value strong').innerText(),'Нет оценки');assert.equal(await q('.result-actions').count(),0);
   scenario='partial';await search('Разработчик Rust');assert.equal(await q('.measure-save').count(),0);
-  scenario='error';await q('#profession-input').fill('Ошибка');await q('#search [type=submit]').click();await q('#search-status').getByText('Время ожидания истекло').waitFor();assert(await q('#folio-workspace').isHidden());
+  scenario='retry';await q('#profession-input').fill('Rust');await q('#search [type=submit]').click();
+  await q('#search-status').getByText(/Повторим запрос/).waitFor();
+  assert(await q('#search-wait-art').isVisible());
+  await q('.result-score').waitFor();assert(await q('#search-wait-art').isHidden());
+  scenario='empty';await q('#profession-input').fill('Пусто');await q('#search [type=submit]').click();
+  await q('#search-status').getByText(/Вакансий не найдено/).waitFor();
+  assert(await q('#search-wait-art').isHidden());
+  scenario='error';await q('#profession-input').fill('Ошибка');await q('#search [type=submit]').click();await q('#search-status').getByText('Время ожидания истекло').waitFor();assert(await q('#folio-workspace').isHidden());assert(await q('#search-wait-art').isHidden());assert(await q('#search [type=submit]').isEnabled());
   assert.deepEqual(errors,[]);await page.close();console.log(width,'passed');
  }
  }finally{await browser.close()}

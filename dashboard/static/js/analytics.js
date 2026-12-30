@@ -118,9 +118,18 @@ byId('search').onsubmit = async event => {
   button.disabled = true;form.setAttribute('aria-busy','true');
   byId('folio-workspace').hidden=true;
   byId('vacancy-result').replaceChildren();
-  byId('search-status').textContent = 'Ищем вакансии на hh.ru…';
+  const params=new URLSearchParams(new FormData(form));
+  const status=byId('search-status'), feedback=byId('search-feedback');
+  const context=byId('search-wait-context'), art=byId('search-wait-art');
+  byId('search-wait-query').textContent=params.get('q').trim();
+  byId('search-wait-region').textContent=form.elements.area.selectedOptions[0]?.textContent.trim() || '';
+  feedback.classList.add('is-searching');
+  context.hidden=false;art.hidden=false;
+  status.textContent='Ищем вакансии на hh.ru';
+  const notice=setTimeout(()=>{
+    if(status.textContent==='Ищем вакансии на hh.ru')status.textContent='Поиск продолжается. Ждём ответ hh.ru.';
+  },15000);
   try {
-    const params=new URLSearchParams(new FormData(form));
     const url='/api/vacancies?'+params;
     let d;
     for(let retry=0; ;retry++){
@@ -129,6 +138,7 @@ byId('search').onsubmit = async event => {
         if(err.code!=='busy' || retry>=5 || !(err.delay>0 && err.delay<=5))throw err;
         byId('search-status').textContent='Поиск занят. Повторим запрос через '+err.delay+' сек.';
         await new Promise(resolve=>setTimeout(resolve,err.delay*1000));
+        status.textContent='Ищем вакансии на hh.ru';
       }
     }
     if(!d.vacancies?.length){
@@ -142,5 +152,9 @@ byId('search').onsubmit = async event => {
     byId('search-status').textContent = err.name==='TimeoutError'?'Поиск занял слишком много времени. Повторите запрос.':
       err instanceof TypeError?'Не удалось получить данные. Проверьте соединение и повторите поиск.':err.message;
   }
-  finally { button.disabled = false;form.removeAttribute('aria-busy'); }
+  finally {
+    clearTimeout(notice);
+    context.hidden=true;art.hidden=true;feedback.classList.remove('is-searching');
+    button.disabled = false;form.removeAttribute('aria-busy');
+  }
 };
