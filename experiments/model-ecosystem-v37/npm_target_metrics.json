@@ -1,0 +1,102 @@
+{
+  "selected": "lr_3",
+  "candidates": 9,
+  "results": {
+    "lr_3": {
+      "development": {
+        "n": 81,
+        "found": 3,
+        "false": 4,
+        "missed": 4,
+        "precision": 0.42857142857142855,
+        "recall": 0.42857142857142855,
+        "macro_f1": 0.6133540372670807,
+        "accuracy": 0.7037037037037037
+      },
+      "test_2026": {
+        "n": 41,
+        "found": 5,
+        "false": 5,
+        "missed": 7,
+        "precision": 0.5,
+        "recall": 0.4166666666666667,
+        "macro_f1": 0.42013542013542016,
+        "accuracy": 0.4634146341463415
+      },
+      "all": {
+        "n": 122,
+        "found": 8,
+        "false": 9,
+        "missed": 11,
+        "precision": 0.47058823529411764,
+        "recall": 0.42105263157894735,
+        "macro_f1": 0.562014180334791,
+        "accuracy": 0.6229508196721312
+      }
+    },
+    "persistence": {
+      "development": {
+        "n": 81,
+        "found": 3,
+        "false": 3,
+        "missed": 4,
+        "precision": 0.5,
+        "recall": 0.42857142857142855,
+        "macro_f1": 0.6232064232064233,
+        "accuracy": 0.7160493827160493
+      },
+      "test_2026": {
+        "n": 41,
+        "found": 4,
+        "false": 2,
+        "missed": 8,
+        "precision": 0.6666666666666666,
+        "recall": 0.3333333333333333,
+        "macro_f1": 0.4953703703703704,
+        "accuracy": 0.6097560975609756
+      },
+      "all": {
+        "n": 122,
+        "found": 7,
+        "false": 5,
+        "missed": 12,
+        "precision": 0.5833333333333334,
+        "recall": 0.3684210526315789,
+        "macro_f1": 0.5898285022708986,
+        "accuracy": 0.680327868852459
+      }
+    },
+    "stable": {
+      "development": {
+        "n": 81,
+        "found": 0,
+        "false": 0,
+        "missed": 7,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.16666666666666666,
+        "accuracy": 0.3333333333333333
+      },
+      "test_2026": {
+        "n": 41,
+        "found": 0,
+        "false": 0,
+        "missed": 12,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.04545454545454545,
+        "accuracy": 0.07317073170731707
+      },
+      "all": {
+        "n": 122,
+        "found": 0,
+        "false": 0,
+        "missed": 19,
+        "precision": 0.0,
+        "recall": 0.0,
+        "macro_f1": 0.13157894736842105,
+        "accuracy": 0.2459016393442623
+      }
+    }
+  }
+}

@@ -1,0 +1,502 @@
+[
+  {
+    "url": "https://api.npmjs.org/downloads/range/2022-01-01:2022-11-30/angular,astro,express,fastify,hono,koa,next,nuxt,preact,react,solid-js,svelte,vue,htmx.org,jquery,typescript,vite,webpack,yarn,npm,pnpm,bun,mongodb,pg,mysql2,redis,mariadb,sqlite3,mssql,neo4j-driver,cassandra-driver,oracledb,snowflake-sdk",
+    "sha256": "6f24a91cb33d3f57254d30a246abc6027d01a4214d1157aead35bef66e2406f8",
+    "records": 363
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2022-01-01:2022-11-30",
+    "sha256": "9d35c6648887b01553a735b7359a045ffc5e043e3222ca4c0a939669e680b3d6",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2022-01-01:2022-11-30/@angular%2Fcore",
+    "sha256": "fe4d134e203a50e7581dc95af96eed20ca42862bba4e08aefa9a4e0fb33bf8dd",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2022-01-01:2022-11-30/@nestjs%2Fcore",
+    "sha256": "727b39b2b9cba04490d4cb99a21ffca3eef733951aa3158ca8edd49d7c63d439",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2022-01-01:2022-11-30/@remix-run%2Freact",
+    "sha256": "f6034497b6ec6a82591bb9e39d1f90960397e5c5fab79842c2bb8121702344fe",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2022-01-01:2022-11-30/@sveltejs%2Fkit",
+    "sha256": "ea181292110b6bd1b5f68f6a8c3273a9677a432b649f9ef4bfd910e83037b4fa",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2022-01-01:2022-11-30/@elastic%2Felasticsearch",
+    "sha256": "6e85adc096887158d9d425220ee9cea8da5128f5a288c41fc7304241854eb0b9",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2022-01-01:2022-11-30/@clickhouse%2Fclient",
+    "sha256": "a7a66b03f5f9089cfac849f4fd3f46d5c71a8275f30be314f531791d70588087",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2022-01-01:2022-11-30/@google-cloud%2Fbigquery",
+    "sha256": "5593594d98d7548aa0eddb88db0d593904ac0e50cf474ce1a9543ba8785a48cb",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2022-01-01:2022-11-30/@supabase%2Fsupabase-js",
+    "sha256": "65e541ea8c31c1d1a99e8645fb7a888723ffc922717905b12aab270d2d68865c",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2023-01-01:2023-11-30/angular,astro,express,fastify,hono,koa,next,nuxt,preact,react,solid-js,svelte,vue,htmx.org,jquery,typescript,vite,webpack,yarn,npm,pnpm,bun,mongodb,pg,mysql2,redis,mariadb,sqlite3,mssql,neo4j-driver,cassandra-driver,oracledb,snowflake-sdk",
+    "sha256": "90a21587fe5a5566a20aa287da80d01dc943c44b0a2391a8214eb5c1bbc822b7",
+    "records": 363
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2023-01-01:2023-11-30",
+    "sha256": "f351c812d37f95e025fbbb7cbc42cfeae1b721b2b34233ca3180e1d499ed2674",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2023-01-01:2023-11-30/@angular%2Fcore",
+    "sha256": "14cb40ac5416c0e2dc348e870b3938f7f9b303bbe6c1a409e1f50a7c1b3ae2fc",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2023-01-01:2023-11-30/@nestjs%2Fcore",
+    "sha256": "e107305475eee5dc264190d637f1f1610be20bb3b223d0c04446247b2b27e5f3",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2023-01-01:2023-11-30/@remix-run%2Freact",
+    "sha256": "412d0504675d2bad1fbf6ed04ff06f49239b2b6d451b0981f1960e2c73afa137",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2023-01-01:2023-11-30/@sveltejs%2Fkit",
+    "sha256": "32564bfcab228577cc2798a23540551bfa4ea98bc3e967d16a33efab1892e232",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2023-01-01:2023-11-30/@elastic%2Felasticsearch",
+    "sha256": "97ec35660f5b9326517cba0e16a04ef4a56632a10dc4d6c95a0cd987e3dd5950",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2023-01-01:2023-11-30/@clickhouse%2Fclient",
+    "sha256": "38ff4330f8da0629880fa717fe34deba49126e104198aba3ab0d08a28d924a7c",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2023-01-01:2023-11-30/@google-cloud%2Fbigquery",
+    "sha256": "08e1a597e0f965dbf630f490e319b4e38feb35d55bc299e601279664cfdd5119",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2023-01-01:2023-11-30/@supabase%2Fsupabase-js",
+    "sha256": "11e737e7452b0206debb7a2ff48554c346fcfda3d2d29754aed00c1db1865d9b",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2024-01-01:2024-11-30/angular,astro,express,fastify,hono,koa,next,nuxt,preact,react,solid-js,svelte,vue,htmx.org,jquery,typescript,vite,webpack,yarn,npm,pnpm,bun,mongodb,pg,mysql2,redis,mariadb,sqlite3,mssql,neo4j-driver,cassandra-driver,oracledb,snowflake-sdk",
+    "sha256": "f7e00c39da49c34c5d6259e76333ebe58f432800e6b373d6eced1cf252871dbe",
+    "records": 363
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2024-01-01:2024-11-30",
+    "sha256": "fcd8ab9000e75eb8433f4809aeb56220a39f1c27e37c265aac11ed2780fb4b34",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2024-01-01:2024-11-30/@angular%2Fcore",
+    "sha256": "eb2209177944f5551b0f3eeea22a28461bf8b4c8c6e99d22c7d1c25c3af5ab99",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2024-01-01:2024-11-30/@nestjs%2Fcore",
+    "sha256": "ef2d1f69e44b330b4db620bbae8499eef70b588e007acfcdbb5019543fcdb3a0",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2024-01-01:2024-11-30/@remix-run%2Freact",
+    "sha256": "56e12997ca0709614fdf071ed7c086c73452868310d6133b3e55620e961c2e61",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2024-01-01:2024-11-30/@sveltejs%2Fkit",
+    "sha256": "4ecdf29bbbc40e80d6254ee877bbdb7de4787131c79a96813e8e28b05b63ca21",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2024-01-01:2024-11-30/@elastic%2Felasticsearch",
+    "sha256": "99137115334bb0efb6c3dffa0fcd64eb2ee07ed936d1ea1c3db3696f43f42b26",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2024-01-01:2024-11-30/@clickhouse%2Fclient",
+    "sha256": "351d0546d5e1c916af605437d70bd018fa0dab1806792370e3958560b36bd507",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2024-01-01:2024-11-30/@google-cloud%2Fbigquery",
+    "sha256": "1d876f20e8fb7623c82221a76af57c27e4157df5a963aa32eaa3d8fa153bed60",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2024-01-01:2024-11-30/@supabase%2Fsupabase-js",
+    "sha256": "f388209ab0c067f14642fa7119ba39309a1ef96283a561059c46116ddee7ea30",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2025-01-01:2025-11-30/angular,astro,express,fastify,hono,koa,next,nuxt,preact,react,solid-js,svelte,vue,htmx.org,jquery,typescript,vite,webpack,yarn,npm,pnpm,bun,mongodb,pg,mysql2,redis,mariadb,sqlite3,mssql,neo4j-driver,cassandra-driver,oracledb,snowflake-sdk",
+    "sha256": "c1f87719b3d75638177af31953ead526438fe9d479a964d6ddc1a9168a572352",
+    "records": 363
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2025-01-01:2025-11-30",
+    "sha256": "952564000bcdda2bba338cf858ef217e31be33069748f2ab1681b3244254d60f",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2025-01-01:2025-11-30/@angular%2Fcore",
+    "sha256": "038485d1f9aa9f0699aae69d631160f718a27e794ab8adcd95c8d1bbc85ab3ed",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2025-01-01:2025-11-30/@nestjs%2Fcore",
+    "sha256": "a0d95a36ef497dd19a3fa8e1c7c9005c8c100029eb953fbdcd501fc5939b1767",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2025-01-01:2025-11-30/@remix-run%2Freact",
+    "sha256": "bf8a9a5c41521ab0977427c9a86a7a97d6278ca5d6c16b19f08782c215421756",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2025-01-01:2025-11-30/@sveltejs%2Fkit",
+    "sha256": "e569e0c3a36e43d75e97d3dca3ff69a31f45b0a5d740bd37bf7f33b865ed0d91",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2025-01-01:2025-11-30/@elastic%2Felasticsearch",
+    "sha256": "50c6f2372ce050e44cd132119534da53c43b7ed3dd21964c9f6def0f38f1b332",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2025-01-01:2025-11-30/@clickhouse%2Fclient",
+    "sha256": "70f60e791ba8ff9fb152129e589b8dc9aaa864e4a9164caa26bfb1f22c2a74f3",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2025-01-01:2025-11-30/@google-cloud%2Fbigquery",
+    "sha256": "7a3809d03a01db304532486eca71d81bd5b17807b91264ae74eadb2207c24946",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2025-01-01:2025-11-30/@supabase%2Fsupabase-js",
+    "sha256": "88f4ee73d91346139847b3dda10b2bcacaad65b07e3b08729562a56981d271d2",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2026-01-01:2026-11-30/angular,astro,express,fastify,hono,koa,next,nuxt,preact,react,solid-js,svelte,vue,htmx.org,jquery,typescript,vite,webpack,yarn,npm,pnpm,bun,mongodb,pg,mysql2,redis,mariadb,sqlite3,mssql,neo4j-driver,cassandra-driver,oracledb,snowflake-sdk",
+    "sha256": "8530ea1925af5da7ac7779269b6e4644f909c67e0d15a3473dcb823572c363e8",
+    "records": 363
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2026-01-01:2026-11-30",
+    "sha256": "14640d00236b9b66152bc459e3711ec3a41c653e46b0d918a41d19ad3bee53d2",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2026-01-01:2026-11-30/@angular%2Fcore",
+    "sha256": "43c263c309b87336252b0a8eb51476cc5243040384477b50954546fdc11a437b",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2026-01-01:2026-11-30/@nestjs%2Fcore",
+    "sha256": "f7ff4321e62c4ca1e8b20d9e9d11cea91f94dd0faac51db59f05a4bc7b28f094",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2026-01-01:2026-11-30/@remix-run%2Freact",
+    "sha256": "bc144ee0e42da51eacabfa9e1eaf1288ed846aa93dbb0417ba8a69f7aeb142c8",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2026-01-01:2026-11-30/@sveltejs%2Fkit",
+    "sha256": "3ab2ccef4b537f3b0f8e02e76d02c9c8ec94f616c4bc8c53158c27b0e199a9b2",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2026-01-01:2026-11-30/@elastic%2Felasticsearch",
+    "sha256": "480450c77ce419508fec05f7ab4a15a40e93cfa0eb6b1b1657865078edfcde95",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2026-01-01:2026-11-30/@clickhouse%2Fclient",
+    "sha256": "37974dd1f93ceadc455a24f9f5980da1f8c1d7e76bb77fe4ca2f8f80438552d8",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2026-01-01:2026-11-30/@google-cloud%2Fbigquery",
+    "sha256": "d944cf323c947e3632ce4068f4316a1f70e8b1f5933cc81f633547a7790c8ff3",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2026-01-01:2026-11-30/@supabase%2Fsupabase-js",
+    "sha256": "d22b63ca47212ece2bbe4b095649de9d84e3cd3aa9a664018dcd0425e87b27fb",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2017-01-01:2017-11-30/angular,astro,express,fastify,hono,koa,next,nuxt,preact,react,solid-js,svelte,vue,htmx.org,jquery,typescript,vite,webpack,yarn,npm,pnpm,bun,mongodb,pg,mysql2,redis,mariadb,sqlite3,mssql,neo4j-driver,cassandra-driver,oracledb,snowflake-sdk",
+    "sha256": "1ff95d396c8413c4638e58c222597de9d124461f72225e91bdc601e2a715c956",
+    "records": 363
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2017-01-01:2017-11-30",
+    "sha256": "0bc0d2e51567bcd637eb2dce35abe1d5add548b23be94f432a3f2569a49bde6a",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2017-01-01:2017-11-30/@angular%2Fcore",
+    "sha256": "fce01e6ab34ca581d29ff8ba6119579e1c33b8428bcdb1c20f4e6df95efe5af4",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2017-01-01:2017-11-30/@nestjs%2Fcore",
+    "sha256": "45c38204714cfa266762e3c21fe29cdb545dde19a8e37dbf1d92411947a06996",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2017-01-01:2017-11-30/@remix-run%2Freact",
+    "sha256": "fe286eee02c91a054c416bb3466283ed83b1f3fdb3db3d843862a8b54cbc3f03",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2017-01-01:2017-11-30/@sveltejs%2Fkit",
+    "sha256": "439940db8225aaef80c663434b0d64031fb1a34d490678f4cd6abf43bc7047e3",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2017-01-01:2017-11-30/@elastic%2Felasticsearch",
+    "sha256": "ccd18e0d5447c24442171ad171270b745cd0126890c212181f23831306a4b7e3",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2017-01-01:2017-11-30/@clickhouse%2Fclient",
+    "sha256": "7b05c6ed0727a3be8491fb17837cd4c3b549646ab44f501d8c7fdade48c46ccc",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2017-01-01:2017-11-30/@google-cloud%2Fbigquery",
+    "sha256": "21a5a611b30ed5c4cc43d50d97e5d3ddd1f071cbf51df04a2a51866ce44a9752",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2017-01-01:2017-11-30/@supabase%2Fsupabase-js",
+    "sha256": "843b3f5b145c991746dce6e40d6096d0e94931aab0dff1cb5aae2258fb6c8635",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2018-01-01:2018-11-30/angular,astro,express,fastify,hono,koa,next,nuxt,preact,react,solid-js,svelte,vue,htmx.org,jquery,typescript,vite,webpack,yarn,npm,pnpm,bun,mongodb,pg,mysql2,redis,mariadb,sqlite3,mssql,neo4j-driver,cassandra-driver,oracledb,snowflake-sdk",
+    "sha256": "5e1c587be4fcf643d9f19fdcb28dc31b90db37189029774ce78aa34cfcfecab3",
+    "records": 363
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2018-01-01:2018-11-30",
+    "sha256": "c253d1bd9abf97a39a29508acc368b8c779b5d952522ec1e2fcc37dfba7493ea",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2018-01-01:2018-11-30/@angular%2Fcore",
+    "sha256": "2041c92527844bcbb4c489cb4784633f3cc6a22525968c761739cad736f4a71c",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2018-01-01:2018-11-30/@nestjs%2Fcore",
+    "sha256": "4ffc1d9c26647e45181d51e497e46895e89c6a3a54e51571d6f4ccda9f972421",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2018-01-01:2018-11-30/@remix-run%2Freact",
+    "sha256": "64c654c62429a5b68932716b5b6897947eefa0437db389026d74366d128ee5c6",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2018-01-01:2018-11-30/@sveltejs%2Fkit",
+    "sha256": "eebf03f2515ece0efb1eb8fe1e970dfe821ccb21e52190960f331534537b3815",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2018-01-01:2018-11-30/@elastic%2Felasticsearch",
+    "sha256": "cacb32db05f80f6f5973abc976444b20a76d3dbdcc513f31900d914e8e9203d8",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2018-01-01:2018-11-30/@clickhouse%2Fclient",
+    "sha256": "abd98fa936ba820e260949a116bd9b80da2d9998adb4e387edb6e838567bd9a6",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2018-01-01:2018-11-30/@google-cloud%2Fbigquery",
+    "sha256": "aea6543379de6b3db7a1c95b152389a99fe01c176d61a3d0b6459ee854707a0b",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2018-01-01:2018-11-30/@supabase%2Fsupabase-js",
+    "sha256": "4be21855a7aebdf34a2db769173ee93e2d95c51527ff5803f36ccefffb4f1e99",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2019-01-01:2019-11-30/angular,astro,express,fastify,hono,koa,next,nuxt,preact,react,solid-js,svelte,vue,htmx.org,jquery,typescript,vite,webpack,yarn,npm,pnpm,bun,mongodb,pg,mysql2,redis,mariadb,sqlite3,mssql,neo4j-driver,cassandra-driver,oracledb,snowflake-sdk",
+    "sha256": "6d09c34820c1f8cc0638790152c298fc10306693048bd946ea9cc6a12a395d97",
+    "records": 363
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2019-01-01:2019-11-30",
+    "sha256": "24f10e00f2b2bb15fd1091777c945d8c7a41d4190c54f157feb18b579930a5cb",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2019-01-01:2019-11-30/@angular%2Fcore",
+    "sha256": "21ce797771f9d7c5aa654c099d457c4e8ebbd6a0568c0e8343fb172636b91e5c",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2019-01-01:2019-11-30/@nestjs%2Fcore",
+    "sha256": "09473711f301d85daf07aad7413a5c08d57b14f03235debf5832cae23f77c8ab",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2019-01-01:2019-11-30/@remix-run%2Freact",
+    "sha256": "48d4fdadefef1b64c61fa48c7224e0f3b249c9615a20781f8fc243bb84d321a1",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2019-01-01:2019-11-30/@sveltejs%2Fkit",
+    "sha256": "66c65b5fd2baa35edac8f5ecaf887c58f8dd861467d31462c2dc438fba514eb3",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2019-01-01:2019-11-30/@elastic%2Felasticsearch",
+    "sha256": "ddd24ab8ec47d1a9b6edb107e8655af32c85b567212c9f7463a77d92ec4fd637",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2019-01-01:2019-11-30/@clickhouse%2Fclient",
+    "sha256": "8f65acf209a32c5bd64c192e0e242ab8c0ff00507f3253cd4adb9e837ac7d10d",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2019-01-01:2019-11-30/@google-cloud%2Fbigquery",
+    "sha256": "12e5b72f57284ddc63c84617b8031bb954107425d677a32d27cfae2949710fc1",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2019-01-01:2019-11-30/@supabase%2Fsupabase-js",
+    "sha256": "d7f402738fc288c9a9cb33d326cac66ad8e83c141aa822ab5f3052ed72145f7d",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2020-01-01:2020-11-30/angular,astro,express,fastify,hono,koa,next,nuxt,preact,react,solid-js,svelte,vue,htmx.org,jquery,typescript,vite,webpack,yarn,npm,pnpm,bun,mongodb,pg,mysql2,redis,mariadb,sqlite3,mssql,neo4j-driver,cassandra-driver,oracledb,snowflake-sdk",
+    "sha256": "fe003856248669ca976876669d380da0f1c4538086394a79846d4666764240ef",
+    "records": 363
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2020-01-01:2020-11-30",
+    "sha256": "31fab6304149bc39fd7d16cbab3cf50f9e19fda9fb3a3c8ff982fa04440540e0",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2020-01-01:2020-11-30/@angular%2Fcore",
+    "sha256": "422dcf901d5584f94ca8945ca38c98684fb6e4a660cbc2fa150ea7524131d191",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2020-01-01:2020-11-30/@nestjs%2Fcore",
+    "sha256": "ee6e7c189e6f59335f7ea80c21909eadd4f6e5370e40d228d756f5b459937c14",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2020-01-01:2020-11-30/@remix-run%2Freact",
+    "sha256": "9aeedf304f6c7f05b5f11a4107ffe90dd4290c0c56db9a9f296f088116702c26",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2020-01-01:2020-11-30/@sveltejs%2Fkit",
+    "sha256": "d89cab9d3797a6a4fb75b56ba6d5093dc4ce4357cb49b3a262678fd95351f795",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2020-01-01:2020-11-30/@elastic%2Felasticsearch",
+    "sha256": "209934b52fbe5880d0ad3c4ed95cd6b98a8212e3c3cfca4720de39dbc4a7f599",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2020-01-01:2020-11-30/@clickhouse%2Fclient",
+    "sha256": "d9179259951ac5e8e31c967e3659b88826f181daf78f0edc4516551010dcacb0",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2020-01-01:2020-11-30/@google-cloud%2Fbigquery",
+    "sha256": "0514b3ca83fefbf13f6d1c3922a391ed4efdc88b5c53561ccf5c9813dd442ebf",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2020-01-01:2020-11-30/@supabase%2Fsupabase-js",
+    "sha256": "5801bad5bccb607eed77f5dd6b71879206b0884050f27d2e6122a9bddcae5c2f",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2021-01-01:2021-11-30/angular,astro,express,fastify,hono,koa,next,nuxt,preact,react,solid-js,svelte,vue,htmx.org,jquery,typescript,vite,webpack,yarn,npm,pnpm,bun,mongodb,pg,mysql2,redis,mariadb,sqlite3,mssql,neo4j-driver,cassandra-driver,oracledb,snowflake-sdk",
+    "sha256": "bd2c79ae128eecdeceb6a57099b465a7bc13674d2dd1d4213cf6cc39ef57fc5b",
+    "records": 363
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2021-01-01:2021-11-30",
+    "sha256": "0904a4709d2eeaffe848931f879ab5c727d408d35c759c66a4c04b90434492e2",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2021-01-01:2021-11-30/@angular%2Fcore",
+    "sha256": "55e34dc1b11c61a985112cf80dd37152f0fbe32cf19833456f3ed63666f21247",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2021-01-01:2021-11-30/@nestjs%2Fcore",
+    "sha256": "94d10a837925e595512c538595e92773e1c53a128d5bfdc3603674c3648264c2",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2021-01-01:2021-11-30/@remix-run%2Freact",
+    "sha256": "5e1930c4a10f40390e316d39ea67e55de6571ae650cd2994e4f88a1bd06ac7a8",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2021-01-01:2021-11-30/@sveltejs%2Fkit",
+    "sha256": "fe1cab09125c5659b32e7b93030e362d92227ef4dc96b41c3debbcdd3082c226",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2021-01-01:2021-11-30/@elastic%2Felasticsearch",
+    "sha256": "31276099f143a54be696fa6cf787a0d88e8ed2244ed4aeebc749ef87c5505703",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2021-01-01:2021-11-30/@clickhouse%2Fclient",
+    "sha256": "8be953a398c4e6b904f1bbb90c80a3c60b3f5d2b6d6748041ac6679f8b3ed49d",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2021-01-01:2021-11-30/@google-cloud%2Fbigquery",
+    "sha256": "4bb51aa7cb407f4d0350305e321515e6259a301dbc3d8e5fb1abb99acb2f3fe2",
+    "records": 11
+  },
+  {
+    "url": "https://api.npmjs.org/downloads/range/2021-01-01:2021-11-30/@supabase%2Fsupabase-js",
+    "sha256": "d35f8a759175f47737965f959f734de5ddf5a79312909ce94553f8289ce537dd",
+    "records": 11
+  }
+]

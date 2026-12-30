@@ -1,0 +1,1749 @@
+target_year,category,skill,status,observed,new_prediction,covered,prediction,candidate
+2024,Databases,BigQuery,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2024,Databases,Cassandra,STABLE,STABLE,DECLINING,True,DECLINING,combined_hgb
+2024,Databases,Clickhouse,RISING,RISING,,False,RISING,combined_hgb
+2024,Databases,Cloud Firestore,STABLE,DECLINING,,False,STABLE,combined_hgb
+2024,Databases,Cockroachdb,RISING,STABLE,,False,RISING,combined_hgb
+2024,Databases,Cosmos DB,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Databases,Couch DB,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2024,Databases,Couchbase,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2024,Databases,Datomic,RISING,RISING,,False,RISING,combined_hgb
+2024,Databases,DuckDB,RISING,RISING,,False,RISING,combined_hgb
+2024,Databases,Dynamodb,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2024,Databases,Elasticsearch,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2024,Databases,Firebase Realtime Database,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2024,Databases,Firebird,STABLE,DECLINING,,False,STABLE,combined_hgb
+2024,Databases,H2,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Databases,IBM DB2,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Databases,InfluxDB,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Databases,MariaDB,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2024,Databases,Microsoft Access,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Databases,Microsoft SQL Server,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2024,Databases,MongoDB,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2024,Databases,MySQL,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2024,Databases,Neo4J,RISING,STABLE,RISING,True,RISING,combined_hgb
+2024,Databases,Oracle,DECLINING,STABLE,STABLE,True,STABLE,combined_hgb
+2024,Databases,PostgreSQL,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2024,Databases,RavenDB,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Databases,Redis,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2024,Databases,SQLite,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2024,Databases,Snowflake,RISING,STABLE,RISING,True,RISING,combined_hgb
+2024,Databases,Solr,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Databases,Supabase,RISING,RISING,RISING,True,RISING,combined_hgb
+2024,Databases,TiDB,RISING,RISING,,False,RISING,combined_hgb
+2024,Languages,Ada,STABLE,RISING,,False,STABLE,combined_hgb
+2024,Languages,Apex,STABLE,RISING,,False,STABLE,combined_hgb
+2024,Languages,Assembly,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,Bash/Shell (all shells),STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,C,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,C#,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,C++,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,Clojure,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,Cobol,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Languages,Crystal,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Languages,Dart,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,Delphi,STABLE,DECLINING,,False,STABLE,combined_hgb
+2024,Languages,Elixir,STABLE,DECLINING,,False,STABLE,combined_hgb
+2024,Languages,Erlang,STABLE,DECLINING,,False,STABLE,combined_hgb
+2024,Languages,F#,STABLE,DECLINING,,False,STABLE,combined_hgb
+2024,Languages,Fortran,DECLINING,RISING,,False,DECLINING,combined_hgb
+2024,Languages,GDScript,STABLE,RISING,,False,STABLE,combined_hgb
+2024,Languages,Go,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,Groovy,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,HTML/CSS,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,Haskell,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,Java,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Languages,JavaScript,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,Julia,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,Kotlin,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,Lisp,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,Lua,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,MATLAB,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Languages,Nim,RISING,STABLE,,False,RISING,combined_hgb
+2024,Languages,OCaml,RISING,STABLE,,False,RISING,combined_hgb
+2024,Languages,Objective-C,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Languages,PHP,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Languages,Perl,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Languages,PowerShell,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,Prolog,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Languages,Python,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,R,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Languages,Ruby,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2024,Languages,Rust,RISING,STABLE,,False,RISING,combined_hgb
+2024,Languages,SQL,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,Scala,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,Solidity,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2024,Languages,Swift,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Languages,TypeScript,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2024,Languages,VBA,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Languages,Visual Basic (.Net),DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Languages,Zig,RISING,RISING,,False,RISING,combined_hgb
+2024,Platforms,Amazon Web Services (AWS),STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Platforms,Cloudflare,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Platforms,Colocation,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Platforms,Digital Ocean,STABLE,DECLINING,,False,STABLE,combined_hgb
+2024,Platforms,Firebase,STABLE,DECLINING,,False,STABLE,combined_hgb
+2024,Platforms,Fly.io,RISING,STABLE,,False,RISING,combined_hgb
+2024,Platforms,Google Cloud,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Platforms,Heroku,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2024,Platforms,Hetzner,RISING,RISING,,False,RISING,combined_hgb
+2024,Platforms,IBM Cloud Or Watson,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Platforms,"Linode, now Akamai",STABLE,DECLINING,,False,STABLE,combined_hgb
+2024,Platforms,Managed Hosting,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2024,Platforms,Microsoft Azure,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Platforms,Netlify,STABLE,DECLINING,,False,STABLE,combined_hgb
+2024,Platforms,OVH,STABLE,DECLINING,,False,STABLE,combined_hgb
+2024,Platforms,OpenShift,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Platforms,OpenStack,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Platforms,Oracle Cloud Infrastructure (OCI),DECLINING,RISING,,False,DECLINING,combined_hgb
+2024,Platforms,Render,DECLINING,RISING,,False,DECLINING,combined_hgb
+2024,Platforms,Scaleway,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Platforms,VMware,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Platforms,Vercel,RISING,RISING,,False,RISING,combined_hgb
+2024,Platforms,Vultr,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2024,Web,ASP.NET,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Web,ASP.NET CORE,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Web,Angular,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2024,Web,AngularJS,DECLINING,STABLE,STABLE,True,STABLE,combined_hgb
+2024,Web,Blazor,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Web,CodeIgniter,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Web,Deno,RISING,DECLINING,,False,RISING,combined_hgb
+2024,Web,Django,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Web,Drupal,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Web,Elm,RISING,DECLINING,,False,RISING,combined_hgb
+2024,Web,Express,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2024,Web,FastAPI,RISING,RISING,,False,RISING,combined_hgb
+2024,Web,Fastify,STABLE,STABLE,RISING,True,RISING,combined_hgb
+2024,Web,Flask,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Web,Gatsby,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2024,Web,Laravel,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Web,NestJS,RISING,RISING,RISING,True,RISING,combined_hgb
+2024,Web,Next.js,RISING,STABLE,RISING,True,RISING,combined_hgb
+2024,Web,Node.js,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Web,Nuxt.js,STABLE,STABLE,DECLINING,True,DECLINING,combined_hgb
+2024,Web,Phoenix,RISING,STABLE,,False,RISING,combined_hgb
+2024,Web,Play Framework,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Web,React,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2024,Web,Remix,RISING,RISING,RISING,True,RISING,combined_hgb
+2024,Web,Ruby on Rails,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2024,Web,Solid.js,RISING,DECLINING,,False,RISING,combined_hgb
+2024,Web,Spring Boot,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,Web,Svelte,RISING,STABLE,RISING,True,RISING,combined_hgb
+2024,Web,Symfony,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,Web,Vue,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2024,Web,WordPress,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2024,Web,jQuery,DECLINING,STABLE,DECLINING,True,DECLINING,combined_hgb
+2024,IDE,Android Studio,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,IDE,BBEdit,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,IDE,CLion,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,IDE,Code::Blocks,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2024,IDE,DataGrip,RISING,STABLE,,False,RISING,combined_hgb
+2024,IDE,Eclipse,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,IDE,Emacs,STABLE,DECLINING,,False,STABLE,combined_hgb
+2024,IDE,Fleet,STABLE,DECLINING,,False,STABLE,combined_hgb
+2024,IDE,Geany,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,IDE,GoLand,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,IDE,Helix,RISING,STABLE,,False,RISING,combined_hgb
+2024,IDE,IPython,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,IDE,IntelliJ IDEA,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,IDE,Kate,STABLE,RISING,,False,STABLE,combined_hgb
+2024,IDE,Nano,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,IDE,Neovim,RISING,STABLE,,False,RISING,combined_hgb
+2024,IDE,NetBeans,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,IDE,Notepad++,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,IDE,PhpStorm,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,IDE,PyCharm,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,IDE,Qt Creator,DECLINING,RISING,,False,DECLINING,combined_hgb
+2024,IDE,"RAD Studio (Delphi, C++ Builder)",STABLE,DECLINING,,False,STABLE,combined_hgb
+2024,IDE,RStudio,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,IDE,Rider,RISING,STABLE,,False,RISING,combined_hgb
+2024,IDE,RubyMine,STABLE,DECLINING,,False,STABLE,combined_hgb
+2024,IDE,Spyder,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2024,IDE,Sublime Text,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2024,IDE,VSCodium,RISING,RISING,,False,RISING,combined_hgb
+2024,IDE,Vim,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,IDE,Visual Studio,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,IDE,Visual Studio Code,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,IDE,WebStorm,STABLE,STABLE,,False,STABLE,combined_hgb
+2024,IDE,Xcode,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,Databases,BigQuery,STABLE,RISING,STABLE,True,STABLE,combined_hgb
+2025,Databases,Cassandra,DECLINING,RISING,STABLE,True,STABLE,combined_hgb
+2025,Databases,Clickhouse,RISING,RISING,RISING,True,RISING,combined_hgb
+2025,Databases,Cloud Firestore,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2025,Databases,Cockroachdb,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,Databases,Cosmos DB,DECLINING,RISING,,False,DECLINING,combined_hgb
+2025,Databases,Databricks SQL,RISING,RISING,,False,RISING,combined_hgb
+2025,Databases,Datomic,RISING,RISING,,False,RISING,combined_hgb
+2025,Databases,DuckDB,RISING,RISING,,False,RISING,combined_hgb
+2025,Databases,Dynamodb,DECLINING,RISING,,False,DECLINING,combined_hgb
+2025,Databases,Elasticsearch,STABLE,RISING,STABLE,True,STABLE,combined_hgb
+2025,Databases,Firebase Realtime Database,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2025,Databases,H2,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Databases,IBM DB2,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Databases,InfluxDB,DECLINING,RISING,,False,DECLINING,combined_hgb
+2025,Databases,MariaDB,STABLE,RISING,STABLE,True,STABLE,combined_hgb
+2025,Databases,Microsoft Access,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Databases,Microsoft SQL Server,STABLE,RISING,STABLE,True,STABLE,combined_hgb
+2025,Databases,MongoDB,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2025,Databases,MySQL,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2025,Databases,Neo4J,STABLE,RISING,STABLE,True,STABLE,combined_hgb
+2025,Databases,Oracle,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2025,Databases,PostgreSQL,STABLE,RISING,STABLE,True,STABLE,combined_hgb
+2025,Databases,Redis,STABLE,RISING,STABLE,True,STABLE,combined_hgb
+2025,Databases,SQLite,STABLE,RISING,STABLE,True,STABLE,combined_hgb
+2025,Databases,Snowflake,RISING,RISING,STABLE,True,STABLE,combined_hgb
+2025,Databases,Supabase,RISING,RISING,RISING,True,RISING,combined_hgb
+2025,Languages,Ada,RISING,RISING,,False,RISING,combined_hgb
+2025,Languages,Assembly,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Languages,Bash/Shell (all shells),STABLE,RISING,,False,STABLE,combined_hgb
+2025,Languages,C,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,Languages,C#,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,Languages,C++,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,Languages,Dart,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2025,Languages,Delphi,DECLINING,RISING,,False,DECLINING,combined_hgb
+2025,Languages,Elixir,RISING,RISING,,False,RISING,combined_hgb
+2025,Languages,Erlang,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Languages,F#,DECLINING,RISING,,False,DECLINING,combined_hgb
+2025,Languages,Fortran,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Languages,GDScript,RISING,RISING,,False,RISING,combined_hgb
+2025,Languages,Go,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Languages,Groovy,DECLINING,RISING,,False,DECLINING,combined_hgb
+2025,Languages,HTML/CSS,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Languages,Java,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,Languages,JavaScript,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,Languages,Kotlin,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Languages,Lisp,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Languages,Lua,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Languages,MATLAB,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,Languages,MicroPython,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Languages,OCaml,RISING,RISING,,False,RISING,combined_hgb
+2025,Languages,PHP,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2025,Languages,Perl,DECLINING,RISING,,False,DECLINING,combined_hgb
+2025,Languages,PowerShell,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Languages,Prolog,DECLINING,RISING,,False,DECLINING,combined_hgb
+2025,Languages,Python,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Languages,R,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Languages,Ruby,DECLINING,RISING,,False,DECLINING,combined_hgb
+2025,Languages,Rust,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Languages,SQL,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Languages,Scala,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2025,Languages,Swift,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Languages,TypeScript,STABLE,RISING,STABLE,True,STABLE,combined_hgb
+2025,Languages,VBA,DECLINING,RISING,,False,DECLINING,combined_hgb
+2025,Languages,Visual Basic (.Net),DECLINING,STABLE,,False,DECLINING,combined_hgb
+2025,Languages,Zig,RISING,RISING,,False,RISING,combined_hgb
+2025,Platforms,Amazon Web Services (AWS),STABLE,DECLINING,,False,STABLE,combined_hgb
+2025,Platforms,Cloudflare,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Platforms,Digital Ocean,STABLE,DECLINING,,False,STABLE,combined_hgb
+2025,Platforms,Firebase,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2025,Platforms,Google Cloud,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,Platforms,Heroku,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2025,Platforms,Microsoft Azure,STABLE,DECLINING,,False,STABLE,combined_hgb
+2025,Platforms,Netlify,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2025,Platforms,Vercel,STABLE,DECLINING,,False,STABLE,combined_hgb
+2025,Web,ASP.NET,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,Web,Angular,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2025,Web,AngularJS,STABLE,STABLE,DECLINING,True,DECLINING,combined_hgb
+2025,Web,Astro,RISING,RISING,RISING,True,RISING,combined_hgb
+2025,Web,Blazor,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Web,Deno,DECLINING,RISING,,False,DECLINING,combined_hgb
+2025,Web,Django,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,Web,Drupal,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Web,Express,DECLINING,STABLE,STABLE,True,STABLE,combined_hgb
+2025,Web,FastAPI,RISING,RISING,,False,RISING,combined_hgb
+2025,Web,Fastify,STABLE,RISING,STABLE,True,STABLE,combined_hgb
+2025,Web,Flask,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,Web,Laravel,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,Web,NestJS,RISING,RISING,RISING,True,RISING,combined_hgb
+2025,Web,Next.js,STABLE,RISING,STABLE,True,STABLE,combined_hgb
+2025,Web,Node.js,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Web,Nuxt.js,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2025,Web,Phoenix,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Web,React,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2025,Web,Ruby on Rails,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Web,Spring Boot,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Web,Svelte,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2025,Web,Symfony,STABLE,RISING,,False,STABLE,combined_hgb
+2025,Web,Vue,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2025,Web,WordPress,DECLINING,RISING,,False,DECLINING,combined_hgb
+2025,Web,jQuery,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2025,IDE,Android Studio,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,IDE,Eclipse,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2025,IDE,IntelliJ IDEA,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,IDE,Nano,STABLE,RISING,,False,STABLE,combined_hgb
+2025,IDE,Neovim,RISING,RISING,,False,RISING,combined_hgb
+2025,IDE,Notepad++,STABLE,RISING,,False,STABLE,combined_hgb
+2025,IDE,PhpStorm,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,IDE,PyCharm,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,IDE,Rider,RISING,RISING,,False,RISING,combined_hgb
+2025,IDE,Sublime Text,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2025,IDE,VSCodium,RISING,RISING,,False,RISING,combined_hgb
+2025,IDE,Vim,STABLE,RISING,,False,STABLE,combined_hgb
+2025,IDE,Visual Studio,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,IDE,Visual Studio Code,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,IDE,WebStorm,STABLE,STABLE,,False,STABLE,combined_hgb
+2025,IDE,Xcode,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2026,Databases,Amazon Redshift,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Databases,BigQuery,STABLE,STABLE,RISING,True,RISING,combined_hgb
+2026,Databases,Cassandra,DECLINING,DECLINING,RISING,True,RISING,combined_hgb
+2026,Databases,Clickhouse,RISING,RISING,RISING,True,RISING,combined_hgb
+2026,Databases,Cloud Firestore,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2026,Databases,Cockroachdb,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Databases,Cosmos DB,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Databases,Databricks SQL,RISING,RISING,,False,RISING,combined_hgb
+2026,Databases,Datomic,RISING,STABLE,,False,RISING,combined_hgb
+2026,Databases,DuckDB,RISING,RISING,,False,RISING,combined_hgb
+2026,Databases,Dynamodb,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2026,Databases,Elasticsearch,STABLE,DECLINING,STABLE,True,STABLE,combined_hgb
+2026,Databases,Firebase Realtime Database,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2026,Databases,H2,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Databases,IBM DB2,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Databases,InfluxDB,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Databases,MariaDB,STABLE,DECLINING,RISING,True,RISING,combined_hgb
+2026,Databases,Microsoft Access,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2026,Databases,Microsoft SQL Server,STABLE,DECLINING,STABLE,True,STABLE,combined_hgb
+2026,Databases,MongoDB,DECLINING,DECLINING,RISING,True,RISING,combined_hgb
+2026,Databases,MySQL,DECLINING,DECLINING,STABLE,True,STABLE,combined_hgb
+2026,Databases,Neo4J,RISING,STABLE,STABLE,True,STABLE,combined_hgb
+2026,Databases,Oracle,DECLINING,DECLINING,RISING,True,RISING,combined_hgb
+2026,Databases,Pocketbase,RISING,STABLE,,False,RISING,combined_hgb
+2026,Databases,PostgreSQL,STABLE,STABLE,RISING,True,RISING,combined_hgb
+2026,Databases,Redis,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2026,Databases,SQLite,STABLE,RISING,STABLE,True,STABLE,combined_hgb
+2026,Databases,Snowflake,RISING,STABLE,RISING,True,RISING,combined_hgb
+2026,Databases,Supabase,RISING,RISING,RISING,True,RISING,combined_hgb
+2026,Databases,Valkey,RISING,RISING,,False,RISING,combined_hgb
+2026,Languages,Ada,RISING,STABLE,,False,RISING,combined_hgb
+2026,Languages,Assembly,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,Bash/Shell (all shells),STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,C,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,C#,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,C++,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,COBOL,STABLE,RISING,,False,STABLE,combined_hgb
+2026,Languages,Dart,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2026,Languages,Delphi,STABLE,DECLINING,,False,STABLE,combined_hgb
+2026,Languages,Elixir,RISING,STABLE,,False,RISING,combined_hgb
+2026,Languages,Erlang,RISING,STABLE,,False,RISING,combined_hgb
+2026,Languages,F#,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,Fortran,STABLE,RISING,,False,STABLE,combined_hgb
+2026,Languages,GDScript,RISING,RISING,,False,RISING,combined_hgb
+2026,Languages,Gleam,RISING,RISING,,False,RISING,combined_hgb
+2026,Languages,Go,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,Groovy,STABLE,DECLINING,,False,STABLE,combined_hgb
+2026,Languages,HTML/CSS,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,Java,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2026,Languages,JavaScript,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,Kotlin,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,Lisp,RISING,RISING,,False,RISING,combined_hgb
+2026,Languages,Lua,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,MATLAB,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,MicroPython,RISING,RISING,,False,RISING,combined_hgb
+2026,Languages,Mojo,RISING,RISING,,False,RISING,combined_hgb
+2026,Languages,OCaml,RISING,STABLE,,False,RISING,combined_hgb
+2026,Languages,PHP,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2026,Languages,Perl,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,PowerShell,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,Prolog,STABLE,DECLINING,,False,STABLE,combined_hgb
+2026,Languages,Python,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,R,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,Ruby,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,Rust,RISING,RISING,,False,RISING,combined_hgb
+2026,Languages,SQL,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,Scala,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2026,Languages,Swift,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,TypeScript,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2026,Languages,VBA,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Languages,Visual Basic (.Net),DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2026,Languages,Zig,RISING,RISING,,False,RISING,combined_hgb
+2026,Platforms,APT,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Platforms,Amazon Web Services (AWS),STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Platforms,Ansible,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Platforms,Bun,RISING,RISING,RISING,True,RISING,combined_hgb
+2026,Platforms,Cargo,RISING,RISING,,False,RISING,combined_hgb
+2026,Platforms,Chocolatey,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2026,Platforms,Cloudflare,RISING,RISING,,False,RISING,combined_hgb
+2026,Platforms,Composer,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2026,Platforms,Firebase,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2026,Platforms,Google Cloud,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Platforms,Gradle,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2026,Platforms,Heroku,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2026,Platforms,Homebrew,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Platforms,IBM Cloud,STABLE,RISING,,False,STABLE,combined_hgb
+2026,Platforms,Kubernetes,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Platforms,MSBuild,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2026,Platforms,Make,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Platforms,Microsoft Azure,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Platforms,Netlify,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2026,Platforms,Ninja,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Platforms,NuGet,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Platforms,Pacman,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Platforms,Podman,RISING,RISING,,False,RISING,combined_hgb
+2026,Platforms,Poetry,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2026,Platforms,Railway,RISING,RISING,,False,RISING,combined_hgb
+2026,Platforms,Terraform,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Platforms,Vercel,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2026,Platforms,Vite,STABLE,RISING,RISING,True,RISING,combined_hgb
+2026,Platforms,Webpack,DECLINING,DECLINING,STABLE,True,STABLE,combined_hgb
+2026,Platforms,Yarn,STABLE,DECLINING,STABLE,True,STABLE,combined_hgb
+2026,Platforms,npm,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2026,Platforms,pnpm,STABLE,RISING,RISING,True,RISING,combined_hgb
+2026,Web,ASP.NET,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2026,Web,ASP.NET Core,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Web,Angular,DECLINING,DECLINING,STABLE,True,STABLE,combined_hgb
+2026,Web,AngularJS,DECLINING,DECLINING,STABLE,True,STABLE,combined_hgb
+2026,Web,Astro,RISING,RISING,RISING,True,RISING,combined_hgb
+2026,Web,Axum,RISING,RISING,,False,RISING,combined_hgb
+2026,Web,Blazor,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Web,Deno,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Web,Django,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2026,Web,Drupal,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Web,Express,DECLINING,DECLINING,STABLE,True,STABLE,combined_hgb
+2026,Web,FastAPI,RISING,RISING,,False,RISING,combined_hgb
+2026,Web,Fastify,RISING,RISING,RISING,True,RISING,combined_hgb
+2026,Web,Flask,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2026,Web,Laravel,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2026,Web,NestJS,STABLE,DECLINING,RISING,True,RISING,combined_hgb
+2026,Web,Next.js,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2026,Web,Node.js,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,Web,Nuxt.js,DECLINING,RISING,STABLE,True,STABLE,combined_hgb
+2026,Web,Phoenix,RISING,STABLE,,False,RISING,combined_hgb
+2026,Web,React,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2026,Web,Ruby on Rails,RISING,STABLE,,False,RISING,combined_hgb
+2026,Web,Spring Boot,STABLE,DECLINING,,False,STABLE,combined_hgb
+2026,Web,Svelte,STABLE,STABLE,STABLE,True,STABLE,combined_hgb
+2026,Web,Symfony,RISING,STABLE,,False,RISING,combined_hgb
+2026,Web,Vue,STABLE,STABLE,RISING,True,RISING,combined_hgb
+2026,Web,WordPress,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2026,Web,jQuery,DECLINING,DECLINING,STABLE,True,STABLE,combined_hgb
+2026,IDE,Android Studio,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2026,IDE,Cursor,STABLE,DECLINING,,False,STABLE,combined_hgb
+2026,IDE,Eclipse,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2026,IDE,IntelliJ IDEA,STABLE,DECLINING,,False,STABLE,combined_hgb
+2026,IDE,Nano,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,IDE,Neovim,RISING,STABLE,,False,RISING,combined_hgb
+2026,IDE,Notepad++,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,IDE,PhpStorm,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2026,IDE,PyCharm,DECLINING,DECLINING,,False,DECLINING,combined_hgb
+2026,IDE,Rider,RISING,STABLE,,False,RISING,combined_hgb
+2026,IDE,RustRover,RISING,STABLE,,False,RISING,combined_hgb
+2026,IDE,Sublime Text,DECLINING,STABLE,,False,DECLINING,combined_hgb
+2026,IDE,Trae,STABLE,DECLINING,,False,STABLE,combined_hgb
+2026,IDE,VSCodium,RISING,RISING,,False,RISING,combined_hgb
+2026,IDE,Vim,STABLE,RISING,,False,STABLE,combined_hgb
+2026,IDE,Visual Studio,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,IDE,Visual Studio Code,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,IDE,WebStorm,STABLE,DECLINING,,False,STABLE,combined_hgb
+2026,IDE,Windsurf,STABLE,DECLINING,,False,STABLE,combined_hgb
+2026,IDE,Xcode,STABLE,STABLE,,False,STABLE,combined_hgb
+2026,IDE,Zed,RISING,RISING,,False,RISING,combined_hgb
+2024,Databases,BigQuery,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Databases,Cassandra,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Databases,Clickhouse,RISING,RISING,,False,RISING,npm_only_ridge30
+2024,Databases,Cloud Firestore,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2024,Databases,Cockroachdb,RISING,STABLE,,False,RISING,npm_only_ridge30
+2024,Databases,Cosmos DB,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Databases,Couch DB,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2024,Databases,Couchbase,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2024,Databases,Datomic,RISING,RISING,,False,RISING,npm_only_ridge30
+2024,Databases,DuckDB,RISING,RISING,,False,RISING,npm_only_ridge30
+2024,Databases,Dynamodb,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2024,Databases,Elasticsearch,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Databases,Firebase Realtime Database,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2024,Databases,Firebird,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2024,Databases,H2,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Databases,IBM DB2,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Databases,InfluxDB,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Databases,MariaDB,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Databases,Microsoft Access,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Databases,Microsoft SQL Server,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Databases,MongoDB,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Databases,MySQL,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Databases,Neo4J,RISING,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Databases,Oracle,DECLINING,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Databases,PostgreSQL,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Databases,RavenDB,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Databases,Redis,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Databases,SQLite,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Databases,Snowflake,RISING,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Databases,Solr,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Databases,Supabase,RISING,RISING,RISING,True,RISING,npm_only_ridge30
+2024,Databases,TiDB,RISING,RISING,,False,RISING,npm_only_ridge30
+2024,Languages,Ada,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2024,Languages,Apex,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2024,Languages,Assembly,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,Bash/Shell (all shells),STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,C,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,C#,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,C++,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,Clojure,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,Cobol,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Languages,Crystal,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Languages,Dart,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,Delphi,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2024,Languages,Elixir,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2024,Languages,Erlang,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2024,Languages,F#,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2024,Languages,Fortran,DECLINING,RISING,,False,DECLINING,npm_only_ridge30
+2024,Languages,GDScript,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2024,Languages,Go,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,Groovy,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,HTML/CSS,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,Haskell,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,Java,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Languages,JavaScript,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,Julia,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,Kotlin,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,Lisp,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,Lua,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,MATLAB,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Languages,Nim,RISING,STABLE,,False,RISING,npm_only_ridge30
+2024,Languages,OCaml,RISING,STABLE,,False,RISING,npm_only_ridge30
+2024,Languages,Objective-C,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Languages,PHP,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Languages,Perl,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Languages,PowerShell,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,Prolog,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Languages,Python,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,R,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Languages,Ruby,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2024,Languages,Rust,RISING,STABLE,,False,RISING,npm_only_ridge30
+2024,Languages,SQL,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,Scala,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,Solidity,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2024,Languages,Swift,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Languages,TypeScript,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Languages,VBA,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Languages,Visual Basic (.Net),DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Languages,Zig,RISING,RISING,,False,RISING,npm_only_ridge30
+2024,Platforms,Amazon Web Services (AWS),STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Platforms,Cloudflare,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Platforms,Colocation,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Platforms,Digital Ocean,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2024,Platforms,Firebase,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2024,Platforms,Fly.io,RISING,STABLE,,False,RISING,npm_only_ridge30
+2024,Platforms,Google Cloud,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Platforms,Heroku,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2024,Platforms,Hetzner,RISING,RISING,,False,RISING,npm_only_ridge30
+2024,Platforms,IBM Cloud Or Watson,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Platforms,"Linode, now Akamai",STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2024,Platforms,Managed Hosting,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2024,Platforms,Microsoft Azure,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Platforms,Netlify,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2024,Platforms,OVH,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2024,Platforms,OpenShift,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Platforms,OpenStack,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Platforms,Oracle Cloud Infrastructure (OCI),DECLINING,RISING,,False,DECLINING,npm_only_ridge30
+2024,Platforms,Render,DECLINING,RISING,,False,DECLINING,npm_only_ridge30
+2024,Platforms,Scaleway,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Platforms,VMware,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Platforms,Vercel,RISING,RISING,,False,RISING,npm_only_ridge30
+2024,Platforms,Vultr,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2024,Web,ASP.NET,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Web,ASP.NET CORE,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Web,Angular,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Web,AngularJS,DECLINING,STABLE,DECLINING,True,DECLINING,npm_only_ridge30
+2024,Web,Blazor,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Web,CodeIgniter,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Web,Deno,RISING,DECLINING,,False,RISING,npm_only_ridge30
+2024,Web,Django,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Web,Drupal,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Web,Elm,RISING,DECLINING,,False,RISING,npm_only_ridge30
+2024,Web,Express,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Web,FastAPI,RISING,RISING,,False,RISING,npm_only_ridge30
+2024,Web,Fastify,STABLE,STABLE,RISING,True,RISING,npm_only_ridge30
+2024,Web,Flask,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Web,Gatsby,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2024,Web,Laravel,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Web,NestJS,RISING,RISING,STABLE,True,STABLE,npm_only_ridge30
+2024,Web,Next.js,RISING,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Web,Node.js,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Web,Nuxt.js,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Web,Phoenix,RISING,STABLE,,False,RISING,npm_only_ridge30
+2024,Web,Play Framework,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Web,React,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Web,Remix,RISING,RISING,STABLE,True,STABLE,npm_only_ridge30
+2024,Web,Ruby on Rails,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2024,Web,Solid.js,RISING,DECLINING,,False,RISING,npm_only_ridge30
+2024,Web,Spring Boot,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,Web,Svelte,RISING,STABLE,RISING,True,RISING,npm_only_ridge30
+2024,Web,Symfony,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,Web,Vue,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,Web,WordPress,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2024,Web,jQuery,DECLINING,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2024,IDE,Android Studio,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,IDE,BBEdit,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,IDE,CLion,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,IDE,Code::Blocks,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2024,IDE,DataGrip,RISING,STABLE,,False,RISING,npm_only_ridge30
+2024,IDE,Eclipse,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,IDE,Emacs,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2024,IDE,Fleet,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2024,IDE,Geany,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,IDE,GoLand,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,IDE,Helix,RISING,STABLE,,False,RISING,npm_only_ridge30
+2024,IDE,IPython,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,IDE,IntelliJ IDEA,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,IDE,Kate,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2024,IDE,Nano,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,IDE,Neovim,RISING,STABLE,,False,RISING,npm_only_ridge30
+2024,IDE,NetBeans,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,IDE,Notepad++,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,IDE,PhpStorm,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,IDE,PyCharm,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,IDE,Qt Creator,DECLINING,RISING,,False,DECLINING,npm_only_ridge30
+2024,IDE,"RAD Studio (Delphi, C++ Builder)",STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2024,IDE,RStudio,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,IDE,Rider,RISING,STABLE,,False,RISING,npm_only_ridge30
+2024,IDE,RubyMine,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2024,IDE,Spyder,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2024,IDE,Sublime Text,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2024,IDE,VSCodium,RISING,RISING,,False,RISING,npm_only_ridge30
+2024,IDE,Vim,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,IDE,Visual Studio,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,IDE,Visual Studio Code,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,IDE,WebStorm,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2024,IDE,Xcode,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,Databases,BigQuery,STABLE,RISING,STABLE,True,STABLE,npm_only_ridge30
+2025,Databases,Cassandra,DECLINING,RISING,STABLE,True,STABLE,npm_only_ridge30
+2025,Databases,Clickhouse,RISING,RISING,RISING,True,RISING,npm_only_ridge30
+2025,Databases,Cloud Firestore,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2025,Databases,Cockroachdb,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,Databases,Cosmos DB,DECLINING,RISING,,False,DECLINING,npm_only_ridge30
+2025,Databases,Databricks SQL,RISING,RISING,,False,RISING,npm_only_ridge30
+2025,Databases,Datomic,RISING,RISING,,False,RISING,npm_only_ridge30
+2025,Databases,DuckDB,RISING,RISING,,False,RISING,npm_only_ridge30
+2025,Databases,Dynamodb,DECLINING,RISING,,False,DECLINING,npm_only_ridge30
+2025,Databases,Elasticsearch,STABLE,RISING,STABLE,True,STABLE,npm_only_ridge30
+2025,Databases,Firebase Realtime Database,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2025,Databases,H2,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Databases,IBM DB2,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Databases,InfluxDB,DECLINING,RISING,,False,DECLINING,npm_only_ridge30
+2025,Databases,MariaDB,STABLE,RISING,STABLE,True,STABLE,npm_only_ridge30
+2025,Databases,Microsoft Access,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Databases,Microsoft SQL Server,STABLE,RISING,STABLE,True,STABLE,npm_only_ridge30
+2025,Databases,MongoDB,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2025,Databases,MySQL,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2025,Databases,Neo4J,STABLE,RISING,STABLE,True,STABLE,npm_only_ridge30
+2025,Databases,Oracle,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2025,Databases,PostgreSQL,STABLE,RISING,STABLE,True,STABLE,npm_only_ridge30
+2025,Databases,Redis,STABLE,RISING,STABLE,True,STABLE,npm_only_ridge30
+2025,Databases,SQLite,STABLE,RISING,STABLE,True,STABLE,npm_only_ridge30
+2025,Databases,Snowflake,RISING,RISING,STABLE,True,STABLE,npm_only_ridge30
+2025,Databases,Supabase,RISING,RISING,RISING,True,RISING,npm_only_ridge30
+2025,Languages,Ada,RISING,RISING,,False,RISING,npm_only_ridge30
+2025,Languages,Assembly,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Languages,Bash/Shell (all shells),STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Languages,C,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,Languages,C#,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,Languages,C++,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,Languages,Dart,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2025,Languages,Delphi,DECLINING,RISING,,False,DECLINING,npm_only_ridge30
+2025,Languages,Elixir,RISING,RISING,,False,RISING,npm_only_ridge30
+2025,Languages,Erlang,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Languages,F#,DECLINING,RISING,,False,DECLINING,npm_only_ridge30
+2025,Languages,Fortran,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Languages,GDScript,RISING,RISING,,False,RISING,npm_only_ridge30
+2025,Languages,Go,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Languages,Groovy,DECLINING,RISING,,False,DECLINING,npm_only_ridge30
+2025,Languages,HTML/CSS,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Languages,Java,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,Languages,JavaScript,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,Languages,Kotlin,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Languages,Lisp,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Languages,Lua,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Languages,MATLAB,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,Languages,MicroPython,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Languages,OCaml,RISING,RISING,,False,RISING,npm_only_ridge30
+2025,Languages,PHP,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2025,Languages,Perl,DECLINING,RISING,,False,DECLINING,npm_only_ridge30
+2025,Languages,PowerShell,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Languages,Prolog,DECLINING,RISING,,False,DECLINING,npm_only_ridge30
+2025,Languages,Python,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Languages,R,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Languages,Ruby,DECLINING,RISING,,False,DECLINING,npm_only_ridge30
+2025,Languages,Rust,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Languages,SQL,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Languages,Scala,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2025,Languages,Swift,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Languages,TypeScript,STABLE,RISING,STABLE,True,STABLE,npm_only_ridge30
+2025,Languages,VBA,DECLINING,RISING,,False,DECLINING,npm_only_ridge30
+2025,Languages,Visual Basic (.Net),DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2025,Languages,Zig,RISING,RISING,,False,RISING,npm_only_ridge30
+2025,Platforms,Amazon Web Services (AWS),STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2025,Platforms,Cloudflare,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Platforms,Digital Ocean,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2025,Platforms,Firebase,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2025,Platforms,Google Cloud,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,Platforms,Heroku,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2025,Platforms,Microsoft Azure,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2025,Platforms,Netlify,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2025,Platforms,Vercel,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2025,Web,ASP.NET,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,Web,Angular,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2025,Web,AngularJS,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2025,Web,Astro,RISING,RISING,RISING,True,RISING,npm_only_ridge30
+2025,Web,Blazor,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Web,Deno,DECLINING,RISING,,False,DECLINING,npm_only_ridge30
+2025,Web,Django,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,Web,Drupal,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Web,Express,DECLINING,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2025,Web,FastAPI,RISING,RISING,,False,RISING,npm_only_ridge30
+2025,Web,Fastify,STABLE,RISING,STABLE,True,STABLE,npm_only_ridge30
+2025,Web,Flask,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,Web,Laravel,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,Web,NestJS,RISING,RISING,STABLE,True,STABLE,npm_only_ridge30
+2025,Web,Next.js,STABLE,RISING,STABLE,True,STABLE,npm_only_ridge30
+2025,Web,Node.js,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Web,Nuxt.js,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2025,Web,Phoenix,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Web,React,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2025,Web,Ruby on Rails,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Web,Spring Boot,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Web,Svelte,STABLE,STABLE,RISING,True,RISING,npm_only_ridge30
+2025,Web,Symfony,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,Web,Vue,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2025,Web,WordPress,DECLINING,RISING,,False,DECLINING,npm_only_ridge30
+2025,Web,jQuery,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2025,IDE,Android Studio,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,IDE,Eclipse,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2025,IDE,IntelliJ IDEA,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,IDE,Nano,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,IDE,Neovim,RISING,RISING,,False,RISING,npm_only_ridge30
+2025,IDE,Notepad++,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,IDE,PhpStorm,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,IDE,PyCharm,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,IDE,Rider,RISING,RISING,,False,RISING,npm_only_ridge30
+2025,IDE,Sublime Text,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2025,IDE,VSCodium,RISING,RISING,,False,RISING,npm_only_ridge30
+2025,IDE,Vim,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2025,IDE,Visual Studio,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,IDE,Visual Studio Code,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,IDE,WebStorm,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2025,IDE,Xcode,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2026,Databases,Amazon Redshift,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Databases,BigQuery,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2026,Databases,Cassandra,DECLINING,DECLINING,STABLE,True,STABLE,npm_only_ridge30
+2026,Databases,Clickhouse,RISING,RISING,RISING,True,RISING,npm_only_ridge30
+2026,Databases,Cloud Firestore,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2026,Databases,Cockroachdb,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Databases,Cosmos DB,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Databases,Databricks SQL,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,Databases,Datomic,RISING,STABLE,,False,RISING,npm_only_ridge30
+2026,Databases,DuckDB,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,Databases,Dynamodb,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2026,Databases,Elasticsearch,STABLE,DECLINING,STABLE,True,STABLE,npm_only_ridge30
+2026,Databases,Firebase Realtime Database,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2026,Databases,H2,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Databases,IBM DB2,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Databases,InfluxDB,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Databases,MariaDB,STABLE,DECLINING,STABLE,True,STABLE,npm_only_ridge30
+2026,Databases,Microsoft Access,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2026,Databases,Microsoft SQL Server,STABLE,DECLINING,STABLE,True,STABLE,npm_only_ridge30
+2026,Databases,MongoDB,DECLINING,DECLINING,STABLE,True,STABLE,npm_only_ridge30
+2026,Databases,MySQL,DECLINING,DECLINING,STABLE,True,STABLE,npm_only_ridge30
+2026,Databases,Neo4J,RISING,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2026,Databases,Oracle,DECLINING,DECLINING,STABLE,True,STABLE,npm_only_ridge30
+2026,Databases,Pocketbase,RISING,STABLE,,False,RISING,npm_only_ridge30
+2026,Databases,PostgreSQL,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2026,Databases,Redis,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2026,Databases,SQLite,STABLE,RISING,STABLE,True,STABLE,npm_only_ridge30
+2026,Databases,Snowflake,RISING,STABLE,RISING,True,RISING,npm_only_ridge30
+2026,Databases,Supabase,RISING,RISING,RISING,True,RISING,npm_only_ridge30
+2026,Databases,Valkey,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,Languages,Ada,RISING,STABLE,,False,RISING,npm_only_ridge30
+2026,Languages,Assembly,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,Bash/Shell (all shells),STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,C,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,C#,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,C++,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,COBOL,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2026,Languages,Dart,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2026,Languages,Delphi,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2026,Languages,Elixir,RISING,STABLE,,False,RISING,npm_only_ridge30
+2026,Languages,Erlang,RISING,STABLE,,False,RISING,npm_only_ridge30
+2026,Languages,F#,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,Fortran,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2026,Languages,GDScript,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,Languages,Gleam,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,Languages,Go,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,Groovy,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2026,Languages,HTML/CSS,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,Java,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2026,Languages,JavaScript,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,Kotlin,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,Lisp,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,Languages,Lua,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,MATLAB,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,MicroPython,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,Languages,Mojo,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,Languages,OCaml,RISING,STABLE,,False,RISING,npm_only_ridge30
+2026,Languages,PHP,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2026,Languages,Perl,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,PowerShell,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,Prolog,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2026,Languages,Python,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,R,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,Ruby,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,Rust,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,Languages,SQL,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,Scala,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2026,Languages,Swift,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,TypeScript,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2026,Languages,VBA,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Languages,Visual Basic (.Net),DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2026,Languages,Zig,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,Platforms,APT,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Platforms,Amazon Web Services (AWS),STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Platforms,Ansible,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Platforms,Bun,RISING,RISING,RISING,True,RISING,npm_only_ridge30
+2026,Platforms,Cargo,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,Platforms,Chocolatey,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2026,Platforms,Cloudflare,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,Platforms,Composer,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2026,Platforms,Firebase,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2026,Platforms,Google Cloud,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Platforms,Gradle,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2026,Platforms,Heroku,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2026,Platforms,Homebrew,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Platforms,IBM Cloud,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2026,Platforms,Kubernetes,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Platforms,MSBuild,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2026,Platforms,Make,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Platforms,Microsoft Azure,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Platforms,Netlify,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2026,Platforms,Ninja,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Platforms,NuGet,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Platforms,Pacman,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Platforms,Podman,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,Platforms,Poetry,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2026,Platforms,Railway,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,Platforms,Terraform,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Platforms,Vercel,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2026,Platforms,Vite,STABLE,RISING,RISING,True,RISING,npm_only_ridge30
+2026,Platforms,Webpack,DECLINING,DECLINING,STABLE,True,STABLE,npm_only_ridge30
+2026,Platforms,Yarn,STABLE,DECLINING,STABLE,True,STABLE,npm_only_ridge30
+2026,Platforms,npm,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2026,Platforms,pnpm,STABLE,RISING,RISING,True,RISING,npm_only_ridge30
+2026,Web,ASP.NET,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2026,Web,ASP.NET Core,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Web,Angular,DECLINING,DECLINING,STABLE,True,STABLE,npm_only_ridge30
+2026,Web,AngularJS,DECLINING,DECLINING,STABLE,True,STABLE,npm_only_ridge30
+2026,Web,Astro,RISING,RISING,RISING,True,RISING,npm_only_ridge30
+2026,Web,Axum,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,Web,Blazor,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Web,Deno,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Web,Django,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2026,Web,Drupal,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Web,Express,DECLINING,DECLINING,STABLE,True,STABLE,npm_only_ridge30
+2026,Web,FastAPI,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,Web,Fastify,RISING,RISING,STABLE,True,STABLE,npm_only_ridge30
+2026,Web,Flask,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2026,Web,Laravel,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2026,Web,NestJS,STABLE,DECLINING,STABLE,True,STABLE,npm_only_ridge30
+2026,Web,Next.js,STABLE,STABLE,RISING,True,RISING,npm_only_ridge30
+2026,Web,Node.js,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,Web,Nuxt.js,DECLINING,RISING,STABLE,True,STABLE,npm_only_ridge30
+2026,Web,Phoenix,RISING,STABLE,,False,RISING,npm_only_ridge30
+2026,Web,React,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2026,Web,Ruby on Rails,RISING,STABLE,,False,RISING,npm_only_ridge30
+2026,Web,Spring Boot,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2026,Web,Svelte,STABLE,STABLE,RISING,True,RISING,npm_only_ridge30
+2026,Web,Symfony,RISING,STABLE,,False,RISING,npm_only_ridge30
+2026,Web,Vue,STABLE,STABLE,STABLE,True,STABLE,npm_only_ridge30
+2026,Web,WordPress,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2026,Web,jQuery,DECLINING,DECLINING,STABLE,True,STABLE,npm_only_ridge30
+2026,IDE,Android Studio,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2026,IDE,Cursor,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2026,IDE,Eclipse,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2026,IDE,IntelliJ IDEA,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2026,IDE,Nano,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,IDE,Neovim,RISING,STABLE,,False,RISING,npm_only_ridge30
+2026,IDE,Notepad++,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,IDE,PhpStorm,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2026,IDE,PyCharm,DECLINING,DECLINING,,False,DECLINING,npm_only_ridge30
+2026,IDE,Rider,RISING,STABLE,,False,RISING,npm_only_ridge30
+2026,IDE,RustRover,RISING,STABLE,,False,RISING,npm_only_ridge30
+2026,IDE,Sublime Text,DECLINING,STABLE,,False,DECLINING,npm_only_ridge30
+2026,IDE,Trae,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2026,IDE,VSCodium,RISING,RISING,,False,RISING,npm_only_ridge30
+2026,IDE,Vim,STABLE,RISING,,False,STABLE,npm_only_ridge30
+2026,IDE,Visual Studio,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,IDE,Visual Studio Code,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,IDE,WebStorm,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2026,IDE,Windsurf,STABLE,DECLINING,,False,STABLE,npm_only_ridge30
+2026,IDE,Xcode,STABLE,STABLE,,False,STABLE,npm_only_ridge30
+2026,IDE,Zed,RISING,RISING,,False,RISING,npm_only_ridge30
+2024,Databases,BigQuery,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2024,Databases,Cassandra,STABLE,STABLE,DECLINING,True,DECLINING,rule_npm_rel
+2024,Databases,Clickhouse,RISING,RISING,,False,RISING,rule_npm_rel
+2024,Databases,Cloud Firestore,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2024,Databases,Cockroachdb,RISING,STABLE,,False,RISING,rule_npm_rel
+2024,Databases,Cosmos DB,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Databases,Couch DB,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2024,Databases,Couchbase,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2024,Databases,Datomic,RISING,RISING,,False,RISING,rule_npm_rel
+2024,Databases,DuckDB,RISING,RISING,,False,RISING,rule_npm_rel
+2024,Databases,Dynamodb,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2024,Databases,Elasticsearch,STABLE,STABLE,RISING,True,RISING,rule_npm_rel
+2024,Databases,Firebase Realtime Database,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2024,Databases,Firebird,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2024,Databases,H2,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Databases,IBM DB2,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Databases,InfluxDB,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Databases,MariaDB,STABLE,STABLE,RISING,True,RISING,rule_npm_rel
+2024,Databases,Microsoft Access,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Databases,Microsoft SQL Server,STABLE,STABLE,RISING,True,RISING,rule_npm_rel
+2024,Databases,MongoDB,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2024,Databases,MySQL,STABLE,STABLE,RISING,True,RISING,rule_npm_rel
+2024,Databases,Neo4J,RISING,STABLE,RISING,True,RISING,rule_npm_rel
+2024,Databases,Oracle,DECLINING,STABLE,RISING,True,RISING,rule_npm_rel
+2024,Databases,PostgreSQL,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2024,Databases,RavenDB,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Databases,Redis,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2024,Databases,SQLite,STABLE,STABLE,RISING,True,RISING,rule_npm_rel
+2024,Databases,Snowflake,RISING,STABLE,RISING,True,RISING,rule_npm_rel
+2024,Databases,Solr,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Databases,Supabase,RISING,RISING,RISING,True,RISING,rule_npm_rel
+2024,Databases,TiDB,RISING,RISING,,False,RISING,rule_npm_rel
+2024,Languages,Ada,STABLE,RISING,,False,STABLE,rule_npm_rel
+2024,Languages,Apex,STABLE,RISING,,False,STABLE,rule_npm_rel
+2024,Languages,Assembly,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,Bash/Shell (all shells),STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,C,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,C#,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,C++,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,Clojure,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,Cobol,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Languages,Crystal,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Languages,Dart,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,Delphi,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2024,Languages,Elixir,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2024,Languages,Erlang,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2024,Languages,F#,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2024,Languages,Fortran,DECLINING,RISING,,False,DECLINING,rule_npm_rel
+2024,Languages,GDScript,STABLE,RISING,,False,STABLE,rule_npm_rel
+2024,Languages,Go,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,Groovy,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,HTML/CSS,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,Haskell,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,Java,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Languages,JavaScript,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,Julia,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,Kotlin,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,Lisp,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,Lua,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,MATLAB,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Languages,Nim,RISING,STABLE,,False,RISING,rule_npm_rel
+2024,Languages,OCaml,RISING,STABLE,,False,RISING,rule_npm_rel
+2024,Languages,Objective-C,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Languages,PHP,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Languages,Perl,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Languages,PowerShell,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,Prolog,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Languages,Python,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,R,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Languages,Ruby,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2024,Languages,Rust,RISING,STABLE,,False,RISING,rule_npm_rel
+2024,Languages,SQL,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,Scala,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,Solidity,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2024,Languages,Swift,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Languages,TypeScript,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2024,Languages,VBA,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Languages,Visual Basic (.Net),DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Languages,Zig,RISING,RISING,,False,RISING,rule_npm_rel
+2024,Platforms,Amazon Web Services (AWS),STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Platforms,Cloudflare,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Platforms,Colocation,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Platforms,Digital Ocean,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2024,Platforms,Firebase,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2024,Platforms,Fly.io,RISING,STABLE,,False,RISING,rule_npm_rel
+2024,Platforms,Google Cloud,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Platforms,Heroku,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2024,Platforms,Hetzner,RISING,RISING,,False,RISING,rule_npm_rel
+2024,Platforms,IBM Cloud Or Watson,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Platforms,"Linode, now Akamai",STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2024,Platforms,Managed Hosting,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2024,Platforms,Microsoft Azure,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Platforms,Netlify,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2024,Platforms,OVH,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2024,Platforms,OpenShift,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Platforms,OpenStack,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Platforms,Oracle Cloud Infrastructure (OCI),DECLINING,RISING,,False,DECLINING,rule_npm_rel
+2024,Platforms,Render,DECLINING,RISING,,False,DECLINING,rule_npm_rel
+2024,Platforms,Scaleway,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Platforms,VMware,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Platforms,Vercel,RISING,RISING,,False,RISING,rule_npm_rel
+2024,Platforms,Vultr,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2024,Web,ASP.NET,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Web,ASP.NET CORE,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Web,Angular,STABLE,STABLE,DECLINING,True,DECLINING,rule_npm_rel
+2024,Web,AngularJS,DECLINING,STABLE,DECLINING,True,DECLINING,rule_npm_rel
+2024,Web,Blazor,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Web,CodeIgniter,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Web,Deno,RISING,DECLINING,,False,RISING,rule_npm_rel
+2024,Web,Django,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Web,Drupal,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Web,Elm,RISING,DECLINING,,False,RISING,rule_npm_rel
+2024,Web,Express,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2024,Web,FastAPI,RISING,RISING,,False,RISING,rule_npm_rel
+2024,Web,Fastify,STABLE,STABLE,RISING,True,RISING,rule_npm_rel
+2024,Web,Flask,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Web,Gatsby,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2024,Web,Laravel,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Web,NestJS,RISING,RISING,RISING,True,RISING,rule_npm_rel
+2024,Web,Next.js,RISING,STABLE,RISING,True,RISING,rule_npm_rel
+2024,Web,Node.js,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Web,Nuxt.js,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2024,Web,Phoenix,RISING,STABLE,,False,RISING,rule_npm_rel
+2024,Web,Play Framework,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Web,React,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2024,Web,Remix,RISING,RISING,RISING,True,RISING,rule_npm_rel
+2024,Web,Ruby on Rails,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2024,Web,Solid.js,RISING,DECLINING,,False,RISING,rule_npm_rel
+2024,Web,Spring Boot,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,Web,Svelte,RISING,STABLE,RISING,True,RISING,rule_npm_rel
+2024,Web,Symfony,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,Web,Vue,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2024,Web,WordPress,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2024,Web,jQuery,DECLINING,STABLE,RISING,True,RISING,rule_npm_rel
+2024,IDE,Android Studio,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,IDE,BBEdit,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,IDE,CLion,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,IDE,Code::Blocks,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2024,IDE,DataGrip,RISING,STABLE,,False,RISING,rule_npm_rel
+2024,IDE,Eclipse,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,IDE,Emacs,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2024,IDE,Fleet,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2024,IDE,Geany,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,IDE,GoLand,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,IDE,Helix,RISING,STABLE,,False,RISING,rule_npm_rel
+2024,IDE,IPython,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,IDE,IntelliJ IDEA,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,IDE,Kate,STABLE,RISING,,False,STABLE,rule_npm_rel
+2024,IDE,Nano,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,IDE,Neovim,RISING,STABLE,,False,RISING,rule_npm_rel
+2024,IDE,NetBeans,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,IDE,Notepad++,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,IDE,PhpStorm,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,IDE,PyCharm,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,IDE,Qt Creator,DECLINING,RISING,,False,DECLINING,rule_npm_rel
+2024,IDE,"RAD Studio (Delphi, C++ Builder)",STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2024,IDE,RStudio,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,IDE,Rider,RISING,STABLE,,False,RISING,rule_npm_rel
+2024,IDE,RubyMine,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2024,IDE,Spyder,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2024,IDE,Sublime Text,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2024,IDE,VSCodium,RISING,RISING,,False,RISING,rule_npm_rel
+2024,IDE,Vim,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,IDE,Visual Studio,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,IDE,Visual Studio Code,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,IDE,WebStorm,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2024,IDE,Xcode,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,Databases,BigQuery,STABLE,RISING,RISING,True,RISING,rule_npm_rel
+2025,Databases,Cassandra,DECLINING,RISING,RISING,True,RISING,rule_npm_rel
+2025,Databases,Clickhouse,RISING,RISING,RISING,True,RISING,rule_npm_rel
+2025,Databases,Cloud Firestore,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2025,Databases,Cockroachdb,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,Databases,Cosmos DB,DECLINING,RISING,,False,DECLINING,rule_npm_rel
+2025,Databases,Databricks SQL,RISING,RISING,,False,RISING,rule_npm_rel
+2025,Databases,Datomic,RISING,RISING,,False,RISING,rule_npm_rel
+2025,Databases,DuckDB,RISING,RISING,,False,RISING,rule_npm_rel
+2025,Databases,Dynamodb,DECLINING,RISING,,False,DECLINING,rule_npm_rel
+2025,Databases,Elasticsearch,STABLE,RISING,RISING,True,RISING,rule_npm_rel
+2025,Databases,Firebase Realtime Database,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2025,Databases,H2,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Databases,IBM DB2,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Databases,InfluxDB,DECLINING,RISING,,False,DECLINING,rule_npm_rel
+2025,Databases,MariaDB,STABLE,RISING,RISING,True,RISING,rule_npm_rel
+2025,Databases,Microsoft Access,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Databases,Microsoft SQL Server,STABLE,RISING,RISING,True,RISING,rule_npm_rel
+2025,Databases,MongoDB,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2025,Databases,MySQL,STABLE,STABLE,RISING,True,RISING,rule_npm_rel
+2025,Databases,Neo4J,STABLE,RISING,RISING,True,RISING,rule_npm_rel
+2025,Databases,Oracle,STABLE,STABLE,RISING,True,RISING,rule_npm_rel
+2025,Databases,PostgreSQL,STABLE,RISING,RISING,True,RISING,rule_npm_rel
+2025,Databases,Redis,STABLE,RISING,STABLE,True,STABLE,rule_npm_rel
+2025,Databases,SQLite,STABLE,RISING,STABLE,True,STABLE,rule_npm_rel
+2025,Databases,Snowflake,RISING,RISING,RISING,True,RISING,rule_npm_rel
+2025,Databases,Supabase,RISING,RISING,RISING,True,RISING,rule_npm_rel
+2025,Languages,Ada,RISING,RISING,,False,RISING,rule_npm_rel
+2025,Languages,Assembly,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Languages,Bash/Shell (all shells),STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Languages,C,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,Languages,C#,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,Languages,C++,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,Languages,Dart,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2025,Languages,Delphi,DECLINING,RISING,,False,DECLINING,rule_npm_rel
+2025,Languages,Elixir,RISING,RISING,,False,RISING,rule_npm_rel
+2025,Languages,Erlang,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Languages,F#,DECLINING,RISING,,False,DECLINING,rule_npm_rel
+2025,Languages,Fortran,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Languages,GDScript,RISING,RISING,,False,RISING,rule_npm_rel
+2025,Languages,Go,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Languages,Groovy,DECLINING,RISING,,False,DECLINING,rule_npm_rel
+2025,Languages,HTML/CSS,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Languages,Java,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,Languages,JavaScript,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,Languages,Kotlin,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Languages,Lisp,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Languages,Lua,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Languages,MATLAB,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,Languages,MicroPython,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Languages,OCaml,RISING,RISING,,False,RISING,rule_npm_rel
+2025,Languages,PHP,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2025,Languages,Perl,DECLINING,RISING,,False,DECLINING,rule_npm_rel
+2025,Languages,PowerShell,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Languages,Prolog,DECLINING,RISING,,False,DECLINING,rule_npm_rel
+2025,Languages,Python,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Languages,R,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Languages,Ruby,DECLINING,RISING,,False,DECLINING,rule_npm_rel
+2025,Languages,Rust,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Languages,SQL,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Languages,Scala,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2025,Languages,Swift,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Languages,TypeScript,STABLE,RISING,RISING,True,RISING,rule_npm_rel
+2025,Languages,VBA,DECLINING,RISING,,False,DECLINING,rule_npm_rel
+2025,Languages,Visual Basic (.Net),DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2025,Languages,Zig,RISING,RISING,,False,RISING,rule_npm_rel
+2025,Platforms,Amazon Web Services (AWS),STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2025,Platforms,Cloudflare,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Platforms,Digital Ocean,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2025,Platforms,Firebase,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2025,Platforms,Google Cloud,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,Platforms,Heroku,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2025,Platforms,Microsoft Azure,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2025,Platforms,Netlify,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2025,Platforms,Vercel,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2025,Web,ASP.NET,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,Web,Angular,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2025,Web,AngularJS,STABLE,STABLE,DECLINING,True,DECLINING,rule_npm_rel
+2025,Web,Astro,RISING,RISING,RISING,True,RISING,rule_npm_rel
+2025,Web,Blazor,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Web,Deno,DECLINING,RISING,,False,DECLINING,rule_npm_rel
+2025,Web,Django,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,Web,Drupal,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Web,Express,DECLINING,STABLE,STABLE,True,STABLE,rule_npm_rel
+2025,Web,FastAPI,RISING,RISING,,False,RISING,rule_npm_rel
+2025,Web,Fastify,STABLE,RISING,RISING,True,RISING,rule_npm_rel
+2025,Web,Flask,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,Web,Laravel,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,Web,NestJS,RISING,RISING,RISING,True,RISING,rule_npm_rel
+2025,Web,Next.js,STABLE,RISING,RISING,True,RISING,rule_npm_rel
+2025,Web,Node.js,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Web,Nuxt.js,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2025,Web,Phoenix,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Web,React,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2025,Web,Ruby on Rails,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Web,Spring Boot,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Web,Svelte,STABLE,STABLE,RISING,True,RISING,rule_npm_rel
+2025,Web,Symfony,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,Web,Vue,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2025,Web,WordPress,DECLINING,RISING,,False,DECLINING,rule_npm_rel
+2025,Web,jQuery,STABLE,STABLE,RISING,True,RISING,rule_npm_rel
+2025,IDE,Android Studio,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,IDE,Eclipse,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2025,IDE,IntelliJ IDEA,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,IDE,Nano,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,IDE,Neovim,RISING,RISING,,False,RISING,rule_npm_rel
+2025,IDE,Notepad++,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,IDE,PhpStorm,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,IDE,PyCharm,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,IDE,Rider,RISING,RISING,,False,RISING,rule_npm_rel
+2025,IDE,Sublime Text,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2025,IDE,VSCodium,RISING,RISING,,False,RISING,rule_npm_rel
+2025,IDE,Vim,STABLE,RISING,,False,STABLE,rule_npm_rel
+2025,IDE,Visual Studio,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,IDE,Visual Studio Code,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,IDE,WebStorm,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2025,IDE,Xcode,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2026,Databases,Amazon Redshift,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Databases,BigQuery,STABLE,STABLE,RISING,True,RISING,rule_npm_rel
+2026,Databases,Cassandra,DECLINING,DECLINING,STABLE,True,STABLE,rule_npm_rel
+2026,Databases,Clickhouse,RISING,RISING,RISING,True,RISING,rule_npm_rel
+2026,Databases,Cloud Firestore,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2026,Databases,Cockroachdb,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Databases,Cosmos DB,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Databases,Databricks SQL,RISING,RISING,,False,RISING,rule_npm_rel
+2026,Databases,Datomic,RISING,STABLE,,False,RISING,rule_npm_rel
+2026,Databases,DuckDB,RISING,RISING,,False,RISING,rule_npm_rel
+2026,Databases,Dynamodb,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2026,Databases,Elasticsearch,STABLE,DECLINING,STABLE,True,STABLE,rule_npm_rel
+2026,Databases,Firebase Realtime Database,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2026,Databases,H2,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Databases,IBM DB2,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Databases,InfluxDB,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Databases,MariaDB,STABLE,DECLINING,STABLE,True,STABLE,rule_npm_rel
+2026,Databases,Microsoft Access,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2026,Databases,Microsoft SQL Server,STABLE,DECLINING,RISING,True,RISING,rule_npm_rel
+2026,Databases,MongoDB,DECLINING,DECLINING,STABLE,True,STABLE,rule_npm_rel
+2026,Databases,MySQL,DECLINING,DECLINING,STABLE,True,STABLE,rule_npm_rel
+2026,Databases,Neo4J,RISING,STABLE,RISING,True,RISING,rule_npm_rel
+2026,Databases,Oracle,DECLINING,DECLINING,DECLINING,True,DECLINING,rule_npm_rel
+2026,Databases,Pocketbase,RISING,STABLE,,False,RISING,rule_npm_rel
+2026,Databases,PostgreSQL,STABLE,STABLE,RISING,True,RISING,rule_npm_rel
+2026,Databases,Redis,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2026,Databases,SQLite,STABLE,RISING,RISING,True,RISING,rule_npm_rel
+2026,Databases,Snowflake,RISING,STABLE,RISING,True,RISING,rule_npm_rel
+2026,Databases,Supabase,RISING,RISING,RISING,True,RISING,rule_npm_rel
+2026,Databases,Valkey,RISING,RISING,,False,RISING,rule_npm_rel
+2026,Languages,Ada,RISING,STABLE,,False,RISING,rule_npm_rel
+2026,Languages,Assembly,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,Bash/Shell (all shells),STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,C,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,C#,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,C++,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,COBOL,STABLE,RISING,,False,STABLE,rule_npm_rel
+2026,Languages,Dart,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2026,Languages,Delphi,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2026,Languages,Elixir,RISING,STABLE,,False,RISING,rule_npm_rel
+2026,Languages,Erlang,RISING,STABLE,,False,RISING,rule_npm_rel
+2026,Languages,F#,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,Fortran,STABLE,RISING,,False,STABLE,rule_npm_rel
+2026,Languages,GDScript,RISING,RISING,,False,RISING,rule_npm_rel
+2026,Languages,Gleam,RISING,RISING,,False,RISING,rule_npm_rel
+2026,Languages,Go,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,Groovy,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2026,Languages,HTML/CSS,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,Java,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2026,Languages,JavaScript,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,Kotlin,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,Lisp,RISING,RISING,,False,RISING,rule_npm_rel
+2026,Languages,Lua,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,MATLAB,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,MicroPython,RISING,RISING,,False,RISING,rule_npm_rel
+2026,Languages,Mojo,RISING,RISING,,False,RISING,rule_npm_rel
+2026,Languages,OCaml,RISING,STABLE,,False,RISING,rule_npm_rel
+2026,Languages,PHP,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2026,Languages,Perl,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,PowerShell,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,Prolog,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2026,Languages,Python,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,R,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,Ruby,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,Rust,RISING,RISING,,False,RISING,rule_npm_rel
+2026,Languages,SQL,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,Scala,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2026,Languages,Swift,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,TypeScript,STABLE,STABLE,RISING,True,RISING,rule_npm_rel
+2026,Languages,VBA,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Languages,Visual Basic (.Net),DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2026,Languages,Zig,RISING,RISING,,False,RISING,rule_npm_rel
+2026,Platforms,APT,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Platforms,Amazon Web Services (AWS),STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Platforms,Ansible,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Platforms,Bun,RISING,RISING,RISING,True,RISING,rule_npm_rel
+2026,Platforms,Cargo,RISING,RISING,,False,RISING,rule_npm_rel
+2026,Platforms,Chocolatey,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2026,Platforms,Cloudflare,RISING,RISING,,False,RISING,rule_npm_rel
+2026,Platforms,Composer,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2026,Platforms,Firebase,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2026,Platforms,Google Cloud,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Platforms,Gradle,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2026,Platforms,Heroku,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2026,Platforms,Homebrew,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Platforms,IBM Cloud,STABLE,RISING,,False,STABLE,rule_npm_rel
+2026,Platforms,Kubernetes,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Platforms,MSBuild,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2026,Platforms,Make,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Platforms,Microsoft Azure,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Platforms,Netlify,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2026,Platforms,Ninja,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Platforms,NuGet,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Platforms,Pacman,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Platforms,Podman,RISING,RISING,,False,RISING,rule_npm_rel
+2026,Platforms,Poetry,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2026,Platforms,Railway,RISING,RISING,,False,RISING,rule_npm_rel
+2026,Platforms,Terraform,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Platforms,Vercel,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2026,Platforms,Vite,STABLE,RISING,RISING,True,RISING,rule_npm_rel
+2026,Platforms,Webpack,DECLINING,DECLINING,DECLINING,True,DECLINING,rule_npm_rel
+2026,Platforms,Yarn,STABLE,DECLINING,DECLINING,True,DECLINING,rule_npm_rel
+2026,Platforms,npm,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2026,Platforms,pnpm,STABLE,RISING,RISING,True,RISING,rule_npm_rel
+2026,Web,ASP.NET,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2026,Web,ASP.NET Core,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Web,Angular,DECLINING,DECLINING,DECLINING,True,DECLINING,rule_npm_rel
+2026,Web,AngularJS,DECLINING,DECLINING,DECLINING,True,DECLINING,rule_npm_rel
+2026,Web,Astro,RISING,RISING,RISING,True,RISING,rule_npm_rel
+2026,Web,Axum,RISING,RISING,,False,RISING,rule_npm_rel
+2026,Web,Blazor,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Web,Deno,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Web,Django,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2026,Web,Drupal,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Web,Express,DECLINING,DECLINING,STABLE,True,STABLE,rule_npm_rel
+2026,Web,FastAPI,RISING,RISING,,False,RISING,rule_npm_rel
+2026,Web,Fastify,RISING,RISING,RISING,True,RISING,rule_npm_rel
+2026,Web,Flask,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2026,Web,Laravel,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2026,Web,NestJS,STABLE,DECLINING,STABLE,True,STABLE,rule_npm_rel
+2026,Web,Next.js,STABLE,STABLE,RISING,True,RISING,rule_npm_rel
+2026,Web,Node.js,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,Web,Nuxt.js,DECLINING,RISING,STABLE,True,STABLE,rule_npm_rel
+2026,Web,Phoenix,RISING,STABLE,,False,RISING,rule_npm_rel
+2026,Web,React,STABLE,STABLE,RISING,True,RISING,rule_npm_rel
+2026,Web,Ruby on Rails,RISING,STABLE,,False,RISING,rule_npm_rel
+2026,Web,Spring Boot,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2026,Web,Svelte,STABLE,STABLE,RISING,True,RISING,rule_npm_rel
+2026,Web,Symfony,RISING,STABLE,,False,RISING,rule_npm_rel
+2026,Web,Vue,STABLE,STABLE,STABLE,True,STABLE,rule_npm_rel
+2026,Web,WordPress,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2026,Web,jQuery,DECLINING,DECLINING,STABLE,True,STABLE,rule_npm_rel
+2026,IDE,Android Studio,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2026,IDE,Cursor,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2026,IDE,Eclipse,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2026,IDE,IntelliJ IDEA,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2026,IDE,Nano,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,IDE,Neovim,RISING,STABLE,,False,RISING,rule_npm_rel
+2026,IDE,Notepad++,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,IDE,PhpStorm,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2026,IDE,PyCharm,DECLINING,DECLINING,,False,DECLINING,rule_npm_rel
+2026,IDE,Rider,RISING,STABLE,,False,RISING,rule_npm_rel
+2026,IDE,RustRover,RISING,STABLE,,False,RISING,rule_npm_rel
+2026,IDE,Sublime Text,DECLINING,STABLE,,False,DECLINING,rule_npm_rel
+2026,IDE,Trae,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2026,IDE,VSCodium,RISING,RISING,,False,RISING,rule_npm_rel
+2026,IDE,Vim,STABLE,RISING,,False,STABLE,rule_npm_rel
+2026,IDE,Visual Studio,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,IDE,Visual Studio Code,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,IDE,WebStorm,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2026,IDE,Windsurf,STABLE,DECLINING,,False,STABLE,rule_npm_rel
+2026,IDE,Xcode,STABLE,STABLE,,False,STABLE,rule_npm_rel
+2026,IDE,Zed,RISING,RISING,,False,RISING,rule_npm_rel
+2024,Databases,BigQuery,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,Databases,Cassandra,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,Databases,Clickhouse,RISING,RISING,,False,RISING,survey_ridge5
+2024,Databases,Cloud Firestore,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2024,Databases,Cockroachdb,RISING,STABLE,,False,RISING,survey_ridge5
+2024,Databases,Cosmos DB,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Databases,Couch DB,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2024,Databases,Couchbase,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2024,Databases,Datomic,RISING,RISING,,False,RISING,survey_ridge5
+2024,Databases,DuckDB,RISING,RISING,,False,RISING,survey_ridge5
+2024,Databases,Dynamodb,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2024,Databases,Elasticsearch,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,Databases,Firebase Realtime Database,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2024,Databases,Firebird,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2024,Databases,H2,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Databases,IBM DB2,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Databases,InfluxDB,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Databases,MariaDB,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,Databases,Microsoft Access,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Databases,Microsoft SQL Server,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,Databases,MongoDB,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,Databases,MySQL,STABLE,STABLE,DECLINING,True,DECLINING,survey_ridge5
+2024,Databases,Neo4J,RISING,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,Databases,Oracle,DECLINING,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,Databases,PostgreSQL,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,Databases,RavenDB,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Databases,Redis,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,Databases,SQLite,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,Databases,Snowflake,RISING,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,Databases,Solr,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Databases,Supabase,RISING,RISING,RISING,True,RISING,survey_ridge5
+2024,Databases,TiDB,RISING,RISING,,False,RISING,survey_ridge5
+2024,Languages,Ada,STABLE,RISING,,False,STABLE,survey_ridge5
+2024,Languages,Apex,STABLE,RISING,,False,STABLE,survey_ridge5
+2024,Languages,Assembly,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,Bash/Shell (all shells),STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,C,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,C#,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,C++,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,Clojure,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,Cobol,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Languages,Crystal,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Languages,Dart,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,Delphi,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2024,Languages,Elixir,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2024,Languages,Erlang,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2024,Languages,F#,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2024,Languages,Fortran,DECLINING,RISING,,False,DECLINING,survey_ridge5
+2024,Languages,GDScript,STABLE,RISING,,False,STABLE,survey_ridge5
+2024,Languages,Go,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,Groovy,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,HTML/CSS,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,Haskell,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,Java,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Languages,JavaScript,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,Julia,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,Kotlin,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,Lisp,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,Lua,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,MATLAB,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Languages,Nim,RISING,STABLE,,False,RISING,survey_ridge5
+2024,Languages,OCaml,RISING,STABLE,,False,RISING,survey_ridge5
+2024,Languages,Objective-C,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Languages,PHP,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Languages,Perl,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Languages,PowerShell,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,Prolog,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Languages,Python,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,R,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Languages,Ruby,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2024,Languages,Rust,RISING,STABLE,,False,RISING,survey_ridge5
+2024,Languages,SQL,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,Scala,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,Solidity,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2024,Languages,Swift,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Languages,TypeScript,STABLE,STABLE,DECLINING,True,DECLINING,survey_ridge5
+2024,Languages,VBA,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Languages,Visual Basic (.Net),DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Languages,Zig,RISING,RISING,,False,RISING,survey_ridge5
+2024,Platforms,Amazon Web Services (AWS),STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Platforms,Cloudflare,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Platforms,Colocation,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Platforms,Digital Ocean,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2024,Platforms,Firebase,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2024,Platforms,Fly.io,RISING,STABLE,,False,RISING,survey_ridge5
+2024,Platforms,Google Cloud,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Platforms,Heroku,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2024,Platforms,Hetzner,RISING,RISING,,False,RISING,survey_ridge5
+2024,Platforms,IBM Cloud Or Watson,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Platforms,"Linode, now Akamai",STABLE,DECLINING,,False,STABLE,survey_ridge5
+2024,Platforms,Managed Hosting,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2024,Platforms,Microsoft Azure,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Platforms,Netlify,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2024,Platforms,OVH,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2024,Platforms,OpenShift,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Platforms,OpenStack,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Platforms,Oracle Cloud Infrastructure (OCI),DECLINING,RISING,,False,DECLINING,survey_ridge5
+2024,Platforms,Render,DECLINING,RISING,,False,DECLINING,survey_ridge5
+2024,Platforms,Scaleway,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Platforms,VMware,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Platforms,Vercel,RISING,RISING,,False,RISING,survey_ridge5
+2024,Platforms,Vultr,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2024,Web,ASP.NET,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Web,ASP.NET CORE,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Web,Angular,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,Web,AngularJS,DECLINING,STABLE,DECLINING,True,DECLINING,survey_ridge5
+2024,Web,Blazor,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Web,CodeIgniter,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Web,Deno,RISING,DECLINING,,False,RISING,survey_ridge5
+2024,Web,Django,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Web,Drupal,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Web,Elm,RISING,DECLINING,,False,RISING,survey_ridge5
+2024,Web,Express,STABLE,STABLE,DECLINING,True,DECLINING,survey_ridge5
+2024,Web,FastAPI,RISING,RISING,,False,RISING,survey_ridge5
+2024,Web,Fastify,STABLE,STABLE,RISING,True,RISING,survey_ridge5
+2024,Web,Flask,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Web,Gatsby,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2024,Web,Laravel,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Web,NestJS,RISING,RISING,STABLE,True,STABLE,survey_ridge5
+2024,Web,Next.js,RISING,STABLE,RISING,True,RISING,survey_ridge5
+2024,Web,Node.js,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Web,Nuxt.js,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,Web,Phoenix,RISING,STABLE,,False,RISING,survey_ridge5
+2024,Web,Play Framework,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Web,React,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,Web,Remix,RISING,RISING,RISING,True,RISING,survey_ridge5
+2024,Web,Ruby on Rails,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2024,Web,Solid.js,RISING,DECLINING,,False,RISING,survey_ridge5
+2024,Web,Spring Boot,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,Web,Svelte,RISING,STABLE,RISING,True,RISING,survey_ridge5
+2024,Web,Symfony,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,Web,Vue,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,Web,WordPress,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2024,Web,jQuery,DECLINING,STABLE,STABLE,True,STABLE,survey_ridge5
+2024,IDE,Android Studio,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,IDE,BBEdit,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,IDE,CLion,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,IDE,Code::Blocks,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2024,IDE,DataGrip,RISING,STABLE,,False,RISING,survey_ridge5
+2024,IDE,Eclipse,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,IDE,Emacs,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2024,IDE,Fleet,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2024,IDE,Geany,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,IDE,GoLand,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,IDE,Helix,RISING,STABLE,,False,RISING,survey_ridge5
+2024,IDE,IPython,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,IDE,IntelliJ IDEA,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,IDE,Kate,STABLE,RISING,,False,STABLE,survey_ridge5
+2024,IDE,Nano,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,IDE,Neovim,RISING,STABLE,,False,RISING,survey_ridge5
+2024,IDE,NetBeans,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,IDE,Notepad++,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,IDE,PhpStorm,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,IDE,PyCharm,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,IDE,Qt Creator,DECLINING,RISING,,False,DECLINING,survey_ridge5
+2024,IDE,"RAD Studio (Delphi, C++ Builder)",STABLE,DECLINING,,False,STABLE,survey_ridge5
+2024,IDE,RStudio,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,IDE,Rider,RISING,STABLE,,False,RISING,survey_ridge5
+2024,IDE,RubyMine,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2024,IDE,Spyder,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2024,IDE,Sublime Text,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2024,IDE,VSCodium,RISING,RISING,,False,RISING,survey_ridge5
+2024,IDE,Vim,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,IDE,Visual Studio,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,IDE,Visual Studio Code,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,IDE,WebStorm,STABLE,STABLE,,False,STABLE,survey_ridge5
+2024,IDE,Xcode,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,Databases,BigQuery,STABLE,RISING,RISING,True,RISING,survey_ridge5
+2025,Databases,Cassandra,DECLINING,RISING,STABLE,True,STABLE,survey_ridge5
+2025,Databases,Clickhouse,RISING,RISING,RISING,True,RISING,survey_ridge5
+2025,Databases,Cloud Firestore,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2025,Databases,Cockroachdb,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,Databases,Cosmos DB,DECLINING,RISING,,False,DECLINING,survey_ridge5
+2025,Databases,Databricks SQL,RISING,RISING,,False,RISING,survey_ridge5
+2025,Databases,Datomic,RISING,RISING,,False,RISING,survey_ridge5
+2025,Databases,DuckDB,RISING,RISING,,False,RISING,survey_ridge5
+2025,Databases,Dynamodb,DECLINING,RISING,,False,DECLINING,survey_ridge5
+2025,Databases,Elasticsearch,STABLE,RISING,STABLE,True,STABLE,survey_ridge5
+2025,Databases,Firebase Realtime Database,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2025,Databases,H2,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Databases,IBM DB2,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Databases,InfluxDB,DECLINING,RISING,,False,DECLINING,survey_ridge5
+2025,Databases,MariaDB,STABLE,RISING,STABLE,True,STABLE,survey_ridge5
+2025,Databases,Microsoft Access,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Databases,Microsoft SQL Server,STABLE,RISING,STABLE,True,STABLE,survey_ridge5
+2025,Databases,MongoDB,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2025,Databases,MySQL,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2025,Databases,Neo4J,STABLE,RISING,RISING,True,RISING,survey_ridge5
+2025,Databases,Oracle,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2025,Databases,PostgreSQL,STABLE,RISING,RISING,True,RISING,survey_ridge5
+2025,Databases,Redis,STABLE,RISING,STABLE,True,STABLE,survey_ridge5
+2025,Databases,SQLite,STABLE,RISING,RISING,True,RISING,survey_ridge5
+2025,Databases,Snowflake,RISING,RISING,STABLE,True,STABLE,survey_ridge5
+2025,Databases,Supabase,RISING,RISING,STABLE,True,STABLE,survey_ridge5
+2025,Languages,Ada,RISING,RISING,,False,RISING,survey_ridge5
+2025,Languages,Assembly,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Languages,Bash/Shell (all shells),STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Languages,C,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,Languages,C#,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,Languages,C++,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,Languages,Dart,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2025,Languages,Delphi,DECLINING,RISING,,False,DECLINING,survey_ridge5
+2025,Languages,Elixir,RISING,RISING,,False,RISING,survey_ridge5
+2025,Languages,Erlang,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Languages,F#,DECLINING,RISING,,False,DECLINING,survey_ridge5
+2025,Languages,Fortran,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Languages,GDScript,RISING,RISING,,False,RISING,survey_ridge5
+2025,Languages,Go,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Languages,Groovy,DECLINING,RISING,,False,DECLINING,survey_ridge5
+2025,Languages,HTML/CSS,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Languages,Java,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,Languages,JavaScript,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,Languages,Kotlin,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Languages,Lisp,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Languages,Lua,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Languages,MATLAB,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,Languages,MicroPython,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Languages,OCaml,RISING,RISING,,False,RISING,survey_ridge5
+2025,Languages,PHP,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2025,Languages,Perl,DECLINING,RISING,,False,DECLINING,survey_ridge5
+2025,Languages,PowerShell,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Languages,Prolog,DECLINING,RISING,,False,DECLINING,survey_ridge5
+2025,Languages,Python,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Languages,R,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Languages,Ruby,DECLINING,RISING,,False,DECLINING,survey_ridge5
+2025,Languages,Rust,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Languages,SQL,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Languages,Scala,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2025,Languages,Swift,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Languages,TypeScript,STABLE,RISING,STABLE,True,STABLE,survey_ridge5
+2025,Languages,VBA,DECLINING,RISING,,False,DECLINING,survey_ridge5
+2025,Languages,Visual Basic (.Net),DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2025,Languages,Zig,RISING,RISING,,False,RISING,survey_ridge5
+2025,Platforms,Amazon Web Services (AWS),STABLE,DECLINING,,False,STABLE,survey_ridge5
+2025,Platforms,Cloudflare,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Platforms,Digital Ocean,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2025,Platforms,Firebase,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2025,Platforms,Google Cloud,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,Platforms,Heroku,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2025,Platforms,Microsoft Azure,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2025,Platforms,Netlify,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2025,Platforms,Vercel,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2025,Web,ASP.NET,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,Web,Angular,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2025,Web,AngularJS,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2025,Web,Astro,RISING,RISING,RISING,True,RISING,survey_ridge5
+2025,Web,Blazor,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Web,Deno,DECLINING,RISING,,False,DECLINING,survey_ridge5
+2025,Web,Django,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,Web,Drupal,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Web,Express,DECLINING,STABLE,STABLE,True,STABLE,survey_ridge5
+2025,Web,FastAPI,RISING,RISING,,False,RISING,survey_ridge5
+2025,Web,Fastify,STABLE,RISING,STABLE,True,STABLE,survey_ridge5
+2025,Web,Flask,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,Web,Laravel,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,Web,NestJS,RISING,RISING,STABLE,True,STABLE,survey_ridge5
+2025,Web,Next.js,STABLE,RISING,STABLE,True,STABLE,survey_ridge5
+2025,Web,Node.js,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Web,Nuxt.js,STABLE,STABLE,RISING,True,RISING,survey_ridge5
+2025,Web,Phoenix,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Web,React,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2025,Web,Ruby on Rails,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Web,Spring Boot,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Web,Svelte,STABLE,STABLE,RISING,True,RISING,survey_ridge5
+2025,Web,Symfony,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,Web,Vue,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2025,Web,WordPress,DECLINING,RISING,,False,DECLINING,survey_ridge5
+2025,Web,jQuery,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2025,IDE,Android Studio,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,IDE,Eclipse,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2025,IDE,IntelliJ IDEA,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,IDE,Nano,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,IDE,Neovim,RISING,RISING,,False,RISING,survey_ridge5
+2025,IDE,Notepad++,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,IDE,PhpStorm,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,IDE,PyCharm,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,IDE,Rider,RISING,RISING,,False,RISING,survey_ridge5
+2025,IDE,Sublime Text,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2025,IDE,VSCodium,RISING,RISING,,False,RISING,survey_ridge5
+2025,IDE,Vim,STABLE,RISING,,False,STABLE,survey_ridge5
+2025,IDE,Visual Studio,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,IDE,Visual Studio Code,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,IDE,WebStorm,STABLE,STABLE,,False,STABLE,survey_ridge5
+2025,IDE,Xcode,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2026,Databases,Amazon Redshift,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Databases,BigQuery,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2026,Databases,Cassandra,DECLINING,DECLINING,STABLE,True,STABLE,survey_ridge5
+2026,Databases,Clickhouse,RISING,RISING,RISING,True,RISING,survey_ridge5
+2026,Databases,Cloud Firestore,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2026,Databases,Cockroachdb,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Databases,Cosmos DB,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Databases,Databricks SQL,RISING,RISING,,False,RISING,survey_ridge5
+2026,Databases,Datomic,RISING,STABLE,,False,RISING,survey_ridge5
+2026,Databases,DuckDB,RISING,RISING,,False,RISING,survey_ridge5
+2026,Databases,Dynamodb,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2026,Databases,Elasticsearch,STABLE,DECLINING,STABLE,True,STABLE,survey_ridge5
+2026,Databases,Firebase Realtime Database,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2026,Databases,H2,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Databases,IBM DB2,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Databases,InfluxDB,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Databases,MariaDB,STABLE,DECLINING,STABLE,True,STABLE,survey_ridge5
+2026,Databases,Microsoft Access,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2026,Databases,Microsoft SQL Server,STABLE,DECLINING,DECLINING,True,DECLINING,survey_ridge5
+2026,Databases,MongoDB,DECLINING,DECLINING,STABLE,True,STABLE,survey_ridge5
+2026,Databases,MySQL,DECLINING,DECLINING,STABLE,True,STABLE,survey_ridge5
+2026,Databases,Neo4J,RISING,STABLE,RISING,True,RISING,survey_ridge5
+2026,Databases,Oracle,DECLINING,DECLINING,STABLE,True,STABLE,survey_ridge5
+2026,Databases,Pocketbase,RISING,STABLE,,False,RISING,survey_ridge5
+2026,Databases,PostgreSQL,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2026,Databases,Redis,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2026,Databases,SQLite,STABLE,RISING,STABLE,True,STABLE,survey_ridge5
+2026,Databases,Snowflake,RISING,STABLE,STABLE,True,STABLE,survey_ridge5
+2026,Databases,Supabase,RISING,RISING,STABLE,True,STABLE,survey_ridge5
+2026,Databases,Valkey,RISING,RISING,,False,RISING,survey_ridge5
+2026,Languages,Ada,RISING,STABLE,,False,RISING,survey_ridge5
+2026,Languages,Assembly,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,Bash/Shell (all shells),STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,C,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,C#,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,C++,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,COBOL,STABLE,RISING,,False,STABLE,survey_ridge5
+2026,Languages,Dart,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2026,Languages,Delphi,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2026,Languages,Elixir,RISING,STABLE,,False,RISING,survey_ridge5
+2026,Languages,Erlang,RISING,STABLE,,False,RISING,survey_ridge5
+2026,Languages,F#,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,Fortran,STABLE,RISING,,False,STABLE,survey_ridge5
+2026,Languages,GDScript,RISING,RISING,,False,RISING,survey_ridge5
+2026,Languages,Gleam,RISING,RISING,,False,RISING,survey_ridge5
+2026,Languages,Go,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,Groovy,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2026,Languages,HTML/CSS,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,Java,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2026,Languages,JavaScript,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,Kotlin,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,Lisp,RISING,RISING,,False,RISING,survey_ridge5
+2026,Languages,Lua,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,MATLAB,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,MicroPython,RISING,RISING,,False,RISING,survey_ridge5
+2026,Languages,Mojo,RISING,RISING,,False,RISING,survey_ridge5
+2026,Languages,OCaml,RISING,STABLE,,False,RISING,survey_ridge5
+2026,Languages,PHP,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2026,Languages,Perl,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,PowerShell,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,Prolog,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2026,Languages,Python,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,R,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,Ruby,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,Rust,RISING,RISING,,False,RISING,survey_ridge5
+2026,Languages,SQL,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,Scala,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2026,Languages,Swift,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,TypeScript,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2026,Languages,VBA,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Languages,Visual Basic (.Net),DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2026,Languages,Zig,RISING,RISING,,False,RISING,survey_ridge5
+2026,Platforms,APT,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Platforms,Amazon Web Services (AWS),STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Platforms,Ansible,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Platforms,Bun,RISING,RISING,RISING,True,RISING,survey_ridge5
+2026,Platforms,Cargo,RISING,RISING,,False,RISING,survey_ridge5
+2026,Platforms,Chocolatey,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2026,Platforms,Cloudflare,RISING,RISING,,False,RISING,survey_ridge5
+2026,Platforms,Composer,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2026,Platforms,Firebase,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2026,Platforms,Google Cloud,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Platforms,Gradle,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2026,Platforms,Heroku,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2026,Platforms,Homebrew,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Platforms,IBM Cloud,STABLE,RISING,,False,STABLE,survey_ridge5
+2026,Platforms,Kubernetes,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Platforms,MSBuild,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2026,Platforms,Make,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Platforms,Microsoft Azure,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Platforms,Netlify,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2026,Platforms,Ninja,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Platforms,NuGet,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Platforms,Pacman,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Platforms,Podman,RISING,RISING,,False,RISING,survey_ridge5
+2026,Platforms,Poetry,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2026,Platforms,Railway,RISING,RISING,,False,RISING,survey_ridge5
+2026,Platforms,Terraform,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Platforms,Vercel,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2026,Platforms,Vite,STABLE,RISING,RISING,True,RISING,survey_ridge5
+2026,Platforms,Webpack,DECLINING,DECLINING,STABLE,True,STABLE,survey_ridge5
+2026,Platforms,Yarn,STABLE,DECLINING,STABLE,True,STABLE,survey_ridge5
+2026,Platforms,npm,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2026,Platforms,pnpm,STABLE,RISING,RISING,True,RISING,survey_ridge5
+2026,Web,ASP.NET,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2026,Web,ASP.NET Core,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Web,Angular,DECLINING,DECLINING,STABLE,True,STABLE,survey_ridge5
+2026,Web,AngularJS,DECLINING,DECLINING,DECLINING,True,DECLINING,survey_ridge5
+2026,Web,Astro,RISING,RISING,RISING,True,RISING,survey_ridge5
+2026,Web,Axum,RISING,RISING,,False,RISING,survey_ridge5
+2026,Web,Blazor,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Web,Deno,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Web,Django,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2026,Web,Drupal,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Web,Express,DECLINING,DECLINING,STABLE,True,STABLE,survey_ridge5
+2026,Web,FastAPI,RISING,RISING,,False,RISING,survey_ridge5
+2026,Web,Fastify,RISING,RISING,RISING,True,RISING,survey_ridge5
+2026,Web,Flask,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2026,Web,Laravel,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2026,Web,NestJS,STABLE,DECLINING,RISING,True,RISING,survey_ridge5
+2026,Web,Next.js,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2026,Web,Node.js,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,Web,Nuxt.js,DECLINING,RISING,DECLINING,True,DECLINING,survey_ridge5
+2026,Web,Phoenix,RISING,STABLE,,False,RISING,survey_ridge5
+2026,Web,React,STABLE,STABLE,RISING,True,RISING,survey_ridge5
+2026,Web,Ruby on Rails,RISING,STABLE,,False,RISING,survey_ridge5
+2026,Web,Spring Boot,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2026,Web,Svelte,STABLE,STABLE,RISING,True,RISING,survey_ridge5
+2026,Web,Symfony,RISING,STABLE,,False,RISING,survey_ridge5
+2026,Web,Vue,STABLE,STABLE,STABLE,True,STABLE,survey_ridge5
+2026,Web,WordPress,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2026,Web,jQuery,DECLINING,DECLINING,STABLE,True,STABLE,survey_ridge5
+2026,IDE,Android Studio,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2026,IDE,Cursor,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2026,IDE,Eclipse,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2026,IDE,IntelliJ IDEA,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2026,IDE,Nano,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,IDE,Neovim,RISING,STABLE,,False,RISING,survey_ridge5
+2026,IDE,Notepad++,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,IDE,PhpStorm,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2026,IDE,PyCharm,DECLINING,DECLINING,,False,DECLINING,survey_ridge5
+2026,IDE,Rider,RISING,STABLE,,False,RISING,survey_ridge5
+2026,IDE,RustRover,RISING,STABLE,,False,RISING,survey_ridge5
+2026,IDE,Sublime Text,DECLINING,STABLE,,False,DECLINING,survey_ridge5
+2026,IDE,Trae,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2026,IDE,VSCodium,RISING,RISING,,False,RISING,survey_ridge5
+2026,IDE,Vim,STABLE,RISING,,False,STABLE,survey_ridge5
+2026,IDE,Visual Studio,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,IDE,Visual Studio Code,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,IDE,WebStorm,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2026,IDE,Windsurf,STABLE,DECLINING,,False,STABLE,survey_ridge5
+2026,IDE,Xcode,STABLE,STABLE,,False,STABLE,survey_ridge5
+2026,IDE,Zed,RISING,RISING,,False,RISING,survey_ridge5
