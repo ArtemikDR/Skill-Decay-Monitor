@@ -1,0 +1,94 @@
+{
+  "all": {
+    "DECLINING": {
+      "count": 79,
+      "95pct_conditional_confidence": 39,
+      "v32_correct": 43,
+      "v32_correct_high_confidence": 21,
+      "v36_correct_high_confidence": 16
+    },
+    "STABLE": {
+      "count": 236,
+      "95pct_conditional_confidence": 153,
+      "v32_correct": 155,
+      "v32_correct_high_confidence": 112,
+      "v36_correct_high_confidence": 113
+    },
+    "RISING": {
+      "count": 122,
+      "95pct_conditional_confidence": 87,
+      "v32_correct": 52,
+      "v32_correct_high_confidence": 39,
+      "v36_correct_high_confidence": 37
+    }
+  },
+  "2024": {
+    "DECLINING": {
+      "count": 32,
+      "95pct_conditional_confidence": 14,
+      "v32_correct": 14,
+      "v32_correct_high_confidence": 5,
+      "v36_correct_high_confidence": 4
+    },
+    "STABLE": {
+      "count": 115,
+      "95pct_conditional_confidence": 85,
+      "v32_correct": 69,
+      "v32_correct_high_confidence": 58,
+      "v36_correct_high_confidence": 58
+    },
+    "RISING": {
+      "count": 20,
+      "95pct_conditional_confidence": 10,
+      "v32_correct": 12,
+      "v32_correct_high_confidence": 7,
+      "v36_correct_high_confidence": 5
+    }
+  },
+  "2025": {
+    "DECLINING": {
+      "count": 9,
+      "95pct_conditional_confidence": 9,
+      "v32_correct": 5,
+      "v32_correct_high_confidence": 5,
+      "v36_correct_high_confidence": 5
+    },
+    "STABLE": {
+      "count": 37,
+      "95pct_conditional_confidence": 23,
+      "v32_correct": 29,
+      "v32_correct_high_confidence": 19,
+      "v36_correct_high_confidence": 20
+    },
+    "RISING": {
+      "count": 71,
+      "95pct_conditional_confidence": 59,
+      "v32_correct": 17,
+      "v32_correct_high_confidence": 15,
+      "v36_correct_high_confidence": 21
+    }
+  },
+  "2026": {
+    "DECLINING": {
+      "count": 38,
+      "95pct_conditional_confidence": 16,
+      "v32_correct": 24,
+      "v32_correct_high_confidence": 11,
+      "v36_correct_high_confidence": 7
+    },
+    "STABLE": {
+      "count": 84,
+      "95pct_conditional_confidence": 45,
+      "v32_correct": 57,
+      "v32_correct_high_confidence": 35,
+      "v36_correct_high_confidence": 35
+    },
+    "RISING": {
+      "count": 31,
+      "95pct_conditional_confidence": 18,
+      "v32_correct": 23,
+      "v32_correct_high_confidence": 17,
+      "v36_correct_high_confidence": 11
+    }
+  }
+}
