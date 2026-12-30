@@ -1548,7 +1548,7 @@
     }
   }
 </style>
-<link rel="stylesheet" href="/static/css/editorial.css"><link rel="stylesheet" href="/static/css/folio.css?v=33-wait"><link rel="stylesheet" href="/static/css/archive.css?v=reports1">
+<link rel="stylesheet" href="/static/css/editorial.css"><link rel="stylesheet" href="/static/css/folio.css?v=34-init"><link rel="stylesheet" href="/static/css/archive.css?v=reports1">
 {% if not public %}<link rel="stylesheet" href="/static/css/account.css?v=v25a">{% endif %}
 </head>
 <body>
@@ -1669,7 +1669,7 @@
                 
               </select>
 
-              <button type="submit" class="search-submit">
+              <button type="submit" class="search-submit" disabled>
                 <span>Получить прогноз</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1695,7 +1695,7 @@
       <strong id="search-wait-query"></strong>
       <span id="search-wait-region"></span>
     </div>
-    <p id="search-status" role="status"></p>
+    <p id="search-status" role="status">Подключаем поиск…</p>
   </div>
   <div id="search-wait-art" hidden aria-hidden="true">
     <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg" focusable="false">
@@ -1878,6 +1878,31 @@
     </footer>
   </div>
 
+<script nonce="{{ nonce }}">
+(function() {
+  var form=document.getElementById('search');
+  var status=document.getElementById('search-status');
+  var button=form.querySelector('button[type="submit"]');
+  function notReady() {
+    status.textContent=location.protocol==='file:'
+      ?'Запустите serve.py и откройте http://127.0.0.1:8000, а не HTML-файл.'
+      :'Модуль поиска не загрузился. Перезапустите сайт и обновите страницу (Ctrl+F5).';
+  }
+  form.addEventListener('submit',function(event){
+    // Prevent a native GET navigation even during partial asset loading.
+    if(form.dataset.searchReady!=='true'){
+      event.preventDefault();
+      notReady();
+    }
+  },true);
+  document.addEventListener('DOMContentLoaded',function(){
+    if(form.dataset.searchReady!=='true'){
+      button.disabled=true;
+      notReady();
+    }
+  });
+}());
+</script>
 <script nonce="{{ nonce }}">
 (function() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2214,5 +2239,5 @@
 })();
 </script>
 <!-- Контроллер второй вкладки workspace.js временно отключён. -->
-<script defer src="/static/js/folio.js?v=32-ui"></script><script defer src="/static/js/analytics.js?v=33-wait"></script>{% if not public %}<script defer src="/static/js/account.js?v=32-ui"></script>{% endif %}<script defer src="/static/js/guess.js?v=32-ui"></script></body>
+<script defer src="/static/js/folio.js?v=34-init"></script><script defer src="/static/js/analytics.js?v=34-init"></script>{% if not public %}<script defer src="/static/js/account.js?v=32-ui"></script>{% endif %}<script defer src="/static/js/guess.js?v=34-init"></script></body>
 </html>

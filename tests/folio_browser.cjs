@@ -97,5 +97,26 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
   scenario='error';await q('#profession-input').fill('Ошибка');await q('#search [type=submit]').click();await q('#search-status').getByText('Время ожидания истекло').waitFor();assert(await q('#folio-workspace').isHidden());assert(await q('#search-wait-art').isHidden());assert(await q('#search [type=submit]').isEnabled());
   assert.deepEqual(errors,[]);await page.close();console.log(width,'passed');
  }
+ // Missing JavaScript must not trigger a navigation or a blank result.
+ for(const missing of ['analytics.js','folio.js']){
+  const page=await browser.newPage({viewport:{width:1280,height:900}});
+  await page.route('**/*',route=>{
+    const u=new URL(route.request().url());
+    if(u.origin!==base || u.pathname.endsWith('/'+missing))return route.abort();
+    return route.continue();
+  });
+  await page.goto(base,{waitUntil:'domcontentloaded'});
+  const form=page.locator('#search'),button=form.locator('button[type=submit]');
+  assert(await button.isDisabled());
+  assert((await page.locator('#search-status').innerText()).includes('Модуль поиска не загрузился'));
+  await page.locator('#profession-input').fill('Rust');
+  await page.locator('#profession-input').press('Enter');
+  assert.equal(page.url(),base+'/');
+  await form.evaluate(f=>f.requestSubmit()); // Also guard programmatic submit.
+  assert.equal(page.url(),base+'/');
+  assert((await page.locator('#search-status').innerText()).includes('Модуль поиска не загрузился'));
+  await page.close();
+  console.log('Blocked '+missing+' handled');
+ }
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

@@ -154,3 +154,4 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   .wait-scan,.wait-ripple,.wait-branch{animation:none!important}
   .wait-scan,.wait-ripple{opacity:0}
 }
+.search-submit:disabled{opacity:.62;cursor:wait;box-shadow:none;transform:none}

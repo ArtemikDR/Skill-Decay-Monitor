@@ -158,3 +158,11 @@ byId('search').onsubmit = async event => {
     button.disabled = false;form.removeAttribute('aria-busy');
   }
 };
+
+// Only allow form submission when the search and result renderer are both available.
+if(typeof renderFolio==='function' && typeof measurementDate==='function'){
+  const readyForm=byId('search');
+  readyForm.dataset.searchReady='true';
+  readyForm.querySelector('button[type="submit"]').disabled=false;
+  byId('search-status').textContent='';
+}
