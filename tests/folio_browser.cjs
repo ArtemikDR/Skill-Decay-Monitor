@@ -47,7 +47,7 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
   assert.equal(await q('#guess').count(),0);
   assert.equal(await q('.hero-brand-panel').count(),0);
   assert(await q('#search-wait-art').isHidden());
-  assert.equal(await page.request.get(base+'/static/js/izlom-loader.bundle.js').then(r=>r.status()),200);
+  assert.equal(await page.request.get(base+'/static/js/izlom-loader.js').then(r=>r.status()),200);
   if(process.env.SDM_SCREENSHOTS&&[390,1280].includes(width))await q('.hero').screenshot({path:`${process.env.SDM_SCREENSHOTS}/hero-${width}.png`,style:'#header-shell,.scroll-progress{visibility:hidden!important}.hero-line,.hero-lead,.hero-cta-wrap{opacity:1!important;transform:none!important}'});
   await q('.hero-cta-wrap [data-search-focus]').click();
   assert.equal(await page.evaluate(()=>document.activeElement?.id),'profession-input');
@@ -68,14 +68,14 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
       return {phase:stage.dataset.phase,flight:Number(stage.dataset.flight)};
     },time);
     assert.equal(await q('#search-wait-art').getAttribute('data-renderer'),'webgl');
-    const start=await sample(0),flight=await sample(4.2),end=await sample(7.7);
+    const start=await sample(0),flight=await sample(3),end=await sample(5.7);
     assert.deepEqual(start,{phase:'assembled',flight:0});
     assert.deepEqual(flight,{phase:'floating',flight:1});
     assert.deepEqual(end,{phase:'assembled',flight:0});
     assert.equal(await q('.glass-shard-label').innerText(),'');assert.equal(await q('.glass-label').count(),3);
     if(process.env.SDM_ANIMATION_FRAMES){
       for(let i=0;i<64;i++){
-        await sample(i*8/64);
+        await sample(i*6/64);
         await q('#search-wait-art').screenshot({path:`${process.env.SDM_ANIMATION_FRAMES}/frame-${String(i).padStart(3,'0')}.png`,style:'#header-shell,.scroll-progress{visibility:hidden!important}'});
       }
     }
