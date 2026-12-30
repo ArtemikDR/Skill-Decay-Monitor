@@ -189,3 +189,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 
 .hero-introduction .hero-line,.hero-introduction .hero-lead,.hero-introduction .hero-cta-wrap{opacity:1;transform:none;transition:none}
 #search-wait-art .glass-callouts,#search-wait-art .glass-fallback{max-width:none;height:100%;width:100%}
+
+/* Decorative, unreadable technical annotations; not live measurements. */
+.glass-label{width:56px;height:13px;display:grid;align-content:center;gap:4px}
+.glass-label::before,.glass-label::after{content:"";height:2px;background:repeating-linear-gradient(90deg,#812540 0 8px,transparent 8px 11px,#812540 11px 16px,transparent 16px 21px);opacity:.62}
+.glass-label::after{width:63%;opacity:.45}
+.glass-shard-label,.glass-aux-label{justify-items:end}
+.glass-aux-label{right:5%;top:7%}
+.glass-callouts path:not(#glass-arrow path){stroke-width:.8}

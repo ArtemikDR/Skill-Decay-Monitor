@@ -14,32 +14,51 @@ import {
 const stage=document.getElementById('search-wait-art');
 if(stage){
   const canvas=stage.querySelector('canvas'), fallback=stage.querySelector('.glass-fallback');
-  const bodyLabel=stage.querySelector('.glass-body-label'), shardLabel=stage.querySelector('.glass-shard-label');
-  const bodyLine=stage.querySelector('.glass-body-line'), shardLine=stage.querySelector('.glass-shard-line');
+  const bodyLabel=stage.querySelector('.glass-body-label'), shardLabel=stage.querySelector('.glass-shard-label'), auxLabel=stage.querySelector('.glass-aux-label');
+  const bodyLine=stage.querySelector('.glass-body-line'), shardLine=stage.querySelector('.glass-shard-line'), auxLine=stage.querySelector('.glass-aux-line');
   let renderer, camera, scene, model, fragment, fragmentAnchor, ready=false, running=false, raf=0, start=0, paused=false;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const PI=Math.PI, TAU=2*PI, split=.56;
+  const PI=Math.PI, TAU=2*PI;
   const lerp=(a,b,t)=>a+(b-a)*t;
   const clamp=x=>Math.max(0,Math.min(1,x));
   const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
-  const center=t=>new Vector3(-.26+.45*t,-.43+1.37*t*t,1.15-2.04*t);
-  // A rounded triangular annulus with a curved axis and twisting cross section:
-  // two open faces, substantial thickness, and actual inner wall.
+  const mix2=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t)];
+  const corners=[[0,-1.30],[1.24,.66],[-1.24,.66]];
+  // Trace the rounded triangle in the approved design. Straight face sections
+  // connect true quadratic corner fillets, not a sinusoidal/clover outline.
+  const rounding=.39;
+  const before=corners.map((p,i)=>mix2(corners[(i+2)%3],p,1-rounding));
+  const after=corners.map((p,i)=>mix2(p,corners[(i+1)%3],rounding));
+  function contour(theta){
+    const raw=((theta%TAU)+TAU)%TAU/TAU*3, i=Math.floor(raw), u=raw-i;
+    if(u<.48){
+      const t=u/.48, a=mix2(before[i],corners[i],t), b=mix2(corners[i],after[i],t);
+      return mix2(a,b,t);
+    }
+    return mix2(after[i],before[(i+1)%3],(u-.48)/.52);
+  }
+  // Two recognisable triangular openings on a hefty, almost prismatic loft.
+  // The rear ring is gently tilted and twisted; large sides remain nearly planar.
+  const center=t=>new Vector3(.20*t,-.35+1.05*t*t,1.18-2.36*t);
   function point(theta,t,r){
-    const ang=theta+.38*t+.15;
-    const wave=1+.16*Math.cos(3*ang+.55)+.018*Math.cos(6*ang-1.1);
-    const outer=1.30*(1-.09*t), inner=.79*(1-.11*t);
-    const radius=lerp(inner,outer,r)*wave;
-    const tilt=.06+1.06*t;
+    const p2=contour(theta), twist=-.22+.43*t;
+    const c=Math.cos(twist),sn=Math.sin(twist);
+    const bevel=Math.max(0,1-Math.min(Math.abs(t),Math.abs(1-t))/.065);
+    const lip=.035*(1-Math.cos(PI*bevel))/2;
+    const outer=1.48-.24*t-lip, inner=.97-.14*t+lip;
+    const scale=lerp(inner,outer,r);
+    const x=(p2[0]*c-p2[1]*sn)*scale,y=(p2[0]*sn+p2[1]*c)*scale;
+    const tilt=.03+1.60*t*t;
     const p=center(t);
-    p.x+=radius*Math.cos(ang);
-    p.y+=radius*Math.sin(ang)*Math.cos(tilt);
-    p.z+=radius*Math.sin(ang)*Math.sin(tilt);
+    p.x+=x;p.y+=y*Math.cos(tilt);p.z+=y*Math.sin(tilt);
     return p;
   }
-  // The cut curves follow a gently jagged crack through the rear rim.
-  const lo=t=>.08+.22*(t-split)+.045*Math.sin((t-split)*19);
-  const hi=t=>1.20-.16*(t-split)-.045*Math.sin((t-split)*13);
+  // Diagonal wedge spans the right side of the rear lip; its edges are a
+  // slightly jagged true fracture, not a floating icon.
+  const lo=1.04,hi=2.44,mid=(lo+hi)/2;
+  // The fragment tapers diagonally into the broad side wall, like the triangular
+  // chip in the reference, rather than being a rectangular slab.
+  const splitAt=theta=>{const d=Math.atan2(Math.sin(theta-mid),Math.cos(theta-mid));const taper=Math.exp(-Math.pow(d/.48,2));return .94-.43*taper+.022*taper*Math.sin(theta*15);};
   function surface(vertices,indices,nu,nv,fn,flip=false){
     const base=vertices.length/3;
     for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){
@@ -52,46 +71,39 @@ if(stage){
   }
   function geometry(shard){
     const v=[],idx=[];
-    const arc=(start,end,t,u)=>lerp(start(t),end(t),u);
-    // Outer and inner wall of a segment of the loft.
-    function walls(t0,t1,a,b){
-      for(const r of [0,1])surface(v,idx,96,24,(u,w)=>{
-        const t=lerp(t0,t1,w);return point(arc(a,b,t,u),t,r);
+    const arc=(a,b,u)=>lerp(a,b,u);
+    function walls(a,b,from,to){
+      for(const r of [0,1])surface(v,idx,120,40,(u,w)=>{
+        const theta=arc(a,b,u),t=lerp(from(theta),to(theta),w);
+        return point(theta,t,r);
       },r===1);
     }
-    // Rounded lip, with a slight relief at the front/back of the ring.
-    function cap(t,a,b,reverse,round=true){
-      surface(v,idx,96,10,(u,w)=>{
-        const z=round ? t+(reverse?1:-1)*.075*Math.sin(PI*w):t;
-        return point(arc(a,b,t,u),z,1-w);
-      },reverse);
+    function cap(a,b,depth,reverse,lip=false){
+      surface(v,idx,120,16,(u,w)=>{const theta=arc(a,b,u),t=depth(theta)+(lip?(reverse?1:-1)*.063*Math.sin(PI*w):0);return point(theta,t,1-w);},reverse);
     }
-    function edge(a,reverse){
-      surface(v,idx,10,26,(u,w)=>{
-        const t=lerp(split,1,w);return point(a(t),t,u);
-      },reverse);
+    function edge(theta,reverse){
+      surface(v,idx,12,30,(u,w)=>point(theta,lerp(splitAt(theta),1,w),u),reverse);
     }
     if(shard){
-      walls(split,1,lo,hi);cap(split,lo,hi,false,false);cap(1,lo,hi,true);edge(lo,false);edge(hi,true);
+      walls(lo,hi,splitAt,()=>1);cap(lo,hi,splitAt,false);cap(lo,hi,()=>1,true,true);edge(lo,false);edge(hi,true);
     }else{
-      walls(0,split,()=>0,()=>TAU);walls(split,1,hi,t=>lo(t)+TAU);
-      cap(0,()=>0,()=>TAU,false);
-      cap(split,lo,hi,true,false);cap(1,hi,t=>lo(t)+TAU,true);
-      edge(lo,true);edge(hi,false);
+      // One full front ring, partial rear ring and both closed fracture faces.
+      walls(0,TAU,()=>0,splitAt);walls(hi,lo+TAU,splitAt,()=>1);
+      cap(0,TAU,()=>0,false,true);cap(lo,hi,splitAt,true);cap(hi,lo+TAU,()=>1,true,true);edge(lo,true);edge(hi,false);
     }
     const g=new BufferGeometry();
     g.setAttribute('position',new Float32BufferAttribute(v,3));
     g.setIndex(idx);g.computeVertexNormals();g.computeBoundingBox();return g;
   }
   function studioEnvironment(r){
-    const room=new Scene(); room.background=new Color('#17121c');
-    const box=new Mesh(new BoxGeometry(18,18,18),new MeshBasicMaterial({color:'#17121c',side:DoubleSide}));room.add(box);
+    const room=new Scene(); room.background=new Color('#100c16');
+    const box=new Mesh(new BoxGeometry(18,18,18),new MeshBasicMaterial({color:'#100c16',side:DoubleSide}));room.add(box);
     // Large luminous photographic strip boxes. Their shapes are reflected and
     // refracted by the glass, instead of painted as fake coloured outlines.
     const panels=[
-      [[-4.8,3.8,2.4],[2.5,5.8],'#fff4e3',7],
-      [[4.7,1.9,1.4],[1.35,5.7],'#ebf2ff',8],
-      [[.5,5.9,-1.2],[5.3,1.9],'#fff9ef',9],
+      [[-4.8,3.8,2.4],[1.20,5.8],'#fff4e3',9],
+      [[4.7,1.9,1.4],[.65,5.7],'#ebf2ff',10],
+      [[.5,5.9,-1.2],[5.3,.85],'#fff9ef',10],
       [[1.8,-2.9,4.0],[3.6,.7],'#e8c1e9',4],
       [[-1.5,2.5,-5.7],[.95,5.3],'#b0c5ff',6],
       [[3.5,-2.2,-4],[2.8,1.4],'#c6f3f5',4],
@@ -116,11 +128,11 @@ if(stage){
       scene=new Scene();scene.background=new Color('#f7f1e5');
       const env=studioEnvironment(renderer);scene.environment=env.texture;
       const material=new MeshPhysicalMaterial({
-        color:0xf5f2ff,metalness:.11,roughness:.035,transmission:.92,
-        thickness:.55,ior:1.62,dispersion:1.0,attenuationColor:new Color('#eee5ff'),
+        color:0xfafaff,metalness:.27,roughness:.018,transmission:.70,
+        thickness:.58,ior:1.52,dispersion:.95,attenuationColor:new Color('#eee5ff'),
         attenuationDistance:4,clearcoat:1,clearcoatRoughness:.018,
-        iridescence:1,iridescenceIOR:1.55,iridescenceThicknessRange:[110,800],
-        envMapIntensity:1.7,side:DoubleSide
+        iridescence:.72,iridescenceIOR:1.55,iridescenceThicknessRange:[180,650],
+        envMapIntensity:1.35,side:DoubleSide
       });
       material.onBeforeCompile=shader=>{
         shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
@@ -130,8 +142,11 @@ if(stage){
           vec3 rainbow = 0.5 + 0.5 * cos(6.2831853 * (angle + vec3(0.0, 0.34, 0.67)));
           rainbow = pow(rainbow, vec3(1.6));
           float stripe = smoothstep(0.1, 0.95, 0.5 + 0.5 * sin(16.0 * angle));
-          float strength = 0.035 + f * (0.25 + stripe * 0.45);
-          outgoingLight = mix(outgoingLight * (1.0 - f * 0.4), rainbow * (0.9 + stripe * 0.7) + vec3(0.035,0.015,0.075), strength);
+          float bright = max(outgoingLight.r, max(outgoingLight.g,outgoingLight.b));
+          float glint = smoothstep(0.62, 2.8, bright);
+          float strength = 0.025 + f * (0.18 + stripe * 0.55) + glint * 0.12;
+          vec3 shadedGlass = outgoingLight * (0.20 + 0.80 * glint) + vec3(0.015,0.009,0.035);
+          outgoingLight = mix(shadedGlass, rainbow * (0.75 + stripe * 1.4) + vec3(0.025,0.01,0.055), strength);
           #include <opaque_fragment>`);
       };
       model=new Group();model.add(new Mesh(geometry(false),material));
@@ -142,7 +157,7 @@ if(stage){
       scene.add(model);scene.add(new AmbientLight(0xfff7f1,.1));
       const key=new DirectionalLight(0xffffff,1.5);key.position.set(3,5,4);scene.add(key);
       camera=new OrthographicCamera(-3.55,3.55,2.7,-2.7,.1,100);
-      camera.position.set(3.0,2.1,7.0);camera.lookAt(0,.05,0);
+      camera.position.set(4.4,5.3,7.5);camera.lookAt(0,.05,0);
       canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();stop();stage.dataset.renderer='fallback';});
       ready=true;stage.dataset.renderer='webgl';
       return true;
@@ -166,20 +181,25 @@ if(stage){
     const t=((seconds%8)+8)%8/8;
     const flight=t<.18?0:t<.40?ease((t-.18)/.22):t<.62?1:t<.88?1-ease((t-.62)/.26):0;
     // Rotation about the upright axis is true geometry rotation, not screen spin.
-    model.rotation.set(-.05+.055*Math.sin(t*TAU),.15+t*TAU,.03);
+    const spin=TAU*(.24*t+.76*ease((t-.34)/.66));
+    model.rotation.set(-.025+.04*Math.sin(t*TAU),-.04+spin,-.035);
     const lift=flight*(.72+.12*Math.sin(t*TAU*3));
-    fragment.position.copy(fragmentAnchor).add(new Vector3(1.0*flight,lift,-.10*flight));
+    fragment.position.copy(fragmentAnchor).add(new Vector3(1.15*flight,lift,-.10*flight));
     fragment.rotation.set(.24*flight,.67*flight,.37*flight);
     model.updateMatrixWorld(true);
     renderer.render(scene,camera);
-    const bodyPoint=projected(model.localToWorld(t>.20&&t<.84?point(lo(split),split,1):point(2.15,.12,1)));
+    const bodyPoint=projected(model.localToWorld(t>.20&&t<.84?point(lo,splitAt(lo),1):point(3.25,.12,1)));
     const shardPoint=projected(fragment.getWorldPosition(new Vector3()));
     const mainOpacity=ease(t/.08)*(1-ease((t-.87)/.09));
     const brokenOpacity=ease((t-.23)/.12)*(1-ease((t-.73)/.12));
-    bodyLabel.textContent=t>.88?'Целая форма':t>.20&&t<.84?'Точка излома':'Текущий навык';
-    shardLabel.textContent='Сигнал снижения';
+
     callout(bodyLabel,bodyLine,bodyPoint,true,mainOpacity);
     callout(shardLabel,shardLine,shardPoint,false,brokenOpacity);
+    const auxPoint=projected(model.localToWorld(point(4.7,.78,1)));
+    const ao=ease((t-.05)/.12)*(1-ease((t-.5)/.14));
+    auxLabel.style.opacity=String(ao);auxLabel.style.transform=`translateX(${(1-ao)*12}px)`;
+    auxLine.style.opacity=String(ao);
+    auxLine.setAttribute('d',`M 570 67 H 468 L ${auxPoint.x.toFixed(1)} ${auxPoint.y.toFixed(1)}`);
     stage.dataset.phase=flight<.001?'assembled':flight>.999?'floating':'fracturing';
     stage.dataset.flight=flight.toFixed(4);
   }

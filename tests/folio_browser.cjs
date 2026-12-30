@@ -72,7 +72,7 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
     assert.deepEqual(start,{phase:'assembled',flight:0});
     assert.deepEqual(flight,{phase:'floating',flight:1});
     assert.deepEqual(end,{phase:'assembled',flight:0});
-    assert.equal(await q('.glass-shard-label').innerText(),'Сигнал снижения');
+    assert.equal(await q('.glass-shard-label').innerText(),'');assert.equal(await q('.glass-label').count(),3);
     if(process.env.SDM_ANIMATION_FRAMES){
       for(let i=0;i<64;i++){
         await sample(i*8/64);

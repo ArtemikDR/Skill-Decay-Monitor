@@ -1548,7 +1548,7 @@
     }
   }
 </style>
-<link rel="stylesheet" href="/static/css/editorial.css?v=35-clean"><link rel="stylesheet" href="/static/css/folio.css?v=38-glass"><link rel="stylesheet" href="/static/css/archive.css?v=reports1">
+<link rel="stylesheet" href="/static/css/editorial.css?v=35-clean"><link rel="stylesheet" href="/static/css/folio.css?v=39-prism"><link rel="stylesheet" href="/static/css/archive.css?v=reports1">
 {% if not public %}<link rel="stylesheet" href="/static/css/account.css?v=v25a">{% endif %}
 </head>
 <body>
@@ -1683,10 +1683,12 @@
     <svg class="glass-callouts" viewBox="0 0 600 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <defs><marker id="glass-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 7 3.5 0 7" fill="none" stroke="#812540" stroke-width="1"/></marker></defs>
       <path class="glass-body-line" fill="none" stroke="#812540" marker-end="url(#glass-arrow)" vector-effect="non-scaling-stroke"/>
+      <path class="glass-aux-line" fill="none" stroke="#812540" marker-end="url(#glass-arrow)" vector-effect="non-scaling-stroke"/>
       <path class="glass-shard-line" fill="none" stroke="#812540" marker-end="url(#glass-arrow)" vector-effect="non-scaling-stroke"/>
     </svg>
-    <span class="glass-label glass-body-label">Текущий навык</span>
-    <span class="glass-label glass-shard-label">Сигнал снижения</span>
+    <span class="glass-label glass-body-label" aria-hidden="true"></span>
+    <span class="glass-label glass-shard-label" aria-hidden="true"></span>
+    <span class="glass-label glass-aux-label" aria-hidden="true"></span>
     <svg class="glass-fallback" viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg" focusable="false">
       <defs><linearGradient id="glass-fallback-rim" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8e6ff"/><stop offset=".23" stop-color="#986bb9"/><stop offset=".45" stop-color="#b3dce6"/><stop offset=".72" stop-color="#f8d4a9"/><stop offset="1" stop-color="#684867"/></linearGradient></defs>
       <path d="M105 64 Q157 22 230 51 Q273 82 247 147 L202 202 Q153 236 107 195 L65 138 Q40 102 105 64Z M124 87 Q156 60 196 80 Q228 99 210 133 L183 167 Q160 185 139 166 L109 128 Q91 104 124 87Z" fill="url(#glass-fallback-rim)" fill-rule="evenodd" stroke="#fff9f1" stroke-width="3"/>
@@ -2206,5 +2208,5 @@
 })();
 </script>
 <!-- Контроллер второй вкладки workspace.js временно отключён. -->
-<script defer src="/static/js/izlom-loader.bundle.js?v=38-glass"></script><script defer src="/static/js/folio.js?v=36-brand"></script><script defer src="/static/js/analytics.js?v=36-brand"></script>{% if not public %}<script defer src="/static/js/account.js?v=35-clean"></script>{% endif %}</body>
+<script defer src="/static/js/izlom-loader.bundle.js?v=39-prism"></script><script defer src="/static/js/folio.js?v=36-brand"></script><script defer src="/static/js/analytics.js?v=36-brand"></script>{% if not public %}<script defer src="/static/js/account.js?v=35-clean"></script>{% endif %}</body>
 </html>
