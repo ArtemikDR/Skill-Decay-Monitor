@@ -147,3 +147,13 @@ def test_absent_legacy_model_keeps_weekly_count(delivery, monkeypatch, tmp_path)
     monkeypatch.setattr(HHApiClient, "search_vacancies", lambda *args: {"items": [{"snippet": {"requirement": "SQL"}}]})
     assert weekly.run(NOW) == 1
     assert "SQL — 1 из 1 вакансий (100,00%)" in delivery.call_args.args[-1]
+
+
+def test_hosted_scheduler_requires_recorded_consent(delivery, monkeypatch):
+    monkeypatch.setattr(weekly, "sample", Mock(return_value={"total": 1, "skills": {}}))
+    assert weekly.run(NOW, require_consent=True) == 0
+    assert not delivery.called
+    with closing(connect()) as db, db:
+        db.execute("INSERT INTO account_consents VALUES (1,?,'privacy-v1')", (NOW-600,))
+    assert weekly.run(NOW, require_consent=True) == 1
+    assert delivery.call_count == 1

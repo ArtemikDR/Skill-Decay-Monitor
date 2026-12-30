@@ -11,6 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Излом: прогноз технологий на 2027 год">
 <meta property="og:description" content="Посмотрите, какие технологии встречаются в вакансиях и у каких из них ожидается рост или спад.">
+{% if yandex_verification %}<meta name="yandex-verification" content="{{ yandex_verification }}">{% endif %}
 {% if origin %}<link rel="canonical" href="{{ origin }}/"><meta property="og:url" content="{{ origin }}/">{% else %}<meta name="robots" content="noindex">{% endif %}
 <style>
   :root {
@@ -1548,12 +1549,12 @@
     }
   }
 </style>
-<link rel="stylesheet" href="/static/css/editorial.css?v=35-clean"><link rel="stylesheet" href="/static/css/folio.css?v=40-user"><link rel="stylesheet" href="/static/css/archive.css?v=reports1">
-{% if not public %}<link rel="stylesheet" href="/static/css/account.css?v=v25a">{% endif %}
+<link rel="stylesheet" href="/static/css/editorial.css?v=35-clean"><link rel="stylesheet" href="/static/css/folio.css?v=43-brand"><link rel="stylesheet" href="/static/css/archive.css?v=reports1">
+{% if accounts %}<link rel="stylesheet" href="/static/css/account.css?v=43-mail">{% endif %}
 </head>
 <body>
 <noscript><p>Для интерактивного расчёта включите JavaScript. <a href="/data/forecast.csv">Таблицу прогнозов 2027 года</a> можно скачать без него.</p></noscript>
-  {% if not public %}<dialog id="account-dialog" aria-labelledby="account-title">
+  {% if accounts %}<dialog id="account-dialog" aria-labelledby="account-title" data-consent-required="{{ 1 if public else 0 }}">
     <button id="account-close" type="button" aria-label="Закрыть">×</button>
     <h2 id="account-title">Вход в Излом</h2>
     <div id="account-body"></div>
@@ -1566,7 +1567,7 @@
     <div class="container">
       <header>
         <a href="#top" class="brand" aria-label="Излом, на главную">
-          <img class="brand-mark" src="/static/brand/vekha.svg?v=31" alt="" width="30" height="30">
+          <img class="brand-mark" src="/static/brand/izlom-logo.png?v=43" alt="" width="38" height="38">
           <span class="brand-name">Излом</span>
         </a>
 
@@ -1578,7 +1579,7 @@
         </nav>
 
         <div class="nav-actions">
-          {% if not public %}<button type="button" class="btn-outline" id="account-open" aria-haspopup="dialog">Войти</button>
+          {% if accounts %}<button type="button" class="btn-outline" id="account-open" aria-haspopup="dialog">Войти</button>
           {% endif %}<!-- Ссылка на вторую вкладку временно отключена. -->
           <a href="#analytics" class="btn-pill btn-pill-sm" id="nav-market-btn">
             <span>Поиск профессий</span>
@@ -1693,7 +1694,7 @@
   </div>
 </div><div id="vacancy-result" role="status"></div><div id="folio-workspace" hidden>
 <section class="di-sheet"><small>Прогноз на 2027 год</small><h2 id="di-title"></h2><div id="di-summary"></div></section>
-{% if not public %}<section id="report-tools" aria-label="Еженедельный отчёт" hidden></section>{% endif %}
+{% if accounts %}<section id="report-tools" aria-label="Еженедельный отчёт" hidden></section>{% endif %}
 <section class="folio-layout"><svg id="folio-arrow" aria-hidden="true"><defs><marker id="nib" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8L3 4Z" fill="#87273f"/></marker></defs><path id="arrow-ink" fill="none" stroke="#87273f" stroke-width="1.8" marker-end="url(#nib)"/><circle id="arrow-dot" r="4" fill="#87273f" stroke="#fff4db"/></svg><div class="map-paper"><div id="vac-map" aria-label="Интерактивная схема вакансий"></div><div class="map-caption"><small>Вакансии</small><strong id="map-label"></strong></div><svg class="map-compass" viewBox="0 0 100 100" aria-hidden="true">
           <circle cx="50" cy="50" r="38" fill="none" stroke="#53493f" stroke-width="0.8" stroke-dasharray="2 2"/>
           <circle cx="50" cy="50" r="30" fill="none" stroke="#53493f" stroke-width="0.6"/>
@@ -2204,5 +2205,5 @@
 })();
 </script>
 <!-- Контроллер второй вкладки workspace.js временно отключён. -->
-<script defer src="/static/js/izlom-loader.js?v=40-user"></script><script defer src="/static/js/folio.js?v=42-weights"></script><script defer src="/static/js/analytics.js?v=36-brand"></script>{% if not public %}<script defer src="/static/js/account.js?v=35-clean"></script>{% endif %}</body>
+<script defer src="/static/js/izlom-loader.js?v=40-user"></script><script defer src="/static/js/folio.js?v=42-weights"></script><script defer src="/static/js/analytics.js?v=36-brand"></script>{% if accounts %}<script defer src="/static/js/account.js?v=43-mail"></script>{% endif %}</body>
 </html>

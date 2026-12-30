@@ -25,6 +25,7 @@ from dashboard.services import report_mail
 from dashboard.services.profession import key
 from itsdangerous import URLSafeTimedSerializer, BadData
 from flask import current_app
+from dashboard import public
 
 profile = Blueprint("profile", __name__, url_prefix="/api/profile")
 COOKIE = "sdm_session"
@@ -47,6 +48,10 @@ def prepare() -> Any:
         SELECT u.id, u.login, u.role FROM users u JOIN sessions s ON u.id=s.user_id
         WHERE s.token_hash=? AND s.expires>?
     """, (digest(g.token), int(time()))).fetchone()
+    if public.public_mode() and g.user and not g.db.execute(
+        "SELECT 1 FROM account_consents WHERE user_id=?", (g.user["id"],)
+    ).fetchone():
+        g.user = None
 
 
 @profile.errorhandler(413)
@@ -128,6 +133,9 @@ def register() -> Any:
     email = report_mail.address(request.get_json().get("email"))
     if not email:
         return jsonify(error="Укажите корректный адрес электронной почты."), 400
+    consent = request.get_json().get("consent") in (True, "1")
+    if public.public_mode() and not consent:
+        return jsonify(error="Для регистрации необходимо согласие на обработку данных."), 400
     hashed = generate_password_hash(password)
     try:
         with g.db:
@@ -135,6 +143,8 @@ def register() -> Any:
                 INSERT INTO users(login,password_hash) VALUES (?,?) RETURNING id,login,role
             """, (login, hashed)).fetchone()
             g.db.execute("INSERT INTO report_contacts(user_id,email) VALUES (?,?)", (user["id"], email))
+            if consent:
+                g.db.execute("INSERT INTO account_consents VALUES (?,?,'privacy-v1')", (user["id"], int(time())))
     except sqlite3.IntegrityError:
         return jsonify(error="Этот логин занят."), 409
     return change_session(user)
@@ -153,6 +163,10 @@ def login() -> Any:
     valid = check_password_hash(user["password_hash"] if user else DUMMY_HASH, password)
     if user is None or not valid:
         return jsonify(error="Проверьте логин и пароль."), 401
+    if public.public_mode() and not g.db.execute(
+        "SELECT 1 FROM account_consents WHERE user_id=?", (user["id"],)
+    ).fetchone():
+        return jsonify(error="Этот локальный аккаунт не активирован для публичного сайта."), 403
     return change_session(user)
 
 
@@ -297,3 +311,23 @@ def edit_reports() -> Any:
             VALUES (?,?,?,?,?,?,?,?)
         """, (uid, query, area, skill, key(query), key(skill), int(time()), index))
     return state()
+
+
+@profile.post("/delete")
+def delete_account() -> Any:
+    if g.user is None:
+        return jsonify(error="Войдите в профиль."), 401
+    uid = g.user["id"]
+    password = request.get_json().get("password")
+    if not isinstance(password, str) or not 1 <= len(password) <= 128:
+        return jsonify(error="Введите пароль."), 400
+    if not admit_attempt(g.db, "delete:"+str(uid), 5):
+        return jsonify(error="Слишком много попыток. Повторите через 15 минут."), 429
+    row = g.db.execute("SELECT password_hash FROM users WHERE id=?", (uid,)).fetchone()
+    if not row or not check_password_hash(row["password_hash"], password):
+        return jsonify(error="Неверный пароль."), 400
+    with g.db:
+        g.db.execute("DELETE FROM sessions WHERE user_id=?", (uid,))
+        g.db.execute("DELETE FROM pins WHERE user_id=?", (uid,))
+        g.db.execute("DELETE FROM users WHERE id=?", (uid,))
+    return change_session(None)

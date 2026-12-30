@@ -109,13 +109,15 @@ def service_diagnostics() -> Any:
 @app.get("/")
 def home() -> Any:
     return render_template("index.html", public=public.public_mode(), nonce=g.nonce,
-                           origin=public.origin() if public.public_mode() else "")
+                           origin=public.origin() if public.public_mode() else "", accounts=public.accounts_enabled(),
+                           yandex_verification=public.yandex_verification() if public.public_mode() and public.origin() else "")
 
 
 @app.get("/privacy")
 def privacy() -> Any:
     return render_template("privacy.html", public=public.public_mode(),
-                           operator=os.getenv("SDM_OPERATOR",""), contact=os.getenv("SDM_CONTACT",""))
+                           operator=os.getenv("SDM_OPERATOR",""), contact=os.getenv("SDM_CONTACT",""),
+                           accounts=public.accounts_enabled())
 
 
 @app.get("/data/forecast.csv")
@@ -197,7 +199,7 @@ def vacancies() -> Any:
         return response, status
     result = HHAnalyzer().analyze_profession_with_verdict(data, query)
     result["profession"] = analyse(data.get("items", []), result.get("vacancies", []), query=query)
-    if not public.public_mode():
+    if public.accounts_enabled():
         for technology in result["profession"]["technologies"]:
             technology["report_offer"] = report_offer(query, area, technology)
     for key in ("partial_reason", "partial_message", "retry_after", "truncated_by_api", "result_limit", "from_cache",

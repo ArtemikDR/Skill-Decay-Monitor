@@ -95,15 +95,16 @@ def letter(rows: list[sqlite3.Row], week: int, samples: dict) -> tuple[str, str,
     return "Излом · отчёт по навыкам за " + dates, "\n".join(lines), updates
 
 
-def subscriptions(db: sqlite3.Connection, uid: int, cutoff: int) -> list[sqlite3.Row]:
+def subscriptions(db: sqlite3.Connection, uid: int, cutoff: int, require_consent: bool = False) -> list[sqlite3.Row]:
     return db.execute("""
         SELECT s.*,c.email FROM report_skills s JOIN report_contacts c USING(user_id)
         WHERE s.user_id=? AND c.verified_at<=? AND s.added<=?
+        AND (?=0 OR EXISTS (SELECT 1 FROM account_consents a WHERE a.user_id=s.user_id))
         ORDER BY s.query_key,s.area,s.skill_key
-    """, (uid, cutoff, cutoff)).fetchall()
+    """, (uid, cutoff, cutoff, int(require_consent))).fetchall()
 
 
-def run(now: int | None = None) -> int:
+def run(now: int | None = None, require_consent: bool = False) -> int:
     if not report_mail.enabled():
         return 0
     now = int(time()) if now is None else now
@@ -125,7 +126,7 @@ def run(now: int | None = None) -> int:
         """, (cutoff, cutoff, week, now-3600)).fetchall()
         for user in users:
             uid = user["user_id"]
-            rows = subscriptions(db, uid, cutoff)
+            rows = subscriptions(db, uid, cutoff, require_consent)
             if not rows:
                 continue
             for row in rows:
@@ -136,7 +137,7 @@ def run(now: int | None = None) -> int:
             with db:
                 db.execute("BEGIN IMMEDIATE")
                 # Проверяем отписку ещё раз после сетевого запроса.
-                if rows != subscriptions(db, uid, cutoff):
+                if rows != subscriptions(db, uid, cutoff, require_consent):
                     continue
                 claim = db.execute("""
                     INSERT INTO report_deliveries VALUES (?,?,'sending',?)
@@ -162,11 +163,11 @@ def run(now: int | None = None) -> int:
     return sent
 
 
-def start_scheduler() -> None:
+def start_scheduler(require_consent: bool = False) -> None:
     def poll() -> None:
         while True:
             try:
-                run()
+                run(require_consent=require_consent)
             except Exception:
                 log.error("Не удалось завершить сбор недельных отчётов")
             sleep(900)

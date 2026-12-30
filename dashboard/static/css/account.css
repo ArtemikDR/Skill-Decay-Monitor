@@ -53,3 +53,8 @@
 .technology-outlook p { margin:8px 0; color:#5f493e; font-size:15px; max-width:76ch }
 .technology-outlook summary { cursor:pointer; padding:8px 0; color:#782342 }
 @media(max-width:600px){ .outlook-row {grid-template-columns:1fr} }
+
+#account-dialog .account-consent{display:flex;gap:10px;align-items:flex-start;font-size:13px}
+#account-dialog .account-consent input{width:18px;height:18px;min-height:0;margin:2px 0 0;padding:0;accent-color:#812540;flex-shrink:0}
+.account-delete{margin-top:20px; font-size:14px;color:#812540}
+.account-delete summary{cursor:pointer;padding:9px 0}

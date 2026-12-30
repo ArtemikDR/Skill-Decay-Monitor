@@ -27,16 +27,31 @@ from dashboard.services import forecast, profession
 
 
 STATIC = frozenset({
-    "brand/vekha.svg", "brand/izlom-glass.webp", "brand/izlom-user.glb", "brand/izlom-user-fallback.webp", "css/editorial.css", "css/folio.css", "css/archive.css",
+    "brand/vekha.svg", "brand/izlom-glass.webp", "brand/izlom-user.glb", "brand/izlom-user-fallback.webp", "brand/izlom-logo.png", "css/editorial.css", "css/folio.css", "css/archive.css",
     "js/folio.js", "js/analytics.js", "js/izlom-loader.js", "images/vacancy-map-02.webp",
 })
 ROUTES = frozenset({"home","health_check","ready","vacancies","privacy","robots","sitemap","model_data"})
+PROFILE_ASSETS = frozenset({"js/account.js", "css/account.css"})
+PROFILE_POST = frozenset({"profile.register", "profile.login", "profile.logout", "profile.email_contact",
+                          "profile.request_code", "profile.verify_email", "profile.edit_reports", "profile.delete_account"})
 CONTACT = re.compile(r"[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+")
 PRIVATE_QUERY = re.compile(r"@|(?:\d[ ().+–—-]*){7}|https?://|[\x00-\x1f\x7f]", re.I)
 
 
 def public_mode() -> bool:
     return bool(current_app.config.get("SDM_PUBLIC"))
+
+
+def accounts_enabled() -> bool:
+    """Guest search is the default. Public personal data is an explicit opt-in."""
+    return not public_mode() or bool(current_app.config.get("SDM_PUBLIC_ACCOUNTS"))
+
+
+def yandex_verification() -> str:
+    value = os.getenv("SDM_YANDEX_VERIFICATION", "").strip()
+    if value and not re.fullmatch(r"[a-zA-Z0-9_-]{1,128}", value):
+        raise ValueError("Некорректный код Яндекс Вебмастера")
+    return value
 
 
 def origin() -> str:
@@ -52,7 +67,7 @@ def origin() -> str:
 
 
 def validate_hosted(app: Flask, host: str) -> None:
-    if app.config["SDM_PUBLIC"] and os.getenv("VEKHA_MAIL_ENABLED", "0") != "0":
+    if app.config["SDM_PUBLIC"] and not app.config.get("SDM_PUBLIC_ACCOUNTS") and os.getenv("VEKHA_MAIL_ENABLED", "0") != "0":
         raise RuntimeError("Почта отключена в гостевом режиме. Задайте VEKHA_MAIL_ENABLED=0.")
     if host in {"127.0.0.1", "localhost", "::1"}:
         return
@@ -64,6 +79,16 @@ def validate_hosted(app: Flask, host: str) -> None:
         raise RuntimeError("Задайте SDM_PUBLIC_ORIGIN, SDM_OPERATOR и SDM_CONTACT.")
     if not os.getenv("USER_AGENT_EMAIL","").strip() or not os.getenv("HH_ACCESS_TOKEN","").strip():
         raise RuntimeError("Заполните настройки зарегистрированного приложения hh.ru.")
+    yandex_verification()
+    if app.config.get("SDM_PUBLIC_ACCOUNTS"):
+        # Never silently create a volatile database or collect addresses without
+        # a configured delivery service. The operator must arrange compliant storage.
+        from dashboard.services import report_mail
+        folder = os.getenv("SDM_PROFILE_DIR", "").strip()
+        if not folder or not Path(folder).is_absolute() or len(os.getenv("SDM_SESSION_SECRET", "")) < 32:
+            raise RuntimeError("Для публичных профилей нужны постоянный SDM_PROFILE_DIR и SDM_SESSION_SECRET.")
+        if not report_mail.enabled():
+            raise RuntimeError("Публичные профили требуют настроенной подтверждаемой почты.")
 
 
 def assets_ready() -> bool:
@@ -143,6 +168,7 @@ class GuestSearch:
 
 def install(app: Flask) -> None:
     app.config["SDM_PUBLIC"] = os.getenv("SDM_PUBLIC", "0") == "1"
+    app.config["SDM_PUBLIC_ACCOUNTS"] = os.getenv("SDM_PUBLIC_ACCOUNTS", "0") == "1"
     app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
     app.extensions["guest_search"] = GuestSearch()
 
@@ -155,7 +181,13 @@ def install(app: Flask) -> None:
             return redirect("/" if name == "index.html" else "/privacy", code=302)
         if not public_mode():
             return None
-        if name in STATIC and request.method in ("GET", "HEAD"):
+        if (name in STATIC or (accounts_enabled() and name in PROFILE_ASSETS)) and request.method in ("GET", "HEAD"):
+            return None
+        if accounts_enabled() and (request.endpoint == "profile.current" and request.method in ("GET", "HEAD")
+                                   or request.endpoint in PROFILE_POST and request.method == "POST"):
+            supplied_origin = request.headers.get("Origin")
+            if request.headers.get("Sec-Fetch-Site") == "cross-site" or (supplied_origin and origin() and supplied_origin != origin()):
+                return jsonify(error="Запрос с другого сайта отклонён."), 403
             return None
         if request.endpoint not in ROUTES or request.method not in ("GET","HEAD"):
             return jsonify(error="Страница недоступна."), 404

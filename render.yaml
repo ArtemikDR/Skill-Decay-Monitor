@@ -1,7 +1,7 @@
 services:
   - type: web
     name: skill-decay-monitor
-    branch: new
+    branch: izlom-backup
     runtime: docker
     region: frankfurt
     plan: 0.5c-512mb
@@ -21,6 +21,23 @@ services:
         value: /var/lib/skill-decay
       - key: SDM_HTTPS
         value: "1"
+      - key: SDM_PUBLIC
+        value: "1"
+      # Guest deployment does not collect accounts/email.
+      - key: SDM_PUBLIC_ACCOUNTS
+        value: "0"
+      - key: VEKHA_MAIL_ENABLED
+        value: "0"
+      - key: SDM_PUBLIC_ORIGIN
+        sync: false
+      - key: SDM_OPERATOR
+        sync: false
+      - key: SDM_CONTACT
+        sync: false
+      - key: HH_ACCESS_TOKEN
+        sync: false
+      - key: USER_AGENT_EMAIL
+        sync: false
       - key: SDM_SESSION_SECRET
         generateValue: true
       - key: SDM_DEVELOPER_LOGIN

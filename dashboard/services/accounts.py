@@ -38,6 +38,11 @@ def connect() -> sqlite3.Connection:
             id INTEGER PRIMARY KEY, login TEXT NOT NULL COLLATE NOCASE UNIQUE,
             password_hash TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'user'
         );
+        CREATE TABLE IF NOT EXISTS account_consents (
+            user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+            consented_at INTEGER NOT NULL,
+            policy_version TEXT NOT NULL
+        );
         CREATE TABLE IF NOT EXISTS sessions (
             token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id),
             expires INTEGER NOT NULL

@@ -20,10 +20,12 @@ if __name__ == "__main__":
     validate_hosted(app, host)
     if not assets_ready():
         raise RuntimeError("Отсутствует актуальный прогноз, словарь или файл интерфейса.")
-    if not app.config["SDM_PUBLIC"]:
-        start_scheduler()
-    else:
+    if app.config["SDM_PUBLIC"]:
         app.logger.setLevel("INFO")
+        if app.config.get("SDM_PUBLIC_ACCOUNTS"):
+            start_scheduler(require_consent=True)
+    else:
+        start_scheduler()
     proxy = os.getenv("SDM_TRUSTED_PROXY", "").strip()
     if proxy == "*":
         raise RuntimeError("Укажите конкретный адрес доверенного прокси.")

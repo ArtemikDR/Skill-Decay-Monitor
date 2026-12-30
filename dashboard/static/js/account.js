@@ -44,7 +44,7 @@ window.vekhaAccount = (() => {
       state=data;
       opener.textContent=state.user?'Профиль':'Войти';
       renderTools();
-      if(route==='logout')panel.close();
+      if(route==='logout'||route==='delete')panel.close();
       if(panel.open)renderAccount();
       if(message)feedback(message);
     }catch(error){
@@ -67,6 +67,7 @@ window.vekhaAccount = (() => {
     const b=action(label,null,true);b.type='submit';form.append(b);
     form.onsubmit=e=>{
       e.preventDefault();
+      if(route==='delete'&&!window.confirm('Удалить аккаунт и все его серверные данные?'))return;
       request(route,Object.fromEntries(new FormData(form)),message);
     };
   }
@@ -82,6 +83,13 @@ window.vekhaAccount = (() => {
       if(register)field(form,'Электронная почта','email','email','email');
       field(form,'Пароль','password','password',register?'new-password':'current-password');
       if(register)form.append(el('small','Логин: от 3 до 32 латинских букв, цифр или _. Пароль: от 12 до 128 символов. Почта нужна для подтверждения и выбранных вами отчётов.'));
+      if(register&&panel.dataset.consentRequired==='1'){
+        const label=el('label');label.className='account-consent';
+        const input=el('input');input.type='checkbox';input.name='consent';input.value='1';input.required=true;
+        const text=el('span','Согласен на обработку данных для входа и выбранных отчётов. ');
+        const link=el('a','Как обрабатываются данные');link.href='/privacy';link.target='_blank';link.rel='noopener';text.append(link);
+        label.append(input,text);form.append(label);
+      }
       submit(form,register?'Зарегистрироваться':'Войти',register?'register':'login');
       body.append(action(register?'Уже есть аккаунт':'Создать аккаунт',()=>renderAccount(!register)));
       login.focus();return;
@@ -116,6 +124,10 @@ window.vekhaAccount = (() => {
     }
     if(user.reports.length)body.append(el('small','Чтобы отключить отчёты, уберите все навыки.'));
     body.append(action('Выйти',()=>request('logout')));
+    const remove=el('details');remove.className='account-delete';
+    remove.append(el('summary','Удалить аккаунт'),el('p','Профиль, подписки и сохранённые на сервере замеры будут удалены. Замеры в этом браузере удаляются отдельно.'));
+    const deletion=el('form');field(deletion,'Пароль для подтверждения','password','password','current-password');
+    submit(deletion,'Удалить мой аккаунт','delete','Аккаунт удалён.');remove.append(deletion);body.append(remove);
   }
   function renderTools(){
     tools.replaceChildren();tools.hidden=true;
