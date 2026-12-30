@@ -122,11 +122,13 @@ CATEGORIES = {
         [
             "PlatformHaveWorkedWith",
             "PlatformsHaveWorkedWith",
+            "CloudPlatHaveWorkedWith",
             "PlatformWorkedWith",
         ],
         [
             "PlatformWantToWorkWith",
             "PlatformsWantToWorkWith",
+            "CloudPlatWantToWorkWith",
             "PlatformDesireNextYear",
         ],
     ),

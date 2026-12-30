@@ -17,14 +17,17 @@ from pathlib import Path
 from typing import Any, Callable
 from flask import Flask, jsonify, request, send_file, session, redirect
 
-from dashboard.profile import profile
+from flask import Response, g, render_template
+from dashboard import public
+from dashboard.profile import profile, report_offer
 from dashboard.services.data import ROOT, history_catalog
 from dashboard.services.survey import survey_catalog
 from dashboard.services.profession import analyse
 from src.analytics.hh_analyzer import HHAnalyzer
 from src.parsers.hh_api_client import HHApiClient
 
-app = Flask(__name__, static_folder="static")
+app = Flask(__name__, static_folder="static", template_folder="static")
+public.install(app)
 app.secret_key = os.environ.get("SDM_SESSION_SECRET") or secrets.token_hex(32)
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
                   SESSION_COOKIE_SECURE=os.environ.get(
@@ -105,7 +108,47 @@ def service_diagnostics() -> Any:
 
 @app.get("/")
 def home() -> Any:
-    return app.send_static_file("index.html")
+    return render_template("index.html", public=public.public_mode(), nonce=g.nonce,
+                           origin=public.origin() if public.public_mode() else "")
+
+
+@app.get("/privacy")
+def privacy() -> Any:
+    return render_template("privacy.html", public=public.public_mode(),
+                           operator=os.getenv("SDM_OPERATOR",""), contact=os.getenv("SDM_CONTACT",""))
+
+
+@app.get("/data/forecast.csv")
+def model_data() -> Any:
+    from dashboard.services import forecast
+    forecast.current()
+    return send_file(forecast.CURRENT, as_attachment=True, download_name=f"izlom-2027-{forecast.CURRENT_VERSION}.csv",
+                     mimetype="text/csv")
+
+
+@app.get("/robots.txt")
+def robots() -> Any:
+    url = public.origin() if public.public_mode() else ""
+    rules = "Disallow: /"
+    if url:
+        rules = "Disallow: /api/\nDisallow: /service\nSitemap: " + url + "/sitemap.xml"
+    return Response("User-agent: *\n" + rules + "\n", mimetype="text/plain")
+
+
+@app.get("/sitemap.xml")
+def sitemap() -> Any:
+    url = public.origin() if public.public_mode() else ""
+    item = f"<url><loc>{url}/</loc></url>" if url else ""
+    return Response('<?xml version="1.0" encoding="UTF-8"?>'
+                    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                    + item + "</urlset>", mimetype="application/xml")
+
+
+@app.get("/readyz")
+def ready() -> Any:
+    if not public.assets_ready():
+        return jsonify(status="unavailable"), 503
+    return jsonify(status="ready")
 
 
 @app.get("/healthz")
@@ -142,12 +185,22 @@ def vacancies() -> Any:
     area = request.args.get("area", "113")
     if not 1 <= len(query) <= 120 or area not in {"113", "1", "2"}:
         return jsonify(error="Введите запрос до 120 символов и выберите регион."), 400
-    data = client.search_vacancies(query, area)
+    if public.public_mode():
+        data = app.extensions["guest_search"].run(client.search_vacancies, query, area)
+    else:
+        data = client.search_vacancies(query, area)
     if "error" in data:
-        status = {"busy": 409, "rate_limit": 429, "timeout": 504}.get(data.get("error_code"), 502)
-        return jsonify(data), status
+        status = {"busy": 409, "rate_limit": 429, "timeout": 504, "budget": 504}.get(data.get("error_code"), 502)
+        response = jsonify(data)
+        if data.get("retry_after"):
+            response.headers["Retry-After"] = str(data["retry_after"])
+        return response, status
     result = HHAnalyzer().analyze_profession_with_verdict(data, query)
     result["profession"] = analyse(data.get("items", []), result.get("vacancies", []))
-    for key in ("partial_reason", "partial_message", "retry_after", "truncated_by_api", "result_limit", "from_cache"):
+    if not public.public_mode():
+        for technology in result["profession"]["technologies"]:
+            technology["report_offer"] = report_offer(query, area, technology)
+    for key in ("partial_reason", "partial_message", "retry_after", "truncated_by_api", "result_limit", "from_cache",
+                "sample_started_at", "pages_fetched", "reused_pages"):
         result[key] = data.get(key)
     return jsonify(result)

@@ -1,0 +1,8 @@
+<!-- Авторский логотип: знак полураспада (орбитальный ромб + кривая распада + точка ядра) -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="#7d223e"/>
+            <path d="M18 7L29 18L18 29L7 18L18 7Z" stroke="#f5f0ea" stroke-width="1.35" stroke-opacity="0.45"/>
+            <path d="M9.5 23.5C13.5 23.5 14.5 13 18.5 13C22.5 13 23 19.5 27 19.5" stroke="#f5f0ea" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="18.5" cy="13" r="2.6" fill="#faf7f3"/>
+            <circle cx="26.5" cy="19.5" r="1.7" fill="#f5f0ea" fill-opacity="0.7"/>
+          </svg>

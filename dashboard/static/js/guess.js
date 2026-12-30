@@ -7,6 +7,7 @@ window.selectLabProfession = key => {
   professionForm.requestSubmit();
 };
 document.querySelectorAll('#quick-chips button').forEach(b=>b.onclick=()=>window.selectLabProfession(b.dataset.prof));
+if(document.getElementById('guess-question')){
 let deck=[],round=0,points=0,locked=false;
 const answers=[...document.querySelectorAll('[data-guess]')];
 function startGame(){
@@ -37,3 +38,4 @@ byId('guess-next').onclick=()=>{if(++round===deck.length)startGame();else showRo
 window.addEventListener('history-ready',startGame);
 if(Object.keys(histories).length)startGame();
 else byId('guess-question').textContent='Для игры загружается история зарплат.';
+}

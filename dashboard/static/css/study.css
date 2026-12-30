@@ -1,0 +1,58 @@
+#study:not([hidden]){display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,4vw,70px);margin:42px 0;padding:32px 0;border-block:1px solid #bcae9a;color:#342724}
+#study h2,#study h3,#study strong{font:normal clamp(30px,3vw,48px)/1.12 Georgia,serif;margin:14px 0;display:block}
+#study h3{font-size:26px}
+#study small{font:600 14px/1.5 Arial;letter-spacing:.08em;color:#81223e}
+#study p,#study button,#study summary{font:17px/1.5 Arial;overflow-wrap:anywhere}
+#study p{margin:10px 0 16px}
+#study button,#study summary{cursor:pointer;color:#75203a;background:transparent;border:0;text-align:left;padding:9px 0}
+#study .study-tags{display:flex;flex-wrap:wrap;gap:7px;max-height:300px;overflow:auto;padding:4px}
+#study .study-tags button{border:1px solid #bfa495;border-radius:26px;padding:8px 14px;max-width:100%}
+#study button[aria-pressed=true]{color:white;background:#80213e}
+#study button[aria-pressed=true]:before{content:'✓ '}
+#study .study-result{border-left:1px solid #bcae9a;padding-left:clamp(16px,3vw,40px);max-height:520px;overflow:auto}
+#study details{border-top:1px solid #cab9a6}
+#study details button{display:block;text-decoration:underline;text-underline-offset:4px}
+#study :focus-visible{outline:2px solid #80213e;outline-offset:1px}
+@media(max-width:780px){#study:not([hidden]){grid-template-columns:minmax(0,1fr)}}
+#study,#weekly-plan{scroll-margin-top:100px}
+#study>*{min-width:0}
+#study .study-result{max-height:none;overflow:visible}
+#study .study-selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
+#study label,#weekly-plan label{display:block;font:600 15px/1.5 Arial,sans-serif}
+#study select,#weekly-plan textarea{display:block;box-sizing:border-box;width:100%;margin-top:6px;min-height:44px;background:#fffaf0;color:#342724;border:1px solid #a48e7a;border-radius:4px;padding:8px;font:16px/1.4 Arial,sans-serif}
+#study button:disabled{opacity:.62;cursor:default}
+#study .study-chart{margin:22px 0}
+#study .study-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin:14px 0;font:16px/1.4 Arial,sans-serif;overflow-wrap:anywhere}
+#study .study-bar b{font-variant-numeric:tabular-nums}
+#study .study-bar div{display:flex;grid-column:1/-1;background:#e4d9c8;height:9px}
+#study .study-bar i{background:#695a50}
+#study .study-bar i+i{background:#922744}
+#study .study-bar:last-of-type i+i{background:#237065}
+#study .study-evidence{margin:14px 0}
+#study .study-plan,#weekly-plan button{font:16px/1.4 Arial,sans-serif;overflow-wrap:anywhere;min-height:44px;padding:9px 14px;border:1px solid #8a4451;cursor:pointer;background:transparent;color:#75203a}
+#study .study-plan{margin:6px 0;max-width:100%}
+#study .study-plan:hover,#weekly-plan button:hover,#weekly-plan .weekly-actions button:first-child{background:#75203a;color:#fff}
+#weekly-link[hidden],#weekly-plan[hidden]{display:none!important}
+#weekly-link{font:600 16px/1.5 Arial,sans-serif;color:#75203a;text-decoration:underline;text-underline-offset:4px}
+#weekly-plan{padding:clamp(16px,3vw,34px);border-bottom:1px solid #bcae9a;background:#f8f2e7;font:17px/1.5 Arial,sans-serif;color:#342724;overflow-wrap:anywhere}
+#weekly-plan h2{font:normal clamp(30px,3vw,44px)/1.12 Georgia,serif;margin:8px 0}
+#weekly-plan p{margin:8px 0 16px}
+#weekly-plan label{margin-top:16px}
+#weekly-plan .weekly-actions{display:flex;flex-wrap:wrap;gap:10px}
+#weekly-plan textarea{resize:vertical;max-width:800px}
+#weekly-plan small{letter-spacing:.08em;color:#81223e;font-weight:bold}
+#weekly-plan .weekly-note{font-size:14px}
+#weekly-plan summary{cursor:pointer;color:#75203a;padding:10px 0}
+#weekly-plan article{padding:16px 0;border-top:1px solid #cab9a6}
+#weekly-plan :focus-visible,#study select:focus-visible,#weekly-link:focus-visible{outline:2px solid #80213e;outline-offset:2px}
+#vacancy-result:not(:empty){border-left:3px solid #80213e;color:#503830;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+#vacancy-result p{margin:6px 0}
+#vac-dossier .study-snippet{white-space:pre-line;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+@media(max-width:900px){
+  #study:not([hidden]){grid-template-columns:minmax(0,1fr)}
+  #study .study-result{border-left:0;border-top:1px solid #bcae9a;padding:24px 0 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  #study .study-bar i{animation:study-fill .25s ease-out;transform-origin:left}
+  @keyframes study-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}

@@ -33,10 +33,15 @@ function readings(values) {
   return grid;
 }
 async function fetchData(url) {
-  const response = await fetch(url);
+  const response = await fetch(url,{signal:AbortSignal.timeout(48000)});
   if (!response.headers.get('content-type')?.includes('application/json')) throw Error('Сервер не ответил. Попробуй позже.');
   const data = await response.json();
-  if (!response.ok || data.error) throw Error(data.error || 'Не удалось получить данные.');
+  if (!response.ok || data.error){
+    const err=Error(data.error || 'Не удалось получить данные.');
+    err.code=data.error_code;
+    err.delay=Number(response.headers.get('Retry-After') || data.retry_after || 3);
+    throw err;
+  }
   return data;
 }
 let histories = {};
@@ -73,7 +78,7 @@ async function loadHistory() {
     window.dispatchEvent(new Event('history-ready'));
   } catch { byId('guess-question').textContent='История зарплат временно недоступна.'; }
 }
-loadHistory();
+if(byId('guess-question'))loadHistory();
 
 function vacancyLink(value) {
   try {
@@ -90,6 +95,11 @@ function vacancyLink(value) {
 }
 function renderVacancies(d) {
   const out = byId('vacancy-result');
+  const sampleTime=Date.parse(d.sample_started_at);
+  const when=Number.isFinite(sampleTime)?' · '+measurementDate(sampleTime):'';
+  const total=Number.isFinite(d.total_found) && d.total_found>=d.vacancies.length?' из '+fmt(d.total_found):'';
+  out.append(el('b','hh.ru · '+d.query+' · обработано '+fmt(d.vacancies.length)+total+when));
+  if(d.reused_pages)out.append(el('p','Продолжили предыдущий поиск. Повторно использовано страниц: '+fmt(d.reused_pages)+'.'));
   renderFolio(d);
   if (d.partial_reason) out.append(el('p','Получена часть выдачи. '+(d.partial_message || 'Повтори поиск позже.')));
   if (d.truncated_by_api) out.append(el('p','Предел выдачи hh.ru — '+fmt(d.result_limit)+' вакансий.'));
@@ -101,16 +111,36 @@ byId('search').onsubmit = async event => {
   const form = event.currentTarget;
   const button = form.querySelector('button');
   if(button.disabled) return;
-  button.disabled = true;
+  if(!form.elements.q.value.trim()){
+    byId('search-status').textContent='Введите название профессии или технологии.';
+    form.elements.q.focus();return;
+  }
+  button.disabled = true;form.setAttribute('aria-busy','true');
   byId('folio-workspace').hidden=true;
   byId('vacancy-result').replaceChildren();
   byId('search-status').textContent = 'Получаем страницы выдачи hh.ru…';
   try {
     const params=new URLSearchParams(new FormData(form));
-    const d=await fetchData('/api/vacancies?'+params);
+    const url='/api/vacancies?'+params;
+    let d;
+    for(let retry=0; ;retry++){
+      try{d=await fetchData(url);break;}
+      catch(err){
+        if(err.code!=='busy' || retry>=5 || !(err.delay>0 && err.delay<=5))throw err;
+        byId('search-status').textContent='Поиск занят. Повторим запрос через '+err.delay+' сек.';
+        await new Promise(resolve=>setTimeout(resolve,err.delay*1000));
+      }
+    }
+    if(!d.vacancies?.length){
+      byId('search-status').textContent='Вакансий не найдено. Попробуйте более общее название или выберите «Вся Россия».';
+      return;
+    }
     d.searchArea=params.get('area');
     renderVacancies(d);
     byId('search-status').textContent = '';
-  } catch (err) { byId('search-status').textContent = err.message; }
-  finally { button.disabled = false; }
+  } catch (err) {
+    byId('search-status').textContent = err.name==='TimeoutError'?'Поиск занял слишком много времени. Повторите запрос.':
+      err instanceof TypeError?'Не удалось получить данные. Проверьте соединение и повторите поиск.':err.message;
+  }
+  finally { button.disabled = false;form.removeAttribute('aria-busy'); }
 };

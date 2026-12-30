@@ -17,3 +17,5 @@ coverage.xml
 /ML/runs/
 /ML/status_runs/
 /data/Initial data/
+
+/ML/raw/

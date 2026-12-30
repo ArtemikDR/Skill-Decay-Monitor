@@ -17,7 +17,7 @@ import pandas as pd #для чтения csv
 import numpy as np #для метрики и чиселок
 from pathlib import Path #путь
 from typing import Any, Dict, List, Optional
-from collections import Counter #считает сколько раз встретился навык
+from collections import Counter, defaultdict #считает сколько раз встретился навык
 
 
 class HHAnalyzer: #класс который собирает статистику из ответа хх
@@ -92,6 +92,67 @@ class HHAnalyzer: #класс который собирает статистик
 
         return list(skills.values()) #берем значения словаря и возвращаем обычный список навыков
 
+    @staticmethod
+    def _salary_details(vac: Dict[str, Any]) -> tuple[str, Optional[float], Optional[tuple[str, bool, str]], bool]:
+        """Подпись, сумма для медианы, группа сопоставимых выплат и признак единственной границы."""
+        salary_obj = vac.get('salary') #зарплаты с границами и валютой
+        salary_obj = salary_obj if isinstance(salary_obj, dict) else {}
+        details = vac.get('salary_range')
+        details = details if isinstance(details, dict) else {}
+        # Границы берём из одного объекта. При разных суммах используем только salary_range.
+        bounds = (details.get('from'), details.get('to'))
+        if bounds != (None, None) and bounds != (salary_obj.get('from'), salary_obj.get('to')):
+            salary_obj = details
+
+        salary_from = None #пока нижняя граница неизвестна
+        salary_to = None #верхняя тоже
+        if salary_obj: #если объект зарплаты непустой
+            salary_from = salary_obj.get('from') #нижняя граница вилки
+            salary_to = salary_obj.get('to') #верхняя граница вилки
+        empty = ('—', None, None, False)
+        for value in (salary_from, salary_to):
+            if value is not None and (type(value) not in (int, float) or not 0 < value < 2**53):
+                return empty
+        if salary_from is None and salary_to is None:
+            return empty
+
+        # Раньше «код валюты, если ключа нет берем RUR». Теперь явно показываем пропуски.
+        currency = details.get('currency', salary_obj.get('currency'))
+        currency = currency.strip().upper() if isinstance(currency, str) else ''
+        if currency == 'RUB':
+            currency = 'RUR'
+        if not re.fullmatch('[A-Z]{3}', currency):
+            currency = ''
+        gross = details.get('gross', salary_obj.get('gross'))
+        tax = 'до вычета налогов' if gross is True else 'на руки' if gross is False else 'налоги не уточнены'
+
+        # mode задаёт единицу суммы, frequency сообщает только частоту перечисления денег.
+        mode = details.get('mode', salary_obj.get('mode', vac.get('salary_mode')))
+        if isinstance(mode, dict):
+            mode = mode.get('id')
+        mode = mode.strip().upper() if isinstance(mode, str) else ''
+        periods = {'MONTH': 'за месяц', 'HOUR': 'за час', 'SHIFT': 'за смену',
+                   'FLY_IN_FLY_OUT': 'за вахту', 'SERVICE': 'за услугу'}
+        group = (currency, gross, mode) if currency and type(gross) is bool and mode in periods else None
+
+        if salary_from is not None and salary_to is not None: #если обе границы есть
+            if salary_from > salary_to:
+                return empty
+            amount = (salary_from + salary_to) / 2 #середина вилки
+            #делаем текст диапазона, int убирает дробь а :, разделяет разряды
+            # Дробные ставки сохраняем, форматируем как целые только суммы без копеек.
+            low = int(salary_from) if int(salary_from) == salary_from else salary_from
+            high = int(salary_to) if int(salary_to) == salary_to else salary_to
+            salary_display = f"{low:,} – {high:,}"
+        elif salary_from is not None:
+            amount = salary_from
+            salary_display = f"от {salary_from:,}" #подпись от такой-то суммы
+        else:
+            amount = salary_to
+            salary_display = f"до {salary_to:,}" #подпись до такой-то суммы
+        salary_display += f" {currency or 'валюта не указана'} · {periods.get(mode, 'период не указан')} · {tax}"
+        return salary_display, amount, group, salary_from is None or salary_to is None
+
     def analyze_profession_with_verdict(self, vacancies_data: Dict[str, Any], query: str) -> Dict[str, Any]: #основной метод, на вход ответ хх и запрос, обратно вся статистика словарем
         """
         Анализирует JSON-ответ от API hh.ru и выдаёт вердикт о перспективности.
@@ -111,7 +172,9 @@ class HHAnalyzer: #класс который собирает статистик
         if not items: #если список пустой
             return {"error": f"По запросу '{query}' ничего не найдено"} #отдаем сообщение что по запросу ничего нет
 
-        salaries = [] #числа зарплат чтобы потом посчитать медиану
+        amounts = defaultdict(list) #числа зарплат чтобы потом посчитать медиану
+        one_sided_counts = Counter()
+        salary_missing_count = salary_incomplete_count = 0
         all_skills = [] #общий список навыков со всех вакансий
         processed_vacancies = [] #сюда соберем готовые строки для таблицы на сайте
         experience_counts = {} #словарь категория опыта: количество вакансий
@@ -124,26 +187,14 @@ class HHAnalyzer: #класс который собирает статистик
 
             city = (vac.get('area') or {}).get('name', 'Не указан') #город или регион
 
-            salary_obj = vac.get('salary') #зарплаты с границами и валютой
-            salary_from = None #пока нижняя граница неизвестна
-            salary_to = None #верхняя тоже
-            salary_display = '—'
-
-            if salary_obj: #если объект зарплаты непустой
-                salary_from = salary_obj.get('from') #нижняя граница вилки
-                salary_to = salary_obj.get('to') #верхняя граница вилки
-                currency = salary_obj.get('currency', 'RUR') #код валюты, если ключа нет берем RUR
-
-                if salary_from and salary_to: #если обе границы есть
-                    median = (salary_from + salary_to) / 2 #середина вилки
-                    salaries.append(median) #кладем это число в список зарплат
-                    salary_display = f"{int(salary_from):,} – {int(salary_to):,} {currency}" #делаем текст диапазона, int убирает дробь а :, разделяет разряды
-                elif salary_from:
-                    salaries.append(salary_from)
-                    salary_display = f"от {int(salary_from):,} {currency}" #подпись от такой-то суммы
-                elif salary_to:
-                    salaries.append(salary_to)
-                    salary_display = f"до {int(salary_to):,} {currency}" #подпись до такой-то суммы
+            salary_display, amount, group, one_sided = self._salary_details(vac)
+            if amount is None:
+                salary_missing_count += 1
+            elif group is None:
+                salary_incomplete_count += 1
+            else:
+                amounts[group].append(amount) #кладем это число в список зарплат
+                one_sided_counts[group] += int(one_sided)
 
             experience = (vac.get('experience') or {}).get('name', 'Не указан') #достаем название опыта
             experience_counts[experience] = experience_counts.get(experience, 0) + 1 #берем счетчик этой категории
@@ -171,13 +222,26 @@ class HHAnalyzer: #класс который собирает статистик
             })
 
         median_salary = None #цикл по вакансиям закончился, медиана пока неизвестна
-        if salaries:
+        salary_groups = []
+        for (currency, gross, mode), salaries in sorted(amounts.items(), key=lambda pair: (-len(pair[1]), pair[0])):
             salaries.sort() #сортируем числа от меньшего к большему
             mid = len(salaries) // 2 #позиция середины
             if len(salaries) % 2 == 0:
-                median_salary = (salaries[mid - 1] + salaries[mid]) / 2 #среднее двух центральных зарплат, индексы списка начинаются с 0
+                group_median = (salaries[mid - 1] + salaries[mid]) / 2 #среднее двух центральных зарплат, индексы списка начинаются с 0
             else: #
-                median_salary = salaries[mid] #берем одну центральную зарплату
+                group_median = salaries[mid] #берем одну центральную зарплату
+
+            salary_groups.append({
+                'currency': currency, 'gross': gross, 'mode': mode,
+                'count': len(salaries), 'median': group_median,
+                'one_sided_count': one_sided_counts[currency, gross, mode]
+            })
+
+        # Старый виджет подписывает результат в рублях без уточнений о составе выборки.
+        if len(salary_groups) == 1 and not salary_incomplete_count:
+            only = salary_groups[0]
+            if only['currency'] == 'RUR' and only['mode'] == 'MONTH':
+                median_salary = only['median']
 
         skills_counter = Counter(all_skills) #считаем сколько раз каждый навык попал в общий список
         top_skills_raw = skills_counter.most_common(10) #берем до 10 самых частых, получим пары навык и количество
@@ -213,6 +277,9 @@ class HHAnalyzer: #класс который собирает статистик
             "query": query,
             "total_found": total_found,
             "median_salary": int(median_salary) if median_salary else None,
+            "salary_groups": salary_groups,
+            "salary_missing_count": salary_missing_count,
+            "salary_incomplete_count": salary_incomplete_count,
             "avg_decay_index": round(avg_decay, 3) if avg_decay is not None else None,
             "processed_count": len(items),
             "vacancies_with_skills": vacancies_with_skills,

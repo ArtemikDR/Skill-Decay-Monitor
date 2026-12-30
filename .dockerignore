@@ -20,3 +20,6 @@
 !ML/
 !ML/data/
 !ML/data/sdm_indices_2027.csv
+!ML/data/status_2027_v25.csv
+!ML/data/forecast_2027_v31.csv
+!ML/data/validation_2026_v31.csv

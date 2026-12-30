@@ -11,15 +11,23 @@ import os
 from waitress import serve
 
 from dashboard.app import app
+from dashboard.services.weekly_reports import start_scheduler
 
 
 if __name__ == "__main__":
     host = os.getenv("HOST", "127.0.0.1")
-    if host not in {"127.0.0.1", "localhost"}:
-        required = ("SDM_SESSION_SECRET", "SDM_DEVELOPER_PASSWORD_SALT", "SDM_DEVELOPER_PASSWORD_HASH")
-        missing = [name for name in required if not os.getenv(name)]
-        if missing:
-            raise RuntimeError("Перед публичным запуском задайте секреты: " + ", ".join(missing))
-        if os.getenv("SDM_HTTPS") != "1":
-            raise RuntimeError("Для публичного запуска за HTTPS задайте SDM_HTTPS=1.")
-    serve(app, host=host, port=int(os.getenv("PORT", "8000")))
+    from dashboard.public import assets_ready, validate_hosted
+    validate_hosted(app, host)
+    if not assets_ready():
+        raise RuntimeError("Отсутствует актуальный прогноз, словарь или файл интерфейса.")
+    if not app.config["SDM_PUBLIC"]:
+        start_scheduler()
+    else:
+        app.logger.setLevel("INFO")
+    proxy = os.getenv("SDM_TRUSTED_PROXY", "").strip()
+    if proxy == "*":
+        raise RuntimeError("Укажите конкретный адрес доверенного прокси.")
+    options = dict(trusted_proxy=proxy, trusted_proxy_count=1,
+                   trusted_proxy_headers={"x-forwarded-for","x-forwarded-proto"}) if proxy else {}
+    serve(app, host=host, port=int(os.getenv("PORT","8000")), threads=8, connection_limit=128,
+          channel_timeout=75, max_request_header_size=16384, max_request_body_size=65536, **options)

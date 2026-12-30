@@ -5,7 +5,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src src
 COPY dashboard dashboard
 COPY data data
-COPY ML/data/sdm_indices_2027.csv ML/data/sdm_indices_2027.csv
+COPY ML/data/sdm_indices_2027.csv ML/data/status_2027_v25.csv ML/data/forecast_2027_v31.csv ML/data/validation_2026_v31.csv ML/data/
 COPY serve.py .
 COPY scripts/developer_account.py scripts/developer_account.py
 ENV HOST=0.0.0.0 PORT=10000

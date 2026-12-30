@@ -1,0 +1,55 @@
+/* Вход и выбор навыков для письма */
+#account-open { cursor:pointer; background:transparent; color:var(--burgundy-pill); border-color:#ae9589 }
+#account-dialog {
+  box-sizing:border-box; width:min(440px,calc(100vw - 32px)); max-height:88dvh;
+  margin:auto; padding:clamp(22px,4vw,36px); border:1px solid var(--line-frame);
+  border-radius:18px; color:var(--ink); background:var(--bg-card);
+  font:16px/1.45 Arimo,Arial,sans-serif; overflow-wrap:anywhere;
+}
+#account-dialog::backdrop { background:rgba(38,25,26,.42) }
+#account-dialog h2 { font:400 34px/1.1 Tinos,Georgia,serif; margin:0 40px 18px 0 }
+#account-dialog h3 { font:400 25px/1.2 Tinos,Georgia,serif; margin:22px 0 8px }
+#account-close { position:absolute; top:14px; right:14px; font-size:26px; padding:0; width:42px; height:42px; border:0; background:none; color:var(--ink) }
+#account-dialog form { display:grid; gap:14px; margin:16px 0 }
+#account-dialog label,#report-tools label { display:grid; gap:5px; font:14px/1.35 Arimo,Arial,sans-serif; color:#684637; min-width:0 }
+#account-dialog input,#report-tools select {
+  box-sizing:border-box; width:100%; min-width:0; background:#fffaf4; color:var(--ink); font:16px/1.35 Arimo,Arial,sans-serif;
+  border:1px solid #aa9284; border-radius:9px; padding:10px 12px; min-height:44px;
+}
+#account-dialog button,#report-tools button { cursor:pointer; font:15px/1.25 Arimo,Arial,sans-serif; min-height:42px; justify-content:center; height:auto }
+#account-dialog button[hidden],#account-dialog form[hidden] { display:none }
+#account-dialog .btn-outline,#report-tools .btn-outline { background:transparent; color:var(--burgundy-pill); border-color:#ae9589 }
+#account-dialog small,#report-tools .report-info { display:block; font-size:14px; color:#624c42; margin:8px 0 }
+#account-body > button:last-child { margin-top:10px }
+#account-dialog :focus-visible,#report-tools :focus-visible,#account-open:focus-visible { outline:2px solid #812540; outline-offset:3px }
+#account-status:not(:empty),#report-status:not(:empty) { margin-top:12px; color:#812540 }
+#report-tools { padding-bottom:20px; margin:0 0 24px; border-bottom:1px solid #cbbcad; font:16px/1.5 Arimo,Arial,sans-serif; overflow-wrap:anywhere }
+.report-row { display:flex; align-items:center; gap:12px; justify-content:space-between; padding:8px 0 }
+.report-row button { flex-shrink:0 }
+#report-tools .report-row { justify-content:flex-start; flex-wrap:wrap; align-items:end }
+#report-tools .report-info { display:flex; gap:6px 16px; flex-wrap:wrap; align-items:center }
+#report-tools label { flex:1 1 235px; max-width:380px }
+#vacancy-result:not(:empty){border-left:3px solid #80213e;color:#503830;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+#vacancy-result p{margin:6px 0}
+#vac-dossier .study-snippet{white-space:pre-line;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+@media(max-width:510px){
+  header .nav-actions { gap:6px; margin-left:6px }
+  #account-open { padding:6px 12px; min-height:40px }
+  #report-tools label,#report-tools .btn-pill { max-width:none; width:100% }
+}
+@media(max-width:390px){
+  #nav-market-btn { display:none }
+}
+
+.forecast-reading { max-width:68ch; margin:4px 0 20px; font-size:16px; line-height:1.5; overflow-wrap:anywhere }
+.forecast-reading p+p { margin-top:8px }
+.forecast-reading b { color:#79243b }
+#di-title { overflow-wrap:anywhere }
+
+.technology-outlook { margin-block:24px; font-size:16px; line-height:1.5; overflow-wrap:anywhere }
+.technology-outlook h3 { margin-bottom:12px; font:400 clamp(23px,3vw,32px)/1.1 Tinos,Georgia,serif }
+.outlook-row { display:grid; grid-template-columns: minmax(155px,24%) 1fr; gap:0 12px; border-top:1px solid #c3b7a4; padding-block:8px }
+.outlook-row b { color:#79243b }
+.technology-outlook p { margin:8px 0; color:#5f493e; font-size:15px; max-width:76ch }
+.technology-outlook summary { cursor:pointer; padding:8px 0; color:#782342 }
+@media(max-width:600px){ .outlook-row {grid-template-columns:1fr} }

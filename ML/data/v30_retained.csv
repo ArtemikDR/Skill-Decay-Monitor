@@ -1,0 +1,697 @@
+source_year,category,skill,loyal,answered
+2022,Languages,JavaScript,28544,70975
+2022,Languages,TypeScript,18183,70975
+2022,Languages,C#,12603,70975
+2022,Languages,C++,7754,70975
+2022,Languages,Python,22999,70975
+2022,Languages,HTML/CSS,24304,70975
+2022,Databases,Microsoft SQL Server,8987,60121
+2022,Web,Angular.js,1032,53544
+2022,Languages,SQL,22568,70975
+2022,Web,ASP.NET Core,7260,53544
+2022,Web,ASP.NET,3063,53544
+2022,Languages,Swift,2194,70975
+2022,Databases,Firebase Realtime Database,2707,60121
+2022,Databases,Elasticsearch,4155,60121
+2022,Databases,Cloud Firestore,2564,60121
+2022,Web,jQuery,5305,53544
+2022,Web,Node.js,17334,53544
+2022,Web,Angular,5822,53544
+2022,Platforms,Microsoft Azure,8678,49924
+2022,Platforms,Firebase,6176,49924
+2022,Languages,Lua,1225,70975
+2022,Languages,PHP,6170,70975
+2022,Databases,MongoDB,10425,60121
+2022,Web,Next.js,5113,53544
+2022,Web,Vue,6492,53544
+2022,Web,React,15873,53544
+2022,Web,Svelte,1882,53544
+2022,Languages,C,5433,70975
+2022,Languages,Java,10817,70975
+2022,Databases,MySQL,14594,60121
+2022,Platforms,Heroku,4435,49924
+2022,Platforms,Google Cloud,7932,49924
+2022,Platforms,Amazon Web Services (AWS),17204,49924
+2022,Languages,Delphi,1514,70975
+2022,Platforms,DigitalOcean,4582,49924
+2022,Languages,PowerShell,3753,70975
+2022,Languages,Bash/Shell,11957,70975
+2022,Languages,Rust,5746,70975
+2022,Databases,Redis,9570,60121
+2022,Databases,CouchDB,257,60121
+2022,Databases,PostgreSQL,19129,60121
+2022,Databases,Couchbase,398,60121
+2022,Web,Express,7427,53544
+2022,Languages,Erlang,347,70975
+2022,Languages,Ruby,2149,70975
+2022,Languages,Elixir,1153,70975
+2022,Databases,DynamoDB,2697,60121
+2022,Web,Phoenix,972,53544
+2022,Web,Ruby on Rails,1761,53544
+2022,Languages,Scala,924,70975
+2022,Languages,R,1376,70975
+2022,Databases,Neo4j,628,60121
+2022,Web,Django,4249,53544
+2022,Web,Flask,3870,53544
+2022,Databases,SQLite,11206,60121
+2022,Web,Laravel,2810,53544
+2022,Platforms,VMware,1846,49924
+2022,Databases,Cassandra,663,60121
+2022,Databases,MariaDB,5958,60121
+2022,Web,FastAPI,2228,53544
+2022,Platforms,OVH,928,49924
+2022,Languages,VBA,683,70975
+2022,Languages,Kotlin,4118,70975
+2022,Languages,Go,5116,70975
+2022,Languages,Dart,2889,70975
+2022,Web,Gatsby,672,53544
+2022,Languages,Groovy,725,70975
+2022,Languages,MATLAB,558,70975
+2022,Web,Nuxt.js,1340,53544
+2022,Platforms,Linode,1126,49924
+2022,Languages,Perl,575,70975
+2022,Platforms,Managed Hosting,1598,49924
+2022,Databases,Oracle,2471,60121
+2022,Languages,Haskell,890,70975
+2022,Languages,Julia,786,70975
+2022,Platforms,Oracle Cloud Infrastructure,565,49924
+2022,Platforms,IBM Cloud or Watson,313,49924
+2022,Languages,LISP,533,70975
+2022,Languages,Assembly,1396,70975
+2022,Platforms,OpenStack,464,49924
+2022,Databases,IBM DB2,317,60121
+2022,Web,Drupal,403,53544
+2022,Web,Symfony,984,53544
+2022,Languages,F#,445,70975
+2022,Web,Blazor,1528,53544
+2022,Languages,Clojure,805,70975
+2022,Web,Fastify,628,53544
+2022,Languages,APL,285,70975
+2022,Languages,Crystal,156,70975
+2022,Languages,Fortran,171,70975
+2022,Languages,Objective-C,398,70975
+2022,Web,Deno,669,53544
+2022,Platforms,Colocation,356,49924
+2022,Languages,SAS,154,70975
+2022,Languages,OCaml,198,70975
+2022,Languages,Solidity,640,70975
+2022,Web,Play Framework,179,53544
+2022,Languages,COBOL,93,70975
+2023,Languages,JavaScript,32216,87140
+2023,Languages,Python,28278,87140
+2023,Languages,HTML/CSS,28721,87140
+2023,Databases,Supabase,1319,73435
+2023,Web,Next.js,7896,66938
+2023,Web,Vue,6804,66938
+2023,Web,Remix,520,66938
+2023,Web,React,18534,66938
+2023,Platforms,Netlify,3284,63628
+2023,Platforms,Amazon Web Services (AWS),21050,63628
+2023,Platforms,Vercel,5141,63628
+2023,Languages,Bash/Shell (all shells),17120,87140
+2023,Languages,Go,7239,87140
+2023,Platforms,OpenStack,456,63628
+2023,Platforms,Google Cloud,9147,63628
+2023,Platforms,VMware,2055,63628
+2023,Platforms,Vultr,689,63628
+2023,Languages,TypeScript,24409,87140
+2023,Languages,SQL,27389,87140
+2023,Languages,Ruby,2601,87140
+2023,Languages,PHP,6808,87140
+2023,Databases,PostgreSQL,24896,73435
+2023,Databases,Redis,10935,73435
+2023,Web,Node.js,19793,66938
+2023,Web,WordPress,3123,66938
+2023,Web,Ruby on Rails,2087,66938
+2023,Platforms,Heroku,1836,63628
+2023,Platforms,Cloudflare,7015,63628
+2023,Databases,BigQuery,1745,73435
+2023,Databases,Elasticsearch,5129,73435
+2023,Databases,MongoDB,10797,73435
+2023,Web,NestJS,2216,66938
+2023,Web,Gatsby,480,66938
+2023,Web,Express,7511,66938
+2023,Platforms,Firebase,5860,63628
+2023,Databases,Cloud Firestore,2573,73435
+2023,Web,Angular,6363,66938
+2023,Languages,OCaml,331,87140
+2023,Languages,Ada,277,87140
+2023,Languages,Zig,520,87140
+2023,Languages,Scala,1266,87140
+2023,Languages,Elixir,1483,87140
+2023,Languages,Raku,102,87140
+2023,Languages,Java,11803,87140
+2023,Languages,Clojure,757,87140
+2023,Languages,Lisp,732,87140
+2023,Languages,Swift,2501,87140
+2023,Databases,Microsoft SQL Server,10662,73435
+2023,Databases,MariaDB,7173,73435
+2023,Databases,SQLite,13960,73435
+2023,Databases,MySQL,15987,73435
+2023,Web,jQuery,5192,66938
+2023,Web,Phoenix,1205,66938
+2023,Web,Solid.js,702,66938
+2023,Web,AngularJS,995,66938
+2023,Web,Svelte,3541,66938
+2023,Platforms,Digital Ocean,4932,63628
+2023,Languages,Rust,9674,87140
+2023,Databases,Dynamodb,3395,73435
+2023,Platforms,Fly.io,1058,63628
+2023,Languages,C#,15209,87140
+2023,Languages,PowerShell,5156,87140
+2023,Web,ASP.NET CORE,8433,66938
+2023,Platforms,Microsoft Azure,10851,63628
+2023,Languages,C++,9772,87140
+2023,Web,Flask,3962,66938
+2023,Languages,Kotlin,4822,87140
+2023,Databases,Cosmos DB,1370,73435
+2023,Languages,Solidity,542,87140
+2023,Web,Nuxt.js,1518,66938
+2023,Web,Elm,308,66938
+2023,Platforms,Render,649,63628
+2023,Languages,C,7334,87140
+2023,Languages,Perl,746,87140
+2023,Web,Fastify,852,66938
+2023,Languages,Haskell,955,87140
+2023,Languages,Dart,3088,87140
+2023,Databases,Cassandra,713,73435
+2023,Databases,H2,1163,73435
+2023,Databases,Oracle,2705,73435
+2023,Web,Spring Boot,5106,66938
+2023,Languages,Assembly,1875,87140
+2023,Databases,Datomic,172,73435
+2023,Platforms,Hetzner,2151,63628
+2023,Web,Laravel,2863,66938
+2023,Languages,Delphi,1777,87140
+2023,Web,FastAPI,3434,66938
+2023,Databases,InfluxDB,971,73435
+2023,Web,Symfony,1194,66938
+2023,Languages,R,1443,87140
+2023,Web,Django,4161,66938
+2023,Languages,Lua,2560,87140
+2023,Web,Deno,1083,66938
+2023,Languages,MATLAB,612,87140
+2023,Web,ASP.NET,3514,66938
+2023,Web,Blazor,2136,66938
+2023,Platforms,OpenShift,825,63628
+2023,Databases,Firebase Realtime Database,2258,73435
+2023,Languages,Visual Basic (.Net),830,87140
+2023,Languages,VBA,740,87140
+2023,Databases,Microsoft Access,693,73435
+2023,Languages,Julia,634,87140
+2023,Platforms,OVH,1197,63628
+2023,Web,CodeIgniter,316,66938
+2023,Languages,F#,487,87140
+2023,Web,Drupal,345,66938
+2023,Platforms,Managed Hosting,1314,63628
+2023,Languages,Groovy,892,87140
+2023,Databases,Firebird,620,73435
+2023,Languages,APL,101,87140
+2023,Languages,Objective-C,456,87140
+2023,Web,Qwik,259,66938
+2023,Databases,IBM DB2,347,73435
+2023,Platforms,Oracle Cloud Infrastructure (OCI),997,63628
+2023,Languages,GDScript,941,87140
+2023,Databases,Solr,451,73435
+2023,Platforms,"Linode, now Akamai",1377,63628
+2023,Databases,Cockroachdb,399,73435
+2023,Databases,Snowflake,926,73435
+2023,Languages,Crystal,187,87140
+2023,Databases,Couch DB,280,73435
+2023,Databases,RavenDB,103,73435
+2023,Platforms,Colocation,281,63628
+2023,Databases,Neo4J,659,73435
+2023,Databases,Clickhouse,470,73435
+2023,Languages,Fortran,203,87140
+2023,Languages,Prolog,186,87140
+2023,Languages,Cobol,117,87140
+2023,Languages,Erlang,479,87140
+2023,Platforms,Scaleway,333,63628
+2023,Platforms,IBM Cloud Or Watson,258,63628
+2023,Web,Play Framework,184,66938
+2023,Languages,Apex,278,87140
+2023,Languages,SAS,160,87140
+2023,Web,Lit,273,66938
+2023,Databases,DuckDB,308,73435
+2023,Languages,Nim,178,87140
+2023,Languages,Flow,53,87140
+2023,Databases,TiDB,101,73435
+2023,Databases,Couchbase,222,73435
+2024,Languages,Bash/Shell (all shells),12776,59745
+2024,Languages,JavaScript,21869,59745
+2024,Languages,TypeScript,16079,59745
+2024,Languages,Go,5485,59745
+2024,Languages,Python,20774,59745
+2024,Languages,Java,8687,59745
+2024,Languages,HTML/CSS,19851,59745
+2024,Databases,Dynamodb,2055,50254
+2024,Databases,PostgreSQL,19012,50254
+2024,Databases,MongoDB,7211,50254
+2024,Web,Next.js,5165,45161
+2024,Web,Node.js,12698,45161
+2024,Web,React,11915,45161
+2024,Web,Express,4577,45161
+2024,Platforms,Heroku,979,42366
+2024,Platforms,Netlify,1599,42366
+2024,Platforms,Amazon Web Services (AWS),14048,42366
+2024,Languages,C#,10458,59745
+2024,Databases,Firebase Realtime Database,1392,50254
+2024,Web,ASP.NET CORE,5891,45161
+2024,Platforms,Google Cloud,6452,42366
+2024,Languages,C,5774,59745
+2024,Languages,C++,7339,59745
+2024,Languages,PowerShell,3603,59745
+2024,Languages,SQL,20692,59745
+2024,Languages,PHP,4793,59745
+2024,Databases,MySQL,11082,50254
+2024,Databases,SQLite,10886,50254
+2024,Web,jQuery,3702,45161
+2024,Web,WordPress,1972,45161
+2024,Platforms,Fly.io,733,42366
+2024,Languages,Rust,6215,59745
+2024,Languages,Lua,1960,59745
+2024,Languages,Swift,1792,59745
+2024,Databases,Cloud Firestore,1482,50254
+2024,Platforms,Cloudflare,4757,42366
+2024,Languages,R,1073,59745
+2024,Databases,Supabase,1254,50254
+2024,Platforms,Firebase,3533,42366
+2024,Platforms,Vercel,3264,42366
+2024,Databases,Redis,7007,50254
+2024,Platforms,Digital Ocean,3060,42366
+2024,Languages,Ruby,1576,59745
+2024,Databases,Elasticsearch,3256,50254
+2024,Web,Ruby on Rails,1270,45161
+2024,Languages,Visual Basic (.Net),618,59745
+2024,Languages,Delphi,450,59745
+2024,Languages,VBA,559,59745
+2024,Databases,Microsoft SQL Server,7230,50254
+2024,Databases,Microsoft Access,511,50254
+2024,Web,ASP.NET,2608,45161
+2024,Platforms,VMware,1191,42366
+2024,Platforms,Hetzner,1716,42366
+2024,Databases,MariaDB,5020,50254
+2024,Web,CodeIgniter,244,45161
+2024,Databases,Oracle,1985,50254
+2024,Web,Blazor,1456,45161
+2024,Platforms,Microsoft Azure,7693,42366
+2024,Web,Django,2960,45161
+2024,Languages,F#,272,59745
+2024,Languages,Clojure,504,59745
+2024,Databases,Snowflake,699,50254
+2024,Languages,Scala,788,59745
+2024,Databases,Presto,178,50254
+2024,Web,AngularJS,761,45161
+2024,Languages,Perl,486,59745
+2024,Web,Angular,4434,45161
+2024,Web,Flask,2880,45161
+2024,Databases,DuckDB,491,50254
+2024,Databases,Databricks SQL,493,50254
+2024,Platforms,Databricks,504,42366
+2024,Web,NestJS,1722,45161
+2024,Databases,Cassandra,461,50254
+2024,Web,FastAPI,3116,45161
+2024,Languages,MATLAB,516,59745
+2024,Platforms,Oracle Cloud Infrastructure (OCI),750,42366
+2024,Platforms,PythonAnywhere,371,42366
+2024,Languages,OCaml,243,59745
+2024,Databases,H2,850,50254
+2024,Web,Spring Boot,3843,45161
+2024,Databases,Neo4J,463,50254
+2024,Web,Vue,4505,45161
+2024,Platforms,Render,655,42366
+2024,Web,Fastify,600,45161
+2024,Languages,Assembly,1409,59745
+2024,Databases,Cosmos DB,876,50254
+2024,Languages,Julia,422,59745
+2024,Languages,Fortran,189,59745
+2024,Languages,Dart,1978,59745
+2024,Databases,BigQuery,1286,50254
+2024,Languages,Crystal,120,59745
+2024,Databases,Firebird,223,50254
+2024,Databases,Clickhouse,520,50254
+2024,Web,Solid.js,395,45161
+2024,Platforms,Supabase,1109,42366
+2024,Languages,Kotlin,3449,59745
+2024,Web,Laravel,2162,45161
+2024,Platforms,Managed Hosting,868,42366
+2024,Platforms,OpenShift,583,42366
+2024,Languages,Prolog,114,59745
+2024,Languages,Lisp,509,59745
+2024,Web,Htmx,1160,45161
+2024,Languages,Haskell,634,59745
+2024,Languages,Erlang,301,59745
+2024,Languages,Groovy,611,59745
+2024,Languages,Ada,218,59745
+2024,Languages,Zig,492,59745
+2024,Languages,Elixir,955,59745
+2024,Databases,InfluxDB,601,50254
+2024,Web,Phoenix,778,45161
+2024,Web,Deno,533,45161
+2024,Web,Remix,429,45161
+2024,Web,Svelte,2290,45161
+2024,Languages,GDScript,914,59745
+2024,Web,Symfony,836,45161
+2024,Web,Play Framework,153,45161
+2024,Platforms,OVH,770,42366
+2024,Databases,IBM DB2,246,50254
+2024,Web,Drupal,262,45161
+2024,Languages,MicroPython,458,59745
+2024,Web,Elm,162,45161
+2024,Web,Nuxt.js,1056,45161
+2024,Web,Gatsby,187,45161
+2024,Languages,Objective-C,337,59745
+2024,Web,Strapi,354,45161
+2024,Platforms,IBM Cloud Or Watson,204,42366
+2024,Web,Yii 2,155,45161
+2024,Web,Astro,1055,45161
+2024,Platforms,Vultr,408,42366
+2024,Platforms,Alibaba Cloud,224,42366
+2024,Platforms,Colocation,192,42366
+2024,Databases,Solr,320,50254
+2024,Databases,RavenDB,66,50254
+2024,Databases,EventStoreDB,89,50254
+2024,Databases,Couch DB,168,50254
+2024,Databases,Cockroachdb,233,50254
+2024,Databases,Couchbase,113,50254
+2024,Languages,Cobol,108,59745
+2024,Platforms,"Linode, now Akamai",786,42366
+2024,Platforms,Scaleway,220,42366
+2024,Languages,Nim,106,59745
+2024,Languages,Apex,215,59745
+2024,Platforms,OpenStack,351,42366
+2024,Languages,Solidity,332,59745
+2024,Languages,Zephyr,100,59745
+2024,Databases,TiDB,62,50254
+2024,Databases,Datomic,130,50254
+2025,Languages,Bash/Shell (all shells),8180,31671
+2025,Languages,SQL,10504,31671
+2025,Languages,Dart,887,31671
+2025,Databases,PostgreSQL,9509,25550
+2025,Databases,Cloud Firestore,599,25550
+2025,Platforms,Google Cloud,2775,24258
+2025,Platforms,Firebase,1450,24258
+2025,Platforms,Cloudflare,2828,24258
+2025,Platforms,Amazon Web Services (AWS),5509,24258
+2025,Platforms,Gradle,1483,24258
+2025,Languages,Java,3912,31671
+2025,Databases,Dynamodb,1012,25550
+2025,Databases,MongoDB,2865,25550
+2025,Web,Spring Boot,1866,22992
+2025,Platforms,Maven (build tool),1753,24258
+2025,Platforms,Terraform,2253,24258
+2025,Platforms,Kubernetes,4057,24258
+2025,Platforms,Homebrew,3551,24258
+2025,Platforms,Datadog,950,24258
+2025,Platforms,Docker,11069,24258
+2025,Languages,JavaScript,9822,31671
+2025,Languages,TypeScript,8043,31671
+2025,Languages,HTML/CSS,10270,31671
+2025,Databases,MySQL,4576,25550
+2025,Web,Next.js,2244,22992
+2025,Web,React,5515,22992
+2025,Web,Node.js,6022,22992
+2025,Platforms,npm,6260,24258
+2025,Platforms,pnpm,1776,24258
+2025,Languages,Kotlin,1744,31671
+2025,Languages,Lua,1367,31671
+2025,Languages,C#,4935,31671
+2025,Languages,C,3143,31671
+2025,Languages,Visual Basic (.Net),345,31671
+2025,Languages,C++,3489,31671
+2025,Languages,PowerShell,2613,31671
+2025,Languages,Python,10385,31671
+2025,Languages,Delphi,367,31671
+2025,Languages,VBA,327,31671
+2025,Databases,Redis,4020,25550
+2025,Databases,Microsoft SQL Server,3528,25550
+2025,Databases,Oracle,884,25550
+2025,Databases,SQLite,5775,25550
+2025,Databases,Elasticsearch,1714,25550
+2025,Web,jQuery,1741,22992
+2025,Web,ASP.NET,1145,22992
+2025,Web,Angular,1927,22992
+2025,Web,ASP.NET Core,2859,22992
+2025,Web,Flask,1418,22992
+2025,Platforms,MSBuild,1268,24258
+2025,Platforms,APT,2657,24258
+2025,Platforms,Make,2703,24258
+2025,Platforms,NuGet,2493,24258
+2025,Platforms,Pip,4507,24258
+2025,Languages,Scala,333,31671
+2025,Platforms,Microsoft Azure,3198,24258
+2025,Platforms,Webpack,1158,24258
+2025,Web,Django,1381,22992
+2025,Databases,Cassandra,243,25550
+2025,Databases,Snowflake,428,25550
+2025,Databases,Databricks SQL,362,25550
+2025,Databases,MariaDB,2685,25550
+2025,Databases,DuckDB,507,25550
+2025,Databases,Amazon Redshift,193,25550
+2025,Web,FastAPI,1946,22992
+2025,Platforms,Splunk,386,24258
+2025,Databases,H2,454,25550
+2025,Languages,Prolog,111,31671
+2025,Languages,Ruby,907,31671
+2025,Languages,Mojo,72,31671
+2025,Languages,Erlang,233,31671
+2025,Languages,F#,200,31671
+2025,Languages,Fortran,131,31671
+2025,Languages,Perl,395,31671
+2025,Languages,Lisp,437,31671
+2025,Languages,OCaml,189,31671
+2025,Languages,Groovy,399,31671
+2025,Languages,Ada,178,31671
+2025,Languages,Zig,437,31671
+2025,Languages,MATLAB,295,31671
+2025,Languages,Go,2946,31671
+2025,Languages,GDScript,605,31671
+2025,Languages,Assembly,1018,31671
+2025,Languages,Elixir,558,31671
+2025,Languages,PHP,2330,31671
+2025,Languages,R,621,31671
+2025,Languages,Swift,892,31671
+2025,Languages,Rust,3423,31671
+2025,Languages,MicroPython,321,31671
+2025,Languages,COBOL,87,31671
+2025,Databases,Clickhouse,302,25550
+2025,Databases,BigQuery,664,25550
+2025,Databases,Cosmos DB,453,25550
+2025,Databases,Neo4J,289,25550
+2025,Databases,Cockroachdb,97,25550
+2025,Databases,Valkey,409,25550
+2025,Databases,InfluxDB,367,25550
+2025,Databases,Pocketbase,129,25550
+2025,Web,Deno,500,22992
+2025,Web,Blazor,855,22992
+2025,Web,Express,2140,22992
+2025,Web,Astro,658,22992
+2025,Web,Svelte,1071,22992
+2025,Web,Vue,2120,22992
+2025,Web,Symfony,475,22992
+2025,Web,WordPress,979,22992
+2025,Web,Drupal,177,22992
+2025,Web,Ruby on Rails,725,22992
+2025,Web,AngularJS,376,22992
+2025,Web,Axum,513,22992
+2025,Platforms,Vite,3799,24258
+2025,Platforms,Bun,750,24258
+2025,Platforms,Prometheus,1577,24258
+2025,Platforms,Digital Ocean,1231,24258
+2025,Platforms,Railway,169,24258
+2025,Platforms,Poetry,785,24258
+2025,Platforms,Podman,1568,24258
+2025,Platforms,Supabase,671,24258
+2025,Platforms,Yandex Cloud,80,24258
+2025,Platforms,Chocolatey,949,24258
+2025,Platforms,Vercel,1157,24258
+2025,Platforms,Ninja,647,24258
+2025,Platforms,Yarn,1801,24258
+2025,Platforms,New Relic,350,24258
+2025,Platforms,Netlify,644,24258
+2025,Platforms,Heroku,350,24258
+2025,Platforms,Ansible,1425,24258
+2025,Databases,Supabase,734,25550
+2025,Web,Phoenix,449,22992
+2025,Web,NestJS,794,22992
+2025,Web,Fastify,344,22992
+2025,Databases,IBM DB2,178,25550
+2025,Web,Laravel,1007,22992
+2025,Web,Nuxt.js,440,22992
+2025,Platforms,Cargo,2494,24258
+2025,Databases,Firebase Realtime Database,466,25550
+2025,Platforms,Composer,1322,24258
+2025,Databases,Microsoft Access,272,25550
+2025,Platforms,Pacman,1339,24258
+2025,Databases,Datomic,65,25550
+2025,Languages,Gleam,251,31671
+2025,Platforms,IBM Cloud,113,24258
+2026,Databases,PostgreSQL,4347,11852
+2026,Databases,SQLite,2864,11852
+2026,Databases,MySQL,1619,11852
+2026,Databases,Oracle,356,11852
+2026,Languages,Bash/Shell (all shells),3479,13924
+2026,Languages,JavaScript,3674,13924
+2026,Languages,Kotlin,657,13924
+2026,Languages,Groovy,118,13924
+2026,Languages,C++,1569,13924
+2026,Languages,Julia,99,13924
+2026,Languages,TypeScript,3270,13924
+2026,Languages,PowerShell,1092,13924
+2026,Languages,Python,4141,13924
+2026,Languages,SQL,4233,13924
+2026,Languages,Java,1496,13924
+2026,Languages,HTML/CSS,3922,13924
+2026,Databases,Cloud Firestore,198,11852
+2026,Databases,Redis,1741,11852
+2026,Databases,MongoDB,885,11852
+2026,Databases,Supabase,385,11852
+2026,Web,Next.js,832,9957
+2026,Web,jQuery,540,9957
+2026,Web,Deno,214,9957
+2026,Web,FastAPI,977,9957
+2026,Web,Node.js,2199,9957
+2026,Web,SvelteKit,371,9957
+2026,Web,Django,508,9957
+2026,Web,React,1991,9957
+2026,Web,Svelte,476,9957
+2026,Web,Express,638,9957
+2026,Platforms,Vite,1729,10759
+2026,Platforms,Firebase,465,10759
+2026,Platforms,Cloudflare,1425,10759
+2026,Platforms,Webpack,348,10759
+2026,Platforms,npm,2254,10759
+2026,Platforms,pnpm,1018,10759
+2026,Platforms,Yarn,498,10759
+2026,Platforms,Oracle Cloud Infrastructure (OCI),125,10759
+2026,Platforms,Supabase,342,10759
+2026,Platforms,Docker / Docker Compose,3794,10759
+2026,Platforms,NuGet,1002,10759
+2026,Platforms,Gradle,574,10759
+2026,Platforms,Chocolatey,343,10759
+2026,Platforms,Vercel,457,10759
+2026,Platforms,pip,1742,10759
+2026,Languages,Visual Basic (.Net),142,13924
+2026,Languages,Delphi,95,13924
+2026,Languages,C#,1912,13924
+2026,Languages,C,1408,13924
+2026,Languages,Fortran,79,13924
+2026,Languages,VBA,111,13924
+2026,Languages,Lisp,204,13924
+2026,Languages,MATLAB,125,13924
+2026,Languages,Go,1152,13924
+2026,Languages,Assembly,493,13924
+2026,Languages,R,260,13924
+2026,Languages,Rust,1712,13924
+2026,Languages,Lua,541,13924
+2026,Languages,MicroPython,142,13924
+2026,Databases,MariaDB,1059,11852
+2026,Databases,Microsoft SQL Server,1366,11852
+2026,Web,WordPress,362,9957
+2026,Web,ASP.NET,452,9957
+2026,Web,Blazor,328,9957
+2026,Web,ASP.NET Core,1186,9957
+2026,Platforms,Microsoft Azure,1182,10759
+2026,Databases,Cassandra,90,11852
+2026,Databases,Valkey,339,11852
+2026,Web,Flask,489,9957
+2026,Databases,Amazon Redshift,80,11852
+2026,Web,htmx,310,9957
+2026,Platforms,DigitalOcean,459,10759
+2026,Platforms,Terraform,913,10759
+2026,Platforms,uv,1542,10759
+2026,Platforms,APT,999,10759
+2026,Platforms,Winget,581,10759
+2026,Platforms,Amazon Web Services (AWS),2084,10759
+2026,Platforms,Poetry,203,10759
+2026,Platforms,Podman,776,10759
+2026,Languages,PHP,889,13924
+2026,Databases,H2,203,11852
+2026,Platforms,Maven,656,10759
+2026,Web,AngularJS,123,9957
+2026,Platforms,Google Cloud,1135,10759
+2026,Platforms,Kubernetes,1516,10759
+2026,Platforms,MSBuild,540,10759
+2026,Platforms,Helm,611,10759
+2026,Languages,Perl,165,13924
+2026,Databases,Microsoft Access,121,11852
+2026,Databases,DuckDB,349,11852
+2026,Web,Vue,836,9957
+2026,Platforms,Pacman,586,10759
+2026,Platforms,CMake,654,10759
+2026,Languages,Nix,354,13924
+2026,Languages,Ruby,349,13924
+2026,Web,Spring Boot,659,9957
+2026,Platforms,Homebrew,1562,10759
+2026,Platforms,Ansible,611,10759
+2026,Languages,OCaml,85,13924
+2026,Platforms,OpenTofu,237,10759
+2026,Platforms,Make,1137,10759
+2026,Platforms,Cargo,1155,10759
+2026,Databases,Dynamodb,419,11852
+2026,Databases,Databricks SQL,186,11852
+2026,Databases,Elasticsearch,633,11852
+2026,Web,Angular,691,9957
+2026,Languages,Scala,121,13924
+2026,Languages,Swift,399,13924
+2026,Languages,Objective-C,76,13924
+2026,Languages,GDScript,307,13924
+2026,Databases,BigQuery,324,11852
+2026,Web,Laravel,355,9957
+2026,Web,Axum,261,9957
+2026,Languages,Dart,293,13924
+2026,Web,Symfony,182,9957
+2026,Platforms,Composer,474,10759
+2026,Languages,Zig,232,13924
+2026,Languages,Haskell,155,13924
+2026,Web,Remix,68,9957
+2026,Platforms,Vultr,84,10759
+2026,Web,Nuxt.js,211,9957
+2026,Platforms,OVHcloud,170,10759
+2026,Platforms,Hetzner Cloud,540,10759
+2026,Databases,Neo4J,134,11852
+2026,Platforms,Pulumi,107,10759
+2026,Platforms,RubyGems / Bundler,216,10759
+2026,Platforms,Netlify,239,10759
+2026,Languages,Gleam,92,13924
+2026,Web,Astro,373,9957
+2026,Web,Hono,145,9957
+2026,Languages,Elixir,227,13924
+2026,Web,Phoenix,182,9957
+2026,Databases,InfluxDB,136,11852
+2026,Platforms,Bazel,112,10759
+2026,Web,NestJS,278,9957
+2026,Platforms,Railway,135,10759
+2026,Platforms,Bun,430,10759
+2026,Languages,Solidity,49,13924
+2026,Platforms,Scaleway,74,10759
+2026,Platforms,Fly.io,172,10759
+2026,Web,Preact,95,9957
+2026,Databases,Clickhouse,216,11852
+2026,Platforms,Nix,376,10759
+2026,Languages,Ada,66,13924
+2026,Languages,Erlang,107,13924
+2026,Languages,F#,83,13924
+2026,Languages,Mojo,37,13924
+2026,Languages,Clojure,91,13924
+2026,Web,SolidJS,86,9957
+2026,Web,Fastify,152,9957
+2026,Web,Koa,40,9957
+2026,Web,Ruby on Rails,292,9957
+2026,Platforms,Conda,236,10759
+2026,Platforms,Ninja,287,10759
+2026,Platforms,Rancher,195,10759
+2026,Platforms,Heroku,103,10759
+2026,Databases,Cosmos DB,182,11852
+2026,Databases,IBM DB2,74,11852
+2026,Web,Drupal,78,9957
+2026,Languages,COBOL,42,13924
+2026,Platforms,OpenShift,148,10759
+2026,Databases,Snowflake,194,11852
+2026,Databases,Firebase Realtime Database,195,11852
+2026,Databases,Pocketbase,58,11852
+2026,Platforms,Render,146,10759
+2026,Databases,Cockroachdb,47,11852
+2026,Platforms,IBM Cloud,57,10759
+2026,Languages,Prolog,44,13924
+2026,Databases,Datomic,30,11852

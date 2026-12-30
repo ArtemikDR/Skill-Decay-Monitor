@@ -26,7 +26,13 @@ except ModuleNotFoundError as exc:
     if exc.name != "config":
         raise
     local_config = None
-from typing import Any, Dict
+from typing import Any, Dict, NamedTuple
+
+
+class _SearchEntry(NamedTuple):
+    expires: float
+    started: float
+    data: Dict[str, Any]
 
 
 class HHApiClient:
@@ -36,12 +42,16 @@ class HHApiClient:
     CACHE_TTL = 120
     PARTIAL_CACHE_TTL = 15
     CACHE_SIZE = 8
+    SEARCH_BUDGET = 25.0  # Время для начала запросов, ожидание отдельного ответа тоже ограничено.
+    RESUMABLE = {"timeout", "connection", "server", "rate_limit", "budget"}
 
-    def __init__(self) -> None:
+    def __init__(self, *, publication_window: tuple[str, str] | None = None) -> None:
+        self.publication_window = publication_window
         self.base_url = "https://api.hh.ru"#основной адрес апи
         self.retry_at = 0.0
         self._next_request_at = 0.0
         self._search_lock = Lock()
+        self._cache_lock = Lock()
         self._cache = OrderedDict()
 
 
@@ -65,41 +75,79 @@ class HHApiClient:
         # Используем размер страницы, позволяющий дойти до предела максимум за 20 запросов.
         per_page = self.MAX_PER_PAGE
         key = (query, area, per_page)
-        if not self._search_lock.acquire(blocking=False):
-            return {"error": "Уже выполняется поиск hh.ru. Дождитесь его завершения.",
-                    "error_code": "busy"}
-        try:
+        # Уже готовые данные доступны и во время другого сетевого запроса.
+        with self._cache_lock:
             now = time.monotonic()
+            # Неполные ответы можно продолжить до конца общего срока хранения.
+            for old_key in list(self._cache):
+                if self._cache[old_key].started + self.CACHE_TTL <= now:
+                    del self._cache[old_key]
             cached = self._cache.get(key)
-            if cached and cached[0] > now:
+            if cached and cached.expires > now:
                 self._cache.move_to_end(key)
-                data = deepcopy(cached[1])
-                data["from_cache"] = True
-                if data.get("partial_reason") == "rate_limit":
-                    data["retry_after"] = max(0, math.ceil(self.retry_at - now))
-                return data
-            if cached:
-                del self._cache[key]
-
-            data = self._collect_pages(query, area, per_page)
+                return self._result(cached.data, cached.expires, from_cache=True)
+            if not self._search_lock.acquire(blocking=False):
+                return {"error": "Уже выполняется поиск hh.ru. Дождитесь его завершения.",
+                        "error_code": "busy"}
+        try:
+            # При повторном запросе продолжаем с первой неполученной страницы.
+            # Срок хранения отсчитываем от первой попытки, даже если сеть снова недоступна.
+            started, previous = now, None
+            if (cached and now < cached.started + self.CACHE_TTL
+                    and cached.data["partial_reason"] in self.RESUMABLE):
+                started, previous = cached.started, cached.data
+            data = self._collect_pages(query, area, per_page, previous)
             if "error" not in data:
                 ttl = self.PARTIAL_CACHE_TTL if data["partial_reason"] else self.CACHE_TTL
-                self._cache[key] = (time.monotonic() + ttl, data)
-                if len(self._cache) > self.CACHE_SIZE:
-                    self._cache.popitem(last=False)
-            return deepcopy(data)
+                if data["partial_reason"] == "rate_limit":
+                    ttl = data["retry_after"]
+                elif data["partial_reason"] == "budget":
+                    ttl = self.MIN_REQUEST_INTERVAL
+                expires = min(started + self.CACHE_TTL, time.monotonic() + ttl)
+                with self._cache_lock:
+                    self._cache[key] = _SearchEntry(expires, started, data)
+                    self._cache.move_to_end(key)
+                    if len(self._cache) > self.CACHE_SIZE:
+                        self._cache.popitem(last=False)
+                return self._result(data, expires, from_cache=False)
+            return data
         finally:
             self._search_lock.release()
 
-    def _collect_pages(self, query: str, area: str, per_page: int) -> Dict[str, Any]:
+    def _result(self, stored: Dict[str, Any], expires: float, from_cache: bool) -> Dict[str, Any]:
+        data = deepcopy(stored)
+        data["from_cache"] = from_cache
+        reason = data["partial_reason"]
+        if reason in self.RESUMABLE:
+            delay = max(1, math.ceil(max(expires, self.retry_at) - time.monotonic()))
+            data["retry_after"] = delay
+            if reason == "rate_limit":
+                data["partial_message"] = self._rate_limit_error(delay)["error"]
+            else:
+                message = data["partial_message"].partition(". ")[0].rstrip(".")
+                data["partial_message"] = f"{message}. Повторите поиск через {delay} сек."
+        return data
+
+    def _collect_pages(self, query: str, area: str, per_page: int,
+                       previous: Dict[str, Any] | None = None) -> Dict[str, Any]:
         limit_pages = self.MAX_RESULTS // per_page
+        deadline = time.monotonic() + self.SEARCH_BUDGET
+        sample_started_at = datetime.now(timezone.utc).isoformat()
         items, seen_ids = [], set()
         found, available_pages, pages_fetched = None, limit_pages, 0
+        if previous:
+            items = list(previous["items"])
+            seen_ids = {str(item["id"]) for item in items if item.get("id") is not None}
+            found = previous["reported_found"]
+            available_pages = previous["available_pages"]
+            pages_fetched = previous["pages_fetched"]
+            sample_started_at = previous["sample_started_at"]
+        reused_pages = pages_fetched
         interruption = {}
-        for page in range(limit_pages):
+        for page in range(pages_fetched, limit_pages):
             if page >= available_pages:
                 break
-            result = self._fetch_page(query, area, per_page, page)
+            result = self._fetch_page(query, area, per_page, page, deadline)
             if "error" in result:
                 if not items:
                     return result
@@ -120,6 +168,8 @@ class HHApiClient:
                 if page > 0 or found:
                     interruption = {"error_code": "empty_page",
                                     "error": "hh.ru вернул пустую страницу раньше конца выдачи."}
+                    if not items:
+                        return interruption
                 break
             for item in page_items:
                 item_id = item.get("id")
@@ -136,8 +186,19 @@ class HHApiClient:
             if reported_pages is None and found is None and len(page_items) < per_page:
                 break
 
+        # Дубли и изменение числа страниц могут уменьшить выборку без сетевой ошибки.
+        if not interruption and found is None and items:
+            interruption = {"error_code": "unknown_total",
+                            "error": "hh.ru не указал общее количество вакансий."}
+        if not interruption and found is not None and len(items) != min(found, self.MAX_RESULTS):
+            interruption = {"error_code": "incomplete",
+                            "error": "Количество уникальных вакансий отличается от заявленного hh.ru."}
         return {
             "items": items,
+            "reported_found": found,
+            "available_pages": available_pages,
+            "sample_started_at": sample_started_at,
+            "reused_pages": reused_pages,
             "found": len(items) if found is None else found,
             "pages_fetched": pages_fetched,
             "result_limit": self.MAX_RESULTS,
@@ -152,20 +213,29 @@ class HHApiClient:
     def _nonnegative_int(value: Any) -> int | None:
         return value if type(value) is int and value >= 0 else None
 
-    def _fetch_page(self, query: str, area: str, per_page: int, page: int) -> Dict[str, Any]:
+    def _fetch_page(self, query: str, area: str, per_page: int, page: int,
+                    deadline: float) -> Dict[str, Any]:
         url = f"{self.base_url}/vacancies"
         params = {"text": query, "area": area, "per_page": per_page, "page": page,
                   "only_with_salary": False}
+        if self.publication_window:
+            params["date_from"], params["date_to"] = self.publication_window
         remaining = math.ceil(self.retry_at - time.monotonic())
         if remaining > 0:
             return self._rate_limit_error(remaining)
+        if max(self._next_request_at, time.monotonic()) >= deadline:
+            return {"error": "Время загрузки страниц истекло.", "error_code": "budget"}
         wait = self._next_request_at - time.monotonic()
         if wait > 0:
             time.sleep(wait)
-        self._next_request_at = time.monotonic() + self.MIN_REQUEST_INTERVAL
+        now = time.monotonic()
+        remaining = max(.1, deadline - now)
+        connect = min(5, remaining / 2)
+        timeout = (connect, min(15, remaining - connect))
+        self._next_request_at = now + self.MIN_REQUEST_INTERVAL
 
         try: #ошибки сетевые сервера
-            response = requests.get(url, headers=self.headers, params=params, timeout=(5, 15))#отправка гет запроса оп адресу с заголовком и параметром ,тайм аут в 5 сек и ожид в 15
+            response = requests.get(url, headers=self.headers, params=params, timeout=timeout)#отправка гет запроса оп адресу с заголовком и параметром ,тайм аут в 5 сек и ожид в 15
         except requests.exceptions.Timeout:#прев времени
             return {"error": "hh.ru не ответил вовремя. Попробуйте позже.", "error_code": "timeout"}
         except requests.exceptions.RequestException:#ошибки бибилиотеки

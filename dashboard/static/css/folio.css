@@ -48,3 +48,22 @@
 .vacancy-map-zoom button+button {border-left:1px solid #c6b39a}
 .vacancy-map-zoom button:hover:not(:disabled) {background:#eee1cc}
 .vacancy-map-zoom button:disabled {opacity:.4;cursor:default}
+
+/* Источники расчёта в результатах поиска. */
+.search-hint{display:block;color:#60514a;font-size:13px;line-height:1.55;margin-top:12px}
+.search-hint a,.risk-sources button{color:#812540;text-decoration:underline;text-underline-offset:3px}
+.map-paper .map-compass{display:none}
+.risk-sources{margin-top:20px;max-width:100%}
+.risk-sources details{border-top:1px solid #cbbeb3;padding:0}
+.risk-sources summary{cursor:pointer;line-height:1.5;padding:12px 0;overflow-wrap:anywhere}
+.risk-sources summary span{margin-left:10px;font-size:14px;white-space:nowrap}
+.risk-sources button{display:block;text-align:left;background:none;border:0;padding:10px 0;min-height:44px;font:inherit;cursor:pointer;overflow-wrap:anywhere}
+.risk-sources details[open]{padding-bottom:10px}
+.risk-sources details p{font-size:15px;line-height:1.5;margin:0 0 6px}
+#search-status:not(:empty){padding:12px 0;line-height:1.5}
+#vacancy-result,#di-title,#calc-name,#map-label{overflow-wrap:anywhere}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #812540;outline-offset:3px}
+@media(max-width:550px){.risk-sources summary span{display:block;margin-left:17px}}
+
+.technology-outlook .forecast-check{padding:10px 0 2px;color:#672239;font-weight:600;line-height:1.55}
+.technology-outlook details[open] summary{font-weight:600}
