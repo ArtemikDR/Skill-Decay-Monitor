@@ -33,11 +33,6 @@ function vacancyLink(value) {
 }
 function renderVacancies(d) {
   const out = byId('vacancy-result');
-  const sampleTime=Date.parse(d.sample_started_at);
-  const when=Number.isFinite(sampleTime)?', '+measurementDate(sampleTime):'';
-  const total=Number.isFinite(d.total_found) && d.total_found>=d.vacancies.length?' из '+fmt(d.total_found):'';
-  out.append(el('b','hh.ru: обработано '+fmt(d.vacancies.length)+total+when));
-  if(d.reused_pages)out.append(el('p','Продолжили предыдущий поиск. Повторно использовано страниц: '+fmt(d.reused_pages)+'.'));
   renderFolio(d);
   if (d.partial_reason) out.append(el('p','Получена часть выдачи. '+(d.partial_message || 'Повторите поиск позже.')));
   if (d.truncated_by_api) out.append(el('p','Предел выдачи hh.ru: '+fmt(d.result_limit)+' вакансий.'));
@@ -115,3 +110,10 @@ window.selectLabProfession = key => {
   professionForm.requestSubmit();
 };
 document.querySelectorAll('#quick-chips button').forEach(b=>b.onclick=()=>window.selectLabProfession(b.dataset.prof));
+
+// The brand illustration and hero action lead directly to the real search.
+document.querySelectorAll('[data-search-focus]').forEach(a=>a.addEventListener('click',event=>{
+  event.preventDefault();
+  byId('analytics').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  byId('profession-input').focus({preventScroll:true});
+}));

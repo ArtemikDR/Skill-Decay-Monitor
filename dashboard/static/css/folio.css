@@ -155,3 +155,40 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   .wait-scan,.wait-ripple{opacity:0}
 }
 .search-submit:disabled{opacity:.62;cursor:wait;box-shadow:none;transform:none}
+
+/* Product identity: vivid glass only as a brand accent. */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);align-items:center;gap:clamp(20px,4vw,52px);padding-top:clamp(34px,6vw,78px)}
+.hero-introduction{min-width:0}
+.hero-introduction .hero-title{font-size:clamp(40px,6vw,76px);line-height:1.04}
+.hero-brand-panel{width:100%;max-width:304px;justify-self:end;display:grid;gap:9px;color:#33252d;text-decoration:none}
+.glass-mark{display:block;position:relative;overflow:hidden;border-radius:22%;isolation:isolate;background:#18131f;aspect-ratio:1;box-shadow:0 12px 30px #32213528}
+.glass-mark img{display:block;width:100%;height:auto;object-fit:contain}
+.glass-mark::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 35%,#fff5 49%,transparent 62%);mix-blend-mode:screen;transform:translateX(-125%);opacity:.48}
+.hero-glass{transition:transform 420ms ease,box-shadow 420ms ease;}
+.hero-brand-panel:hover .hero-glass,.hero-brand-panel:focus-visible .hero-glass{transform:translateY(-4px) rotate(-2deg);box-shadow:0 18px 37px #32213540}
+.hero-brand-panel:hover .hero-glass::after,.hero-brand-panel:focus-visible .hero-glass::after{animation:glass-light 1.1s ease-out both}
+.hero-brand-caption{font:500 13px/1.35 system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;padding:0 4px;color:#65465c}
+.hero-steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #d5c7ba;gap:0}
+.hero-steps>div{display:flex;gap:12px;padding:14px clamp(8px,2vw,20px);min-width:0;align-items:baseline}
+.hero-steps>div+div{border-left:1px solid #d5c7ba}
+.hero-steps>div>span{font:400 18px/1 Georgia,serif;color:#812540}
+.hero-steps p{font:14px/1.5 system-ui,sans-serif;color:#6b5950;margin:0}
+.hero-steps b{color:#362c24}
+#analytics{scroll-margin-top:85px}
+#search-wait-art{justify-self:center;width:min(100%,210px)}
+.wait-glass{width:100%;animation:glass-breathe 4.2s ease-in-out infinite}
+.wait-glass::after{animation:glass-light 4.2s ease-in-out infinite}
+@keyframes glass-breathe{0%,100%{transform:scale(.97) rotate(-2deg)}50%{transform:scale(1.025) rotate(2deg)}}
+@keyframes glass-light{0%,15%{transform:translateX(-125%);opacity:0}30%{opacity:.52}70%,100%{transform:translateX(125%);opacity:0}}
+.index-meaning{font-size:13px;color:#6b5950;margin-top:12px}
+.index-meaning summary{cursor:pointer;color:#79304a;min-height:32px}
+.index-meaning p{max-width:48ch;margin:5px 0}
+.result-gauge-labels{gap:12px}
+.risk-detail{margin:0 0 8px;padding:10px 12px;border-left:2px solid #a87b92;background:#f0e8e4}
+#di-summary .risk-sources details>small{font-size:12px;color:#71635c;letter-spacing:0}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,145px);gap:20px}.hero-introduction .hero-title{font-size:clamp(34px,6vw,56px)}.hero-brand-panel{max-width:145px}.hero-steps{grid-template-columns:1fr}.hero-steps>div{padding:9px 0}.hero-steps>div+div{border-left:0;border-top:1px solid #d5c7ba}}
+@media(max-width:520px){.hero{grid-template-columns:1fr;gap:20px}.hero-brand-panel{grid-row:2;max-width:140px;justify-self:start;display:flex;align-items:center;gap:10px;max-width:100%}.hero-glass{width:72px;flex-shrink:0}.hero-brand-caption{gap:10px}.hero-steps{grid-row:3}.hero-introduction .hero-lead{margin-top:16px}.hero-introduction .hero-cta-wrap{margin-top:20px}#search-wait-art{width:140px}.result-gauge-labels{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.glass-mark,.glass-mark::after{animation:none!important;transition:none!important;transform:none!important}.glass-mark::after{opacity:0!important}}
+/* The first-use instructions are visible without waiting for entrance effects. */
+.hero-introduction .hero-line,.hero-introduction .hero-lead,.hero-introduction .hero-cta-wrap{opacity:1;transform:none;transition:none}
+.wait-kicker img{border-radius:20%}

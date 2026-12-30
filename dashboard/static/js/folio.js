@@ -1,7 +1,7 @@
 let vacancyMapResize;
 const compact = value => value == null ? 'Нет данных' : Number(value.toFixed(2)).toLocaleString('ru-RU');
 const outlookLabels={DECLINING:'Снижение', STABLE:'Стабильность', RISING:'Рост'};
-const trendAdvice={DECLINING:'Проверьте, где навык ещё нужен, и изучите альтернативы.', STABLE:'Поддерживайте этот навык в рабочем состоянии.', RISING:'Присмотритесь к технологиям с прогнозом роста.'};
+const trendAdvice={DECLINING:'Проверьте, где навык ещё нужен, и рассмотрите альтернативы.', STABLE:'Поддерживайте этот навык в рабочем состоянии.', RISING:'Присмотритесь к технологиям с прогнозом роста.'};
 function trendTechnologies(profile){
   return profile.technologies.filter(t=>t.valid && outlookLabels[t.forecast]);
 }
@@ -9,7 +9,7 @@ function renderOutlook(profile){
   const block=el('section');
   block.className='technology-outlook';
   block.setAttribute('aria-label','Прогноз использования технологий');
-  block.append(el('h3','Что делать дальше'));
+  block.append(el('h3','Что делать дальше'),el('p','Прогноз популярности технологий на '+profile.forecast_year+' год по мировым опросам, не по числу вакансий.'));
   const all=trendTechnologies(profile);
   for(const [name,title,advice] of [
     ['DECLINING','Проверить риски','Проверьте, какие из этих навыков всё ещё нужны в вакансиях.'],
@@ -32,8 +32,6 @@ function renderOutlook(profile){
     }else content.append(el('p','В этой группе нет технологий с прогнозом.'));
     line.append(heading,content);block.append(line);
   }
-  const scope=el('p','Прогноз на '+profile.forecast_year+' год относится к популярности технологий в мировом опросе Stack Overflow, а не к числу вакансий.');
-  scope.className='result-caption';block.append(scope);
   if(all.some(t=>t.experimental))block.append(el('p','* Предварительная оценка.'));
   return block;
 }
@@ -77,8 +75,9 @@ function renderFolio(d) {
   if(score!=null){
     value.append(el('span','/ 100'));
     const gauge=el('progress');gauge.max=100;gauge.value=score;gauge.setAttribute('aria-label','Индекс устаревания из 100');
-    const legend=el('div');legend.className='result-gauge-labels';legend.append(el('span','0'),el('span','100'));
-    primary.append(value,gauge,legend,el('p','Чем выше балл, тем больше признаков устаревания. Это не вероятность увольнения.'));
+    const legend=el('div');legend.className='result-gauge-labels';legend.append(el('span','0 / Меньше признаков'),el('span','100 / Больше признаков'));
+    primary.append(value,gauge,legend);
+    const meaning=el('details');meaning.className='index-meaning';meaning.append(el('summary','Что означает этот балл?'),el('p', exact?'Оценка признаков снижения актуальности технологии по опросам и прогнозу.':'Среднее по оценённым технологиям из вакансий. Каждый навык имеет одинаковый вес. Меньший балл означает меньше признаков устаревания.'));meaning.append(el('p','Это не вероятность потери работы и не прогноз исчезновения профессии.'));primary.append(meaning);
   }else primary.append(value,el('p',exact?'Для этой технологии недостаточно данных.':'Для расчёта нужны минимум три технологии с индексом. Попробуйте расширить поиск.'));
   if(exact){
     const own=el('p',exact.valid && outlookLabels[exact.forecast]?'Прогноз для '+exact.name+': '+outlookLabels[exact.forecast].toLowerCase()+'. '+trendAdvice[exact.forecast]:'Упоминаний в выборке: '+exact.count+'.');
@@ -104,15 +103,20 @@ function renderFolio(d) {
     const top=el('section');top.className='risk-sources';top.append(el('h3','Навыки с самым высоким индексом'),el('p','Откройте навык, чтобы увидеть прогноз и вакансии.'));
     for(const t of leaders){
       const item=el('details'),head=el('summary');
-      const label=el('span');label.className='risk-name';label.append(el('b',t.name),el('small','Вакансий: '+t.count+(t.experimental?' (предв. оценка)':'')));
-      const di=el('span',compact(t.decay_index));di.className='risk-value';head.append(label,di);item.append(head);
+      const label=el('span');label.className='risk-name';label.append(el('b',t.name),el('small','В '+t.count+' из '+rows.length+' вакансий'+(t.experimental?' (предв. оценка)':'')));
+      const di=el('span',Number(t.decay_index.toFixed(1)).toLocaleString('ru-RU')+' / 100');di.className='risk-value';head.append(label,di);item.append(head);
       item.addEventListener('toggle',()=>{
         if(!item.open || item.children.length>1)return;
-        item.append(el('p','Прогноз: '+(outlookLabels[t.forecast]||'нет данных')+'. Доля вакансий: '+compact(100*t.count/rows.length)+'%.'));
+        const explanation=el('div');explanation.className='risk-detail';
+        explanation.append(el('p','Прогноз популярности к '+(p.forecast_year||2027)+' году: '+(outlookLabels[t.forecast]||'нет данных')+'.'));
+        explanation.append(el('p','Навык встречается в '+compact(100*t.count/rows.length)+'% найденных вакансий.'));
+        if(t.count<3)explanation.append(el('p','Мало упоминаний. Не стоит менять карьерный план только по этой оценке.'));
+        if(trendAdvice[t.forecast])explanation.append(el('p','Что делать: '+trendAdvice[t.forecast]));
+        item.append(explanation,el('small','Примеры вакансий с этим навыком'));
         let shown=0;
         rows.forEach((v,i)=>{
           if(shown>=3 || !v.technologies?.includes(t.name))return;
-          const link=el('button',[v['Должность'],v['Компания']].filter(Boolean).join(', ') || 'Вакансия '+(i+1));
+          const link=el('button',([v['Должность'],v['Компания']].filter(Boolean).join(', ') || 'Вакансия '+(i+1))+' →');
           link.type='button';
           link.onclick=()=>{open(i);drawer.tabIndex=-1;drawer.focus({preventScroll:true});drawer.scrollIntoView({block:'center'});};
           item.append(link);shown++;
@@ -126,9 +130,14 @@ function renderFolio(d) {
   const footer=el('div');footer.className='result-footer';
   showMeasurement(d,footer,Boolean(exact));
   if(footer.children.length)summary.append(footer);
-  showSalary(d,summary);
+
   const method=el('details');method.className='result-method';
-  method.append(el('summary','Расчёт и точность прогноза'));
+  method.append(el('summary','Данные, расчёт и точность прогноза'));
+  const time=Date.parse(d.sample_started_at),total=Number.isFinite(d.total_found)&&d.total_found>=rows.length?' из '+fmt(d.total_found):'';
+  method.append(el('p','Источник: hh.ru, '+fmt(rows.length)+total+' вакансий'+(Number.isFinite(time)?', '+measurementDate(time):'')+'.'));
+  if(d.reused_pages)method.append(el('p','Повторно использовано страниц: '+fmt(d.reused_pages)+'.'));
+  method.append(el('p','Индекс не является вероятностью увольнения. Прогноз отражает мировую популярность технологий, а не российский спрос.'));
+  showSalary(d,method);
   if(m.decay_index!=null){
     const scales=el('div');scales.className='di-scales';
     for(const [name,key,weight] of [['Популярность','adoption_index',15],['Динамика','momentum_index',55],['Лояльность','loyalty_index',30]]){
@@ -418,16 +427,14 @@ function showSalary(d,summary){
   if(!Array.isArray(groups))return;
   const payment=el('details'),matched=groups.reduce((sum,g)=>sum+g.count,0);
   payment.className='pay-groups';
-  payment.append(el('summary','Зарплаты ('+matched+' из '+d.vacancies.length+' вакансий)'));
+  payment.append(el('summary','Данные об оплате ('+matched+' из '+d.vacancies.length+')'));
   const units={MONTH:'за месяц',HOUR:'за час',SHIFT:'за смену',FLY_IN_FLY_OUT:'за вахту',SERVICE:'за услугу'};
   for(const g of groups){
     const currency=g.currency==='RUR'?'₽':g.currency;
-    const caption=[currency,units[g.mode],g.gross?'до вычета налогов':'на руки'].join(', ');
-    const value=g.count>=3?'Медиана '+compact(g.median):'Мало наблюдений для вывода';
-    payment.append(el('b',caption),el('p',value+'. Объявлений: '+g.count+', из них с одной границей оплаты: '+g.one_sided_count+'.'));
+    const caption=[currency,units[g.mode],g.gross?'до налогов':'на руки'].join(', ');
+    payment.append(el('p',caption+': '+(g.count>=3?compact(g.median)+' (медиана объявлений)':'Мало данных')+'. Вакансий: '+g.count+', с одной границей оплаты: '+g.one_sided_count+'.'));
   }
-  payment.append(el('p','Без суммы: '+d.salary_missing_count+'. Не указаны валюта, период или условия налогообложения: '+d.salary_incomplete_count+'.'));
-  if(matched)payment.append(el('p','Медиана рассчитана по середине зарплатной вилки или единственной указанной границе. Фактический доход может отличаться.'));
+  payment.append(el('p','Без суммы: '+d.salary_missing_count+'. Медиана по указанным вилкам и отдельным границам, не фактический доход. Зарплаты не входят в индекс.'));
   summary.append(payment);
 }
 const measurementKey='sdm-measurements-v1';

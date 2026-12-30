@@ -45,6 +45,12 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
   await page.goto(base,{waitUntil:'domcontentloaded'});
   const q=id=>page.locator(id);
   assert.equal(await q('#guess').count(),0);
+  await q('.hero-glass img').waitFor();
+  assert(await q('.hero-glass img').evaluate(e=>e.complete && e.naturalWidth===512));
+  assert.equal(await page.request.get(base+'/static/brand/izlom-icon.png').then(r=>r.status()),200);
+  if(process.env.SDM_SCREENSHOTS&&[390,1280].includes(width))await q('.hero').screenshot({path:`${process.env.SDM_SCREENSHOTS}/hero-${width}.png`,style:'#header-shell,.scroll-progress{visibility:hidden!important}.hero-line,.hero-lead,.hero-cta-wrap{opacity:1!important;transform:none!important}'});
+  await q('.hero-brand-panel').click();
+  assert.equal(await page.evaluate(()=>document.activeElement?.id),'profession-input');
   const search=async text=>{await q('#profession-input').fill(text);await q('#search [type=submit]').click();await q('#search-status').waitFor({state:'hidden',timeout:15000}).catch(()=>{});};
   await q('#profession-input').fill('Разработчик Rust');
   await q('#search [type=submit]').click();
@@ -55,7 +61,7 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
   assert.equal(await q('#search').getAttribute('aria-busy'),'true');
   assert(await q('#search [type=submit]').isDisabled());
   assert(await q('#folio-workspace').isHidden());
-  assert.equal(await q('.wait-scan').evaluate(e=>getComputedStyle(e).animationName),width===1280?'wait-scan':'none');
+  assert.equal(await q('.wait-glass').evaluate(e=>getComputedStyle(e).animationName),width===1280?'glass-breathe':'none');
   assert(await q('#search-feedback').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
   if(process.env.SDM_SCREENSHOTS&&[390,1280].includes(width))await q('#search-feedback').screenshot({path:`${process.env.SDM_SCREENSHOTS}/wait-${width}.png`,style:'#header-shell,.scroll-progress{visibility:hidden!important}'});
   releaseFirst();
@@ -66,19 +72,19 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
   assert.equal(result,Number(fixture.profession.means.decay_index.toFixed(2)).toLocaleString('ru-RU'));
   assert.equal(await q('.outlook-row').count(),3);
   assert.equal(await q('.risk-sources details').count(),3);
-  assert.equal(await q('.result-method').getAttribute('open'),null);
+  assert.equal(await q('.result-method').getAttribute('open'),null);assert(await q('.pay-groups').isHidden());assert(await q('#vacancy-result').isHidden());
   assert.equal(await q('.calculation').getAttribute('open'),null);
   assert(!(await q('#di-summary').innerText()).includes('·'));
   assert(!(await q('#di-summary').innerText()).includes('—'));
-  assert(await q('.technology-outlook').innerText().then(s=>s.includes('не к числу вакансий')));
+  assert(await q('.technology-outlook').innerText().then(s=>s.includes('не по числу вакансий')));
   if(process.env.SDM_SCREENSHOTS&&[390,1280].includes(width))await q('.di-sheet').screenshot({path:`${process.env.SDM_SCREENSHOTS}/result-${width}.png`,style:'#header-shell,.scroll-progress{visibility:hidden!important}'});
   for(const name of ['declining','rising','stable']){
     const selector=`.outlook-row[data-trend=${name}]`,group=fixture.profession.technologies.filter(t=>t.valid&&t.forecast===name.toUpperCase());
     if(group.length){await q(`${selector} summary`).click();assert.equal(await q(`${selector} li`).count(),group.length);await q(`${selector} summary`).click();}
   }
-  await q('.risk-sources details summary').first().click();await q('.risk-sources details button').first().click();assert(await q('#vac-dossier').isVisible());await q('#vac-dossier button').first().click();
-  await q('.result-method>summary').click();assert(await q('.result-method').innerText().then(s=>s.includes('Точность оценки профессии пока не измерена')));await q('.result-method>summary').click();
-  await q('.pay-groups summary').click();assert((await q('.pay-groups').innerText()).includes('Без суммы'));await q('.pay-groups summary').click();
+  await q('.risk-sources details summary').first().click();assert((await q('.risk-detail').first().innerText()).includes('Что делать:'));await q('.risk-sources details button').first().click();assert(await q('#vac-dossier').isVisible());await q('#vac-dossier button').first().click();
+  await q('.result-method>summary').click();assert(await q('.result-method').innerText().then(s=>s.includes('Точность оценки профессии пока не измерена')));
+  await q('.pay-groups summary').click();assert((await q('.pay-groups').innerText()).includes('Без суммы'));await q('.pay-groups summary').click();await q('.result-method>summary').click();
   await q('.measure-save').click();assert((await q('.measurement-feedback').innerText()).includes('сохранён'));
   await q('#saved-searches summary').click();page.once('dialog',d=>d.accept());await q('#saved-searches button').last().click();
   const widths=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);assert.equal(widths[0],widths[1]);
