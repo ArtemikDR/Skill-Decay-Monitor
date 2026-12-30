@@ -5,8 +5,7 @@
 <meta name="description" content="Излом показывает навыки из вакансий hh.ru и прогноз популярности технологий на 2027 год. Узнайте, что поддерживать и чему уделить внимание.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Излом: прогноз актуальности навыков на 2027 год</title>
-<link rel="icon" type="image/png" sizes="180x180" href="/static/brand/izlom-icon.png?v=36">
-<link rel="apple-touch-icon" sizes="180x180" href="/static/brand/izlom-icon.png?v=36">
+<link rel="icon" type="image/svg+xml" href="/static/brand/vekha.svg?v=31">
 <meta name="theme-color" content="#f5f0ea">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:type" content="website">
@@ -1549,7 +1548,7 @@
     }
   }
 </style>
-<link rel="stylesheet" href="/static/css/editorial.css?v=35-clean"><link rel="stylesheet" href="/static/css/folio.css?v=36-brand"><link rel="stylesheet" href="/static/css/archive.css?v=reports1">
+<link rel="stylesheet" href="/static/css/editorial.css?v=35-clean"><link rel="stylesheet" href="/static/css/folio.css?v=37-shard"><link rel="stylesheet" href="/static/css/archive.css?v=reports1">
 {% if not public %}<link rel="stylesheet" href="/static/css/account.css?v=v25a">{% endif %}
 </head>
 <body>
@@ -1567,7 +1566,7 @@
     <div class="container">
       <header>
         <a href="#top" class="brand" aria-label="Излом, на главную">
-          <img class="brand-mark" src="/static/brand/izlom-icon.png?v=36" alt="" width="30" height="30">
+          <img class="brand-mark" src="/static/brand/vekha.svg?v=31" alt="" width="30" height="30">
           <span class="brand-name">Излом</span>
         </a>
 
@@ -1610,10 +1609,6 @@
             <span class="hero-hint">По вакансиям hh.ru и мировым опросам</span>
           </div>
         </div>
-        <a class="hero-brand-panel" href="#analytics" data-search-focus aria-label="Излом: перейти к проверке навыков">
-          <span class="glass-mark hero-glass"><img src="/static/brand/izlom-glass.webp?v=36" width="512" height="512" alt="" fetchpriority="high"></span>
-          <span class="hero-brand-caption"><b>Перейти к анализу</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-        </a>
         <div class="hero-steps" aria-label="Как пользоваться Изломом">
           <div><span>01</span><p><b>Введите профессию или навык.</b> Например, Python или разработчик Rust.</p></div>
           <div><span>02</span><p><b>Выберите регион.</b> Мы найдём актуальные вакансии и технологии из требований.</p></div>
@@ -1677,14 +1672,33 @@
           </div><details id="saved-searches" hidden><summary>Мои замеры</summary><div></div></details><div class="search-feedback" id="search-feedback">
   <div class="search-wait-copy">
     <div id="search-wait-context" hidden>
-      <span class="wait-kicker"><img src="/static/brand/izlom-icon.png?v=36" alt="" width="24" height="24"> Анализ рынка</span>
+      <span class="wait-kicker">Анализ рынка</span>
       <strong id="search-wait-query"></strong>
       <span id="search-wait-region"></span>
     </div>
     <p id="search-status" role="status">Подключаем поиск…</p>
   </div>
   <div id="search-wait-art" hidden aria-hidden="true">
-    <span class="glass-mark wait-glass"><img src="/static/brand/izlom-glass.webp?v=36" width="512" height="512" alt=""></span>
+    <svg class="wait-glass" viewBox="-210 -210 1444 1444" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <defs>
+        <clipPath id="wait-tile"><rect width="1024" height="1024" rx="222"/></clipPath>
+        <clipPath id="wait-shard-clip"><path d="M804 337 L875 291 Q886 284 885 299 L870 360 Q867 369 857 363 L809 348 Q802 344 804 337Z"/></clipPath>
+        <mask id="wait-body-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+          <rect width="1024" height="1024" fill="white"/>
+          <path d="M804 337 L875 291 Q886 284 885 299 L870 360 Q867 369 857 363 L809 348 Q802 344 804 337Z" fill="black"/>
+        </mask>
+        <linearGradient id="wait-shard-background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#311b3d"/><stop offset="1" stop-color="#171425"/></linearGradient>
+      </defs>
+      <g class="wait-spin">
+        <g clip-path="url(#wait-tile)">
+          <rect width="1024" height="1024" fill="url(#wait-shard-background)"/>
+          <image class="wait-logo-body" href="/static/brand/izlom-glass.webp?v=36" width="1024" height="1024" mask="url(#wait-body-mask)"/>
+        </g>
+        <g class="wait-shard">
+          <image href="/static/brand/izlom-glass.webp?v=36" width="1024" height="1024" clip-path="url(#wait-shard-clip)"/>
+        </g>
+      </g>
+    </svg>
   </div>
 </div><div id="vacancy-result" role="status"></div><div id="folio-workspace" hidden>
 <section class="di-sheet"><small>Прогноз на 2027 год</small><h2 id="di-title"></h2><div id="di-summary"></div></section>

@@ -27,7 +27,7 @@ from dashboard.services import forecast, profession
 
 
 STATIC = frozenset({
-    "brand/vekha.svg", "brand/izlom-icon.png", "brand/izlom-glass.webp", "css/editorial.css", "css/folio.css", "css/archive.css",
+    "brand/vekha.svg", "brand/izlom-glass.webp", "css/editorial.css", "css/folio.css", "css/archive.css",
     "js/folio.js", "js/analytics.js", "images/vacancy-map-02.webp",
 })
 ROUTES = frozenset({"home","health_check","ready","vacancies","privacy","robots","sitemap","model_data"})
