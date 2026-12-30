@@ -16,7 +16,7 @@ function table(headings, rows) {
   const body = grid.createTBody();
   rows.forEach(values => {
     const row = body.insertRow();
-    values.forEach(value => row.insertCell().append(value ?? '—'));
+    values.forEach(value => row.insertCell().append(value ?? 'Нет данных'));
   });
   box.append(grid);
   return box;
@@ -34,7 +34,7 @@ function readings(values) {
 }
 async function fetchData(url) {
   const response = await fetch(url,{signal:AbortSignal.timeout(48000)});
-  if (!response.headers.get('content-type')?.includes('application/json')) throw Error('Сервер не ответил. Попробуй позже.');
+  if (!response.headers.get('content-type')?.includes('application/json')) throw Error('Сервер не ответил. Повторите поиск позже.');
   const data = await response.json();
   if (!response.ok || data.error){
     const err=Error(data.error || 'Не удалось получить данные.');
@@ -52,7 +52,7 @@ function renderHistory() {
     const h = histories[name];
     out.append(el('h3',name));
     if (h.error) {
-      out.append(el('p',h.error + ' · Записей: ' + fmt(h.total_vacancies)));
+      out.append(el('p',h.error + ' Записей: ' + fmt(h.total_vacancies)));
       continue;
     }
     out.append(readings([['Decay Index',fmt(h.decay_index)],['Записей',fmt(h.total_vacancies)],['Изменение зарплаты',fmt(h.salary_growth_rate)+' %'],['Изменение числа записей',fmt(h.demand_velocity)+' ×']]));
@@ -65,7 +65,7 @@ function renderHistory() {
     h.years.forEach((year,i) => {
       const bar = el('span');
       bar.style.height = (100*h.median_salaries[i]/max)+'%';
-      bar.title = year+' · '+fmt(h.median_salaries[i])+' USD';
+      bar.title = year+': '+fmt(h.median_salaries[i])+' USD';
       chart.append(bar);
     });
     out.append(el('h3','Медианная зарплата по годам'),chart,table(['Год','Медиана, USD','Записей'],h.years.map((year,i)=>[year,fmt(h.median_salaries[i]),fmt(h.vacancy_counts[i])])));
@@ -91,18 +91,18 @@ function vacancyLink(value) {
       return link;
     }
   } catch {}
-  return '—';
+  return 'Не указано';
 }
 function renderVacancies(d) {
   const out = byId('vacancy-result');
   const sampleTime=Date.parse(d.sample_started_at);
-  const when=Number.isFinite(sampleTime)?' · '+measurementDate(sampleTime):'';
+  const when=Number.isFinite(sampleTime)?', '+measurementDate(sampleTime):'';
   const total=Number.isFinite(d.total_found) && d.total_found>=d.vacancies.length?' из '+fmt(d.total_found):'';
-  out.append(el('b','hh.ru · '+d.query+' · обработано '+fmt(d.vacancies.length)+total+when));
+  out.append(el('b','hh.ru: обработано '+fmt(d.vacancies.length)+total+when));
   if(d.reused_pages)out.append(el('p','Продолжили предыдущий поиск. Повторно использовано страниц: '+fmt(d.reused_pages)+'.'));
   renderFolio(d);
-  if (d.partial_reason) out.append(el('p','Получена часть выдачи. '+(d.partial_message || 'Повтори поиск позже.')));
-  if (d.truncated_by_api) out.append(el('p','Предел выдачи hh.ru — '+fmt(d.result_limit)+' вакансий.'));
+  if (d.partial_reason) out.append(el('p','Получена часть выдачи. '+(d.partial_message || 'Повторите поиск позже.')));
+  if (d.truncated_by_api) out.append(el('p','Предел выдачи hh.ru: '+fmt(d.result_limit)+' вакансий.'));
   if (d.from_cache) out.append(el('p','Показан недавно полученный результат.'));
 
 }
@@ -118,7 +118,7 @@ byId('search').onsubmit = async event => {
   button.disabled = true;form.setAttribute('aria-busy','true');
   byId('folio-workspace').hidden=true;
   byId('vacancy-result').replaceChildren();
-  byId('search-status').textContent = 'Получаем страницы выдачи hh.ru…';
+  byId('search-status').textContent = 'Ищем вакансии на hh.ru…';
   try {
     const params=new URLSearchParams(new FormData(form));
     const url='/api/vacancies?'+params;

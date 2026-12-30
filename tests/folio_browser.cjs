@@ -1,0 +1,75 @@
+// Run against a local Waitress instance on PORT=48982 (or SDM_TEST_URL).
+// Test responses come from the actual Flask endpoint with synthetic vacancy rows.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const cp=require('node:child_process');
+const python=process.env.PYTHON||'python';
+const fixture=JSON.parse(cp.execFileSync(python,['-c',`
+import json, sys
+from contextlib import redirect_stdout
+from unittest.mock import patch
+with redirect_stdout(sys.stderr):
+    from dashboard.app import app, client
+    skills=['Rust Python Go JavaScript PostgreSQL Vue Django Scala Laravel Express Lua FastAPI C# Docker Redis Kubernetes', 'Rust Java Python SQL C++ Git Node.js', 'Rust TypeScript React Haskell OCaml Svelte Zig ClickHouse Flask', 'Rust Kotlin HTML/CSS Bash C JavaScript Python', 'Rust Python Go Swift Redis FastAPI']
+    raw=[{'id':str(i),'name':'Тестовая вакансия '+str(i),'snippet':{'requirement':skills[i%len(skills)]},'employer':{'name':'Тестовая компания'},'salary':{'from':120000,'to':180000,'currency':'RUR','gross':False}} for i in range(50)]
+    with patch.object(client,'search_vacancies',return_value={'items':raw,'found':len(raw)}):
+        reply=app.test_client().get('/api/vacancies',query_string={'q':'Разработчик Rust','area':'113'})
+    assert reply.status_code==200,reply.status_code
+print(json.dumps(reply.get_json(),ensure_ascii=True))
+`],{encoding:'utf8',maxBuffer:10*1024*1024}));
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,headless:true,args:['--no-sandbox']});
+ const base=process.env.SDM_TEST_URL||'http://127.0.0.1:48982';
+ try{
+ for(const width of [320,390,768,1280,1440]){
+  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  let scenario='full';
+  await page.route('**/*',route=>{
+    const u=new URL(route.request().url());if(u.origin!==base)return route.abort();
+    if(u.pathname!=='/api/vacancies')return route.continue();
+    if(scenario==='error')return route.fulfill({status:504,json:{error:'Время ожидания истекло'}});
+    const d=structuredClone(fixture);d.query=u.searchParams.get('q');
+    if(scenario==='partial')d.partial_reason='timeout';
+    if(scenario==='short'){
+      d.profession.means={};d.profession.technologies.forEach(t=>{t.valid=t.name==='Rust';});
+      d.profession.matched=1;d.profession.coverage=100/d.profession.total;
+    }
+    if(scenario==='none'){d.profession.means={};d.profession.matched=0;d.profession.coverage=0;d.profession.technologies.forEach(t=>{t.valid=false;});}
+    return route.fulfill({json:d});
+  });
+  await page.goto(base,{waitUntil:'domcontentloaded'});
+  const q=id=>page.locator(id);
+  const search=async text=>{await q('#profession-input').fill(text);await q('#search [type=submit]').click();await q('#search-status').waitFor({state:'hidden',timeout:15000}).catch(()=>{});};
+  await search('Разработчик Rust');await q('.result-score').waitFor();
+  const result=await q('.result-value strong').innerText();
+  assert.equal(result,Number(fixture.profession.means.decay_index.toFixed(2)).toLocaleString('ru-RU'));
+  assert.equal(await q('.outlook-row').count(),3);
+  assert.equal(await q('.risk-sources details').count(),3);
+  assert.equal(await q('.result-method').getAttribute('open'),null);
+  assert.equal(await q('.calculation').getAttribute('open'),null);
+  assert(!(await q('#di-summary').innerText()).includes('·'));
+  assert(!(await q('#di-summary').innerText()).includes('—'));
+  assert(await q('.technology-outlook').innerText().then(s=>s.includes('не к числу вакансий')));
+  if(process.env.SDM_SCREENSHOTS&&[390,1280].includes(width))await q('.di-sheet').screenshot({path:`${process.env.SDM_SCREENSHOTS}/result-${width}.png`,style:'#header-shell,.scroll-progress{visibility:hidden!important}'});
+  for(const name of ['declining','rising','stable']){
+    const selector=`.outlook-row[data-trend=${name}]`,group=fixture.profession.technologies.filter(t=>t.valid&&t.forecast===name.toUpperCase());
+    if(group.length){await q(`${selector} summary`).click();assert.equal(await q(`${selector} li`).count(),group.length);await q(`${selector} summary`).click();}
+  }
+  await q('.risk-sources details summary').first().click();await q('.risk-sources details button').first().click();assert(await q('#vac-dossier').isVisible());await q('#vac-dossier button').first().click();
+  await q('.result-method>summary').click();assert(await q('.result-method').innerText().then(s=>s.includes('Точность оценки профессии пока не измерена')));await q('.result-method>summary').click();
+  await q('.pay-groups summary').click();assert((await q('.pay-groups').innerText()).includes('Без суммы'));await q('.pay-groups summary').click();
+  await q('.measure-save').click();assert((await q('.measurement-feedback').innerText()).includes('сохранён'));
+  await q('#saved-searches summary').click();page.once('dialog',d=>d.accept());await q('#saved-searches button').last().click();
+  const widths=await page.evaluate(()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]);assert.equal(widths[0],widths[1]);
+  assert(await q('.di-sheet').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  await search('Rust');assert((await q('.result-score').innerText()).includes('Индекс технологии'));const rust=fixture.profession.technologies.find(t=>t.name==='Rust');assert(rust.valid);assert.equal(await q('.result-value strong').innerText(),Number(rust.decay_index.toFixed(2)).toLocaleString('ru-RU'));
+  scenario='short';await search('Разработчик Rust');assert.equal(await q('.result-value strong').innerText(),'Нет оценки');assert((await q('.result-score').innerText()).includes('минимум три'));
+  await search('Rust');assert.equal(await q('.result-value strong').innerText(),Number(rust.decay_index.toFixed(2)).toLocaleString('ru-RU'));
+  scenario='none';await search('Rust');assert.equal(await q('.result-value strong').innerText(),'Нет оценки');assert.equal(await q('.result-actions').count(),0);
+  scenario='partial';await search('Разработчик Rust');assert.equal(await q('.measure-save').count(),0);
+  scenario='error';await q('#profession-input').fill('Ошибка');await q('#search [type=submit]').click();await q('#search-status').getByText('Время ожидания истекло').waitFor();assert(await q('#folio-workspace').isHidden());
+  assert.deepEqual(errors,[]);await page.close();console.log(width,'passed');
+ }
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="description" content="Проверьте риск устаревания профессии в 2027 году. Излом сопоставит технологии из вакансий hh.ru с прогнозом их распространённости и покажет расчёт индекса.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Излом — прогноз устаревания профессий на 2027 год</title>
+<title>Излом: прогноз актуальности навыков на 2027 год</title>
 <link rel="icon" type="image/svg+xml" href="/static/brand/vekha.svg?v=31">
 <meta name="theme-color" content="#f5f0ea">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Излом — прогноз технологий профессии на 2027 год">
+<meta property="og:title" content="Излом: прогноз технологий на 2027 год">
 <meta property="og:description" content="Посмотрите, какие технологии встречаются в вакансиях и у каких из них ожидается рост или спад.">
 {% if origin %}<link rel="canonical" href="{{ origin }}/"><meta property="og:url" content="{{ origin }}/">{% else %}<meta name="robots" content="noindex">{% endif %}
 <style>
@@ -1548,7 +1548,7 @@
     }
   }
 </style>
-<link rel="stylesheet" href="/static/css/editorial.css"><link rel="stylesheet" href="/static/css/folio.css?v=31.1"><link rel="stylesheet" href="/static/css/archive.css?v=reports1">
+<link rel="stylesheet" href="/static/css/editorial.css"><link rel="stylesheet" href="/static/css/folio.css?v=32-ui"><link rel="stylesheet" href="/static/css/archive.css?v=reports1">
 {% if not public %}<link rel="stylesheet" href="/static/css/account.css?v=v25a">{% endif %}
 </head>
 <body>
@@ -1565,7 +1565,7 @@
   <div class="header-shell" id="header-shell">
     <div class="container">
       <header>
-        <a href="#top" class="brand" aria-label="Излом — на главную">
+        <a href="#top" class="brand" aria-label="Излом, на главную">
           <img class="brand-mark" src="/static/brand/vekha.svg?v=31" alt="" width="30" height="30">
           <span class="brand-name">Излом</span>
         </a>
@@ -1596,10 +1596,10 @@
     <main id="top">
       <section class="hero">
         <h1 class="hero-title">
-          <span class="hero-line-wrap"><span class="hero-line" data-delay="0">Насколько устареет</span></span>
-          <span class="hero-line-wrap"><span class="hero-line" data-delay="120">ваша профессия?</span></span>
+          <span class="hero-line-wrap"><span class="hero-line" data-delay="0">Какие навыки</span></span>
+          <span class="hero-line-wrap"><span class="hero-line" data-delay="120">теряют актуальность?</span></span>
         </h1>
-        <p class="hero-lead">Введите профессию и выберите регион. Узнайте, какие технологии нужны работодателям на hh.ru сегодня и какие из них могут потерять популярность у разработчиков в 2027 году.</p>
+        <p class="hero-lead">Введите профессию или навык. Посмотрите, что требуют в вакансиях сегодня и как может измениться популярность технологий к 2027 году.</p>
         <div class="hero-cta-wrap">
           <a href="#analytics" class="btn-pill btn-pill-lg">
             <span>Проверить профессию</span>
@@ -1621,15 +1621,15 @@
           <div class="hero-essay">
             <div class="essay-block">
               <div class="essay-label">Откуда берётся прогноз</div>
-              <p class="essay-body">Излом находит технологии в вакансиях hh.ru. По опросам Stack Overflow и активности на GitHub модель оценивает, какие из них станут популярнее, а какие потеряют позиции.</p>
+              <p class="essay-body">Сопоставляем технологии из вакансий hh.ru с прогнозом по данным опросов Stack Overflow и открытым сигналам активности.</p>
             </div>
             <div class="essay-block">
               <div class="essay-label">Что меняется в вакансиях</div>
-              <p class="essay-body">Сохраните замер в этом браузере. Через неделю повторите поиск по той же профессии и региону, чтобы сравнить результаты.</p>
+              <p class="essay-body">Сохраните результат и повторите поиск через неделю, чтобы сравнить выборки.</p>
             </div>
             <div class="essay-block">
               <div class="essay-label">Как читать балл</div>
-              <p class="essay-body">Чем выше индекс, тем больше у технологий признаков устаревания. Это балл по шкале от 0 до 100. Вероятность исчезновения профессии он не измеряет.</p>
+              <p class="essay-body">Индекс от 0 до 100 показывает признаки устаревания технологий, а не вероятность потери работы.</p>
             </div>
           </div>
         </div>
@@ -1642,7 +1642,7 @@
         <div class="workspace-intro">
           <div>
             <h2 class="section-heading">Прогноз на 2027 год</h2>
-            <p class="workspace-sub">Для расчёта нужны хотя бы три технологии с индексом. Результат зависит от того, какие вакансии попали в выборку.</p>
+            <p class="workspace-sub">Найдите профессии и технологии, оцените риски и решите, какие навыки стоит изучать.</p>
           </div>
 
           <!-- Переключатель правой вкладки исторических данных временно отключён. -->
@@ -1657,7 +1657,7 @@
                   <circle cx="11" cy="11" r="8"></circle>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-                <input type="text" class="search-input" id="profession-input" name="q" required maxlength="120" placeholder="Например: Python-разработчик, Data Scientist, DevOps-инженер..." autocomplete="off" aria-label="Поиск профессии">
+                <input type="text" class="search-input" id="profession-input" name="q" required maxlength="120" placeholder="Профессия или навык, например Rust" autocomplete="off" aria-label="Поиск профессии или навыка">
               </div>
 
               
@@ -1678,20 +1678,20 @@
               </button>
             </form>
 
-            <small class="search-hint">Укажите только профессию или технологию. Запрос и регион передаются hh.ru. <a href="/privacy">Обработка данных</a></small>
+            <small class="search-hint">Запрос и регион передаются hh.ru. Не вводите личные данные. <a href="/privacy">Обработка данных</a></small>
             <div class="quick-chips" id="quick-chips">
-              <span class="quick-chips-label">Попробуйте поиск · Россия</span>
+              <span class="quick-chips-label">Примеры поиска по России</span>
 <button type="button" class="chip-btn" data-prof="rust" data-query="Разработчик Rust">Rust</button>
 <button type="button" class="chip-btn" data-prof="fastapi" data-query="Разработчик FastAPI">FastAPI</button>
 <button type="button" class="chip-btn" data-prof="delphi" data-query="Разработчик Delphi">Delphi</button>
-<small class="chip-footnote">Нажмите, чтобы получить вакансии по всей России.</small></div>
+</div>
 
             <!-- Контрол года для вкладки «Исторический датасет» -->
             <!-- Вторая вкладка истории, её ползунок и графики временно отключены. -->
           </div><details id="saved-searches" hidden><summary>Мои замеры</summary><div></div></details><p id="search-status" role="status"></p><div id="vacancy-result" role="status"></div><div id="folio-workspace" hidden>
-<section class="di-sheet"><small>Излом · Прогноз 2027</small><h2 id="di-title"></h2><div id="di-summary"></div></section>
+<section class="di-sheet"><small>Прогноз на 2027 год</small><h2 id="di-title"></h2><div id="di-summary"></div></section>
 {% if not public %}<section id="report-tools" aria-label="Еженедельный отчёт" hidden></section>{% endif %}
-<section class="folio-layout"><svg id="folio-arrow" aria-hidden="true"><defs><marker id="nib" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8L3 4Z" fill="#87273f"/></marker></defs><path id="arrow-ink" fill="none" stroke="#87273f" stroke-width="1.8" marker-end="url(#nib)"/><circle id="arrow-dot" r="4" fill="#87273f" stroke="#fff4db"/></svg><div class="map-paper"><div id="vac-map" aria-label="Интерактивная схема вакансий"></div><div class="map-caption"><small>ТАБЛИЦА I · ВАКАНСИИ</small><strong id="map-label"></strong></div><svg class="map-compass" viewBox="0 0 100 100" aria-hidden="true">
+<section class="folio-layout"><svg id="folio-arrow" aria-hidden="true"><defs><marker id="nib" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8L3 4Z" fill="#87273f"/></marker></defs><path id="arrow-ink" fill="none" stroke="#87273f" stroke-width="1.8" marker-end="url(#nib)"/><circle id="arrow-dot" r="4" fill="#87273f" stroke="#fff4db"/></svg><div class="map-paper"><div id="vac-map" aria-label="Интерактивная схема вакансий"></div><div class="map-caption"><small>Вакансии</small><strong id="map-label"></strong></div><svg class="map-compass" viewBox="0 0 100 100" aria-hidden="true">
           <circle cx="50" cy="50" r="38" fill="none" stroke="#53493f" stroke-width="0.8" stroke-dasharray="2 2"/>
           <circle cx="50" cy="50" r="30" fill="none" stroke="#53493f" stroke-width="0.6"/>
           <polygon points="50,8 55,45 50,50 45,45" fill="#7a1f2b"/>
@@ -1704,14 +1704,14 @@
           <text x="4" y="53" text-anchor="middle" font-family="Tinos, serif" font-size="7" fill="#53493f">W</text>
         </svg><button id="fit-map" type="button" aria-label="Показать всю выборку">⊙</button></div><aside id="vac-dossier" hidden></aside></section>
 <div class="map-ledger"><p id="map-note"></p><details><summary>Указатель вакансий</summary><label>Выбрать досье <select id="vac-picker"></select></label></details></div>
-<section class="calculation"><small>РАСЧЁТ ПО ВЫБОРКЕ</small><h2 id="calc-name"></h2><div id="calc-lines"></div><details><summary>Посмотреть входящие технологии</summary><div id="di-tech"></div></details></section></div></div></section>
+<details class="calculation"><summary>Подробный расчёт по выборке</summary><h2 id="calc-name"></h2><div id="calc-lines"></div><details><summary>Посмотреть входящие технологии</summary><div id="di-tech"></div></details></details></div></div></section>
 <section class="index-plate" aria-labelledby="index-guide">
-<div class="guide-intro"><div><small>Как читать результат</small><h2 id="index-guide">Что означает<br><i>Decay Index?</i></h2></div><p>Индекс устаревания профессии — средний балл технологий из вакансий. Для каждой технологии мы учитываем три показателя.</p></div>
+<div class="guide-intro"><div><small>Как читать результат</small><h2 id="index-guide">Что означает<br><i>Decay Index?</i></h2></div><p>Индекс профессии рассчитывается как среднее по технологиям из вакансий. У каждой технологии три показателя.</p></div>
 <ol class="guide-signals">
 <li><div><small>Adoption</small><h3>Много ли людей этим пользуются?</h3><p>Смотрим, сколько разработчиков отметили технологию в опросе. Затем сравниваем её популярность с другими технологиями той же категории.</p></div><em>15%</em></li>
-<li><div><small>Momentum</small><h3>Станет ли пользователей больше?</h3><p>Модель оценивает, как изменится доля пользователей к 2027 году. Если изменений не ожидается, технология получает 50 баллов из 100. Прогноз роста даёт больше баллов, снижения — меньше.</p></div><em>55%</em></li>
+<li><div><small>Momentum</small><h3>Станет ли пользователей больше?</h3><p>Модель оценивает, как изменится доля пользователей к 2027 году. Если изменений не ожидается, технология получает 50 баллов из 100. Прогноз роста даёт больше баллов, прогноз снижения даёт меньше.</p></div><em>55%</em></li>
 <li><div><small>Loyalty</small><h3>Хотят ли с ней работать дальше?</h3><p>Берём тех, кто уже пользуется технологией. Если 70 из 100 хотят продолжать, этот показатель равен 70 баллам.</p></div><em>30%</em></li></ol>
-<p class="guide-end"><b>Почему индекс может быть высоким?</b> Чем ниже эти три показателя, тем больше баллов набирает Decay Index. Сильнее всего влияет прогноз изменения популярности: на него приходится 55% оценки. Индекс профессии — среднее по технологиям из её вакансий.</p></section>{% if not public %}<section class="guess" id="guess"><div><small>Игра по зарплатному опросу</small><h2>Выше или ниже?</h2><p id="guess-question">Подбираем наблюдения…</p></div><div><div id="guess-buttons"><button type="button" data-guess="up" disabled>Выше ↑</button><button type="button" data-guess="down" disabled>Ниже ↓</button></div><p id="guess-answer" role="status"></p><button hidden id="guess-next" type="button">Следующая пара →</button></div></section>{% endif %}<section class="method" id="how-it-works">
+<p class="guide-end"><b>Почему индекс может быть высоким?</b> Чем ниже эти три показателя, тем больше баллов набирает Decay Index. Сильнее всего влияет прогноз изменения популярности: на него приходится 55% оценки. Индекс профессии рассчитывается по среднему баллу технологий из её вакансий.</p></section>{% if not public %}<section class="guess" id="guess"><div><small>Игра по зарплатному опросу</small><h2>Выше или ниже?</h2><p id="guess-question">Подбираем наблюдения…</p></div><div><div id="guess-buttons"><button type="button" data-guess="up" disabled>Выше ↑</button><button type="button" data-guess="down" disabled>Ниже ↓</button></div><p id="guess-answer" role="status"></p><button hidden id="guess-next" type="button">Следующая пара →</button></div></section>{% endif %}<section class="method" id="how-it-works">
         <h2 class="section-heading">Как это работает</h2>
 
         <div class="tabs-wrap">
@@ -1766,7 +1766,7 @@
       <!-- Для кого это -->
       <section class="audience" id="who-its-for">
         <h2 class="section-heading">Для кого это</h2>
-        <p class="audience-desc">Для разработчиков, инженеров и технических специалистов, которые хотят понимать, как эволюционируют их навыки — и куда направить фокус дальше. Нажмите на роль, чтобы загрузить её профиль в аналитике выше.</p>
+        <p class="audience-desc">Для разработчиков и технических специалистов, которые планируют обучение. Выберите роль, чтобы посмотреть вакансии.</p>
 
         <div class="audience-list" id="audience-list">
           <div class="audience-highlight" id="audience-highlight"></div>
@@ -1810,7 +1810,7 @@
       </section>
 
       <section class="closing">
-        <h2 class="closing-title">Как изменится<br>ваша профессия?</h2>
+        <h2 class="closing-title">Какие навыки стоит<br>изучать дальше?</h2>
         <div class="closing-cta">
           <a href="#analytics" class="btn-pill btn-pill-lg btn-pill-closing">
             <span>Перейти к аналитике</span>
@@ -2176,5 +2176,5 @@
 })();
 </script>
 <!-- Контроллер второй вкладки workspace.js временно отключён. -->
-<script defer src="/static/js/folio.js?v=31.1"></script><script defer src="/static/js/analytics.js?v=31"></script>{% if not public %}<script defer src="/static/js/account.js?v=31"></script>{% endif %}<script defer src="/static/js/guess.js?v=31"></script></body>
+<script defer src="/static/js/folio.js?v=32-ui"></script><script defer src="/static/js/analytics.js?v=32-ui"></script>{% if not public %}<script defer src="/static/js/account.js?v=32-ui"></script>{% endif %}<script defer src="/static/js/guess.js?v=32-ui"></script></body>
 </html>

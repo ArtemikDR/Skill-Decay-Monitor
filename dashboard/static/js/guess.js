@@ -23,7 +23,7 @@ function startGame(){
 }
 function showRound(){
   const r=deck[round];locked=false;
-  byId('guess-question').textContent=r?(round+1)+' / '+deck.length+' · '+r.name+'. В '+r.first+' году медиана составила '+fmt(r.a)+' USD. Какой она стала в '+r.year+'?':'Для игры нужны данные двух лет.';
+  byId('guess-question').textContent=r?(round+1)+' / '+deck.length+': '+r.name+'. В '+r.first+' году медиана составила '+fmt(r.a)+' USD. Какой она стала в '+r.year+'?':'Для игры нужны данные двух лет.';
   byId('guess-answer').textContent='';byId('guess-next').hidden=true;
   answers.forEach(b=>b.disabled=!r);
 }
@@ -31,7 +31,7 @@ answers.forEach(b=>b.onclick=()=>{
   if(locked||!deck[round])return;locked=true;
   const r=deck[round],right=(r.b>r.a)===(b.dataset.guess==='up');
   points+=Number(right);answers.forEach(x=>x.disabled=true);
-  byId('guess-answer').textContent=(right?'Верно. ':'В этот раз иначе. ')+r.year+' · '+fmt(r.b)+' USD. Счёт '+points+' / '+(round+1)+'.';
+  byId('guess-answer').textContent=(right?'Верно. ':'В этот раз иначе. ')+r.year+': '+fmt(r.b)+' USD. Счёт '+points+' / '+(round+1)+'.';
   byId('guess-next').hidden=false;byId('guess-next').textContent=round+1===deck.length?'Сыграть ещё раз':'Следующая пара →';
 });
 byId('guess-next').onclick=()=>{if(++round===deck.length)startGame();else showRound();};

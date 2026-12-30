@@ -78,13 +78,13 @@ window.vekhaAccount = (() => {
       const login=field(form,'Логин','login','text','username');
       if(register)field(form,'Электронная почта','email','email','email');
       field(form,'Пароль','password','password',register?'new-password':'current-password');
-      if(register)form.append(el('small','Логин — 3–32 латинские буквы, цифры или _. Пароль — от 12 до 128 символов. Почта нужна для подтверждения и выбранных вами отчётов.'));
+      if(register)form.append(el('small','Логин: от 3 до 32 латинских букв, цифр или _. Пароль: от 12 до 128 символов. Почта нужна для подтверждения и выбранных вами отчётов.'));
       submit(form,register?'Зарегистрироваться':'Войти',register?'register':'login');
       body.append(action(register?'Уже есть аккаунт':'Создать аккаунт',()=>renderAccount(!register)));
       login.focus();return;
     }
     title.textContent=user.login;
-    if(user.verified)body.append(el('p',user.email+' · почта подтверждена'));
+    if(user.verified)body.append(el('p',user.email+' (почта подтверждена)'));
     else{
       const update=el('form');
       const email=field(update,'Почта для отчётов','email','email','email');email.value=user.email||'';
@@ -107,8 +107,8 @@ window.vekhaAccount = (() => {
     for(const item of user.reports){
       const row=el('div');row.className='report-row';
       const remove=action('Убрать',()=>request('reports',{remove:item.id},'Навык убран.'));
-      remove.setAttribute('aria-label','Убрать '+item.skill+' · '+item.query+' · '+areas[item.area]);
-      row.append(el('span',item.skill+' · '+item.query+' · '+areas[item.area]),remove);
+      remove.setAttribute('aria-label','Убрать '+item.skill+' ('+item.query+', '+areas[item.area]+')');
+      row.append(el('span',item.skill+' ('+item.query+', '+areas[item.area]+')'),remove);
       body.append(row);
     }
     if(user.reports.length)body.append(el('small','Чтобы отключить отчёты, уберите все навыки.'));
@@ -129,7 +129,7 @@ window.vekhaAccount = (() => {
     }
     if(!user.email){row.append(el('span','Для отчёта укажите электронную почту.'),action('Указать почту',open));return;}
     const label=el('label','Навык для отчёта'), select=el('select');
-    for(const t of choices)select.add(new Option(t.name+' · '+t.count,t.name));
+    for(const t of choices)select.add(new Option(t.name+' (вакансий: '+t.count+')',t.name));
     if(choices.some(t=>t.name===activeSkill))select.value=activeSkill;
     label.append(select);
     const toggle=action('',null,true);
@@ -145,10 +145,10 @@ window.vekhaAccount = (() => {
     select.onchange=change;change();
     row.append(label,toggle);
     const info=el('div');info.className='report-info';
-    info.append(el('span',query+' · '+areas[area]+' · по понедельникам'));
+    info.append(el('span',query+' ('+areas[area]+'), по понедельникам'));
     if(!state.mail_ready)info.append(el('span','Доставка пока не подключена. Список сохранится в профиле.'));
     else if(!user.verified)info.append(action('Подтвердите почту для отправки',open));
-    else info.append(el('span','Получатель — '+user.email));
+    else info.append(el('span','Получатель: '+user.email));
     tools.insertBefore(info,note);
   }
   opener.onclick=open;
