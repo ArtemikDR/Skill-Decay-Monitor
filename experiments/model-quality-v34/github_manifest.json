@@ -1,0 +1,78 @@
+{
+  "2023": {
+    "commit": "df08f35529346988283f6f3c4df3b6ef17a64b48",
+    "published": "2023-09-20",
+    "latest_quarter": 1,
+    "files": {
+      "developers.csv": {
+        "sha256": "92077e23e3170aa6921458e33b9cc0449181ea93b6d403f9b1202a30eb1396d5",
+        "bytes": 45900
+      },
+      "languages.csv": {
+        "sha256": "dcd2e26435dda79f3589df37bd0ce350b7de9f1739a01ead696165051d3cd438",
+        "bytes": 2636742
+      },
+      "topics.csv": {
+        "sha256": "4ee53c68407048c9869f7f566403210e59db6a0c7f464f940484ad26477dfbc8",
+        "bytes": 840374
+      }
+    }
+  },
+  "2024": {
+    "commit": "8f7b24a39d386e63bbeae067ac5185158c19996c",
+    "published": "2024-07-16",
+    "latest_quarter": 1,
+    "files": {
+      "developers.csv": {
+        "sha256": "724579edf52d73fa5103d31eb382fdf5c8e92a624f293bdaa1a65c101bdf6bc1",
+        "bytes": 60747
+      },
+      "languages.csv": {
+        "sha256": "c857608c0ddd2e2b63c135109dcb9c22c00a60cd53d9524e3544cbd5f4460e0c",
+        "bytes": 3739234
+      },
+      "topics.csv": {
+        "sha256": "fb27d428ad57ca11d634cf8c9fa5fdd194684bd621957eb1258524e125c400a1",
+        "bytes": 1171713
+      }
+    }
+  },
+  "2025": {
+    "commit": "9dd7cfeb2fa4fb4829b120853a29164f4ead11b6",
+    "published": "2025-11-04",
+    "latest_quarter": 2,
+    "files": {
+      "developers.csv": {
+        "sha256": "32d24985974438a9fb0f83e9c8fed97b68546208052bafbc4493a00bfdbe0e72",
+        "bytes": 79126
+      },
+      "languages.csv": {
+        "sha256": "25d8e08b5c88176e7b0f7dca002858364a610cfa4c608c0bbb34bc132f28a458",
+        "bytes": 4955749
+      },
+      "topics.csv": {
+        "sha256": "d5d899922615962ee658a7183f21ed4fda2740ead4c17bf914569aa0d1de8885",
+        "bytes": 1579767
+      }
+    }
+  },
+  "2026": {
+    "commit": "8d31adc0dd85e8580c2e4659a3c5ddc888abdc44",
+    "published": "2026-11-24",
+    "latest_quarter": 2,
+    "files": {
+      "developers.csv": {
+        "sha256": "395af35bf695a783fedf8618e5e6ac84c10956193271251ef6db26054ecb953f",
+        "bytes": 94064
+      },
+      "languages.csv": {
+        "sha256": "72932bc0f65f469f2f53a1b020d07bbd27cd1df6917809143ae6171e1b3aecaa",
+        "bytes": 6154689
+      },
+      "topics.csv": {
+        "sha256": "861d5e5640ea210ce413f5b98ea826882a81b7c7641ac4f7e91e2df2c2104446",
+        "bytes": 2073756
+      }
+    }
+  }
+}
