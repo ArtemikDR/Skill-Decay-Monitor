@@ -44,6 +44,7 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
   });
   await page.goto(base,{waitUntil:'domcontentloaded'});
   const q=id=>page.locator(id);
+  assert.equal(await q('#guess').count(),0);
   const search=async text=>{await q('#profession-input').fill(text);await q('#search [type=submit]').click();await q('#search-status').waitFor({state:'hidden',timeout:15000}).catch(()=>{});};
   await q('#profession-input').fill('Разработчик Rust');
   await q('#search [type=submit]').click();
@@ -87,6 +88,7 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
   await search('Rust');assert.equal(await q('.result-value strong').innerText(),Number(rust.decay_index.toFixed(2)).toLocaleString('ru-RU'));
   scenario='none';await search('Rust');assert.equal(await q('.result-value strong').innerText(),'Нет оценки');assert.equal(await q('.result-actions').count(),0);
   scenario='partial';await search('Разработчик Rust');assert.equal(await q('.measure-save').count(),0);
+  await q('#quick-chips button[data-prof=rust]').click();await q('.result-score').waitFor();assert.equal(await q('#di-title').innerText(),'Разработчик Rust');
   scenario='retry';await q('#profession-input').fill('Rust');await q('#search [type=submit]').click();
   await q('#search-status').getByText(/Повторим запрос/).waitFor();
   assert(await q('#search-wait-art').isVisible());
@@ -99,7 +101,8 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
  }
  // Missing JavaScript must not trigger a navigation or a blank result.
  for(const missing of ['analytics.js','folio.js']){
-  const page=await browser.newPage({viewport:{width:1280,height:900}});
+  const page=await browser.newPage({viewport:{width:1280,height:900}}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>{
     const u=new URL(route.request().url());
     if(u.origin!==base || u.pathname.endsWith('/'+missing))return route.abort();
@@ -115,6 +118,7 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
   await form.evaluate(f=>f.requestSubmit()); // Also guard programmatic submit.
   assert.equal(page.url(),base+'/');
   assert((await page.locator('#search-status').innerText()).includes('Модуль поиска не загрузился'));
+  assert.deepEqual(errors,[]);
   await page.close();
   console.log('Blocked '+missing+' handled');
  }

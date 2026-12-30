@@ -1,5 +1,8 @@
 // Профиль Излома. Почта и выбор навыков хранятся на сервере.
 window.vekhaAccount = (() => {
+  // The account UI must not depend on the search script initializing.
+  const byId=id=>document.getElementById(id);
+  const el=(tag,text)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;return node;};
   const panel=byId('account-dialog'), title=byId('account-title'), body=byId('account-body');
   const status=byId('account-status'), tools=byId('report-tools'), opener=byId('account-open');
   const areas={'113':'Вся Россия','1':'Москва','2':'Санкт-Петербург'};

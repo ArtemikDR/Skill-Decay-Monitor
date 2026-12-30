@@ -1548,7 +1548,7 @@
     }
   }
 </style>
-<link rel="stylesheet" href="/static/css/editorial.css"><link rel="stylesheet" href="/static/css/folio.css?v=34-init"><link rel="stylesheet" href="/static/css/archive.css?v=reports1">
+<link rel="stylesheet" href="/static/css/editorial.css?v=35-clean"><link rel="stylesheet" href="/static/css/folio.css?v=34-init"><link rel="stylesheet" href="/static/css/archive.css?v=reports1">
 {% if not public %}<link rel="stylesheet" href="/static/css/account.css?v=v25a">{% endif %}
 </head>
 <body>
@@ -1749,7 +1749,7 @@
 <li><div><small>Adoption</small><h3>Много ли людей этим пользуются?</h3><p>Смотрим, сколько разработчиков отметили технологию в опросе. Затем сравниваем её популярность с другими технологиями той же категории.</p></div><em>15%</em></li>
 <li><div><small>Momentum</small><h3>Станет ли пользователей больше?</h3><p>Модель оценивает, как изменится доля пользователей к 2027 году. Если изменений не ожидается, технология получает 50 баллов из 100. Прогноз роста даёт больше баллов, прогноз снижения даёт меньше.</p></div><em>55%</em></li>
 <li><div><small>Loyalty</small><h3>Хотят ли с ней работать дальше?</h3><p>Берём тех, кто уже пользуется технологией. Если 70 из 100 хотят продолжать, этот показатель равен 70 баллам.</p></div><em>30%</em></li></ol>
-<p class="guide-end"><b>Почему индекс может быть высоким?</b> Чем ниже эти три показателя, тем больше баллов набирает Decay Index. Сильнее всего влияет прогноз изменения популярности: на него приходится 55% оценки. Индекс профессии рассчитывается по среднему баллу технологий из её вакансий.</p></section>{% if not public %}<section class="guess" id="guess"><div><small>Игра по зарплатному опросу</small><h2>Выше или ниже?</h2><p id="guess-question">Подбираем наблюдения…</p></div><div><div id="guess-buttons"><button type="button" data-guess="up" disabled>Выше ↑</button><button type="button" data-guess="down" disabled>Ниже ↓</button></div><p id="guess-answer" role="status"></p><button hidden id="guess-next" type="button">Следующая пара →</button></div></section>{% endif %}<section class="method" id="how-it-works">
+<p class="guide-end"><b>Почему индекс может быть высоким?</b> Чем ниже эти три показателя, тем больше баллов набирает Decay Index. Сильнее всего влияет прогноз изменения популярности: на него приходится 55% оценки. Индекс профессии рассчитывается по среднему баллу технологий из её вакансий.</p></section><section class="method" id="how-it-works">
         <h2 class="section-heading">Как это работает</h2>
 
         <div class="tabs-wrap">
@@ -2239,5 +2239,5 @@
 })();
 </script>
 <!-- Контроллер второй вкладки workspace.js временно отключён. -->
-<script defer src="/static/js/folio.js?v=34-init"></script><script defer src="/static/js/analytics.js?v=34-init"></script>{% if not public %}<script defer src="/static/js/account.js?v=32-ui"></script>{% endif %}<script defer src="/static/js/guess.js?v=34-init"></script></body>
+<script defer src="/static/js/folio.js?v=34-init"></script><script defer src="/static/js/analytics.js?v=35-clean"></script>{% if not public %}<script defer src="/static/js/account.js?v=35-clean"></script>{% endif %}</body>
 </html>

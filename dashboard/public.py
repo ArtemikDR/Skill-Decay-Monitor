@@ -28,7 +28,7 @@ from dashboard.services import forecast, profession
 
 STATIC = frozenset({
     "brand/vekha.svg", "css/editorial.css", "css/folio.css", "css/archive.css",
-    "js/folio.js", "js/analytics.js", "js/guess.js", "images/vacancy-map-02.webp",
+    "js/folio.js", "js/analytics.js", "images/vacancy-map-02.webp",
 })
 ROUTES = frozenset({"home","health_check","ready","vacancies","privacy","robots","sitemap","model_data"})
 CONTACT = re.compile(r"[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+")

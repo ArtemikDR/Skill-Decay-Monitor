@@ -1,36 +1,10 @@
 const byId = id => document.getElementById(id);
 const number = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 3});
 const fmt = value => value == null ? 'Нет данных' : number.format(value);
-const labels = {RISING:'Растущий', STABLE:'Стабильный', DECLINING:'Угасающий', OBSOLETE:'Устаревающий', UNKNOWN:'Недостаточно данных'};
 function el(tag, text) {
   const node = document.createElement(tag);
   if (text != null) node.textContent = text;
   return node;
-}
-function table(headings, rows) {
-  const box = el('div');
-  box.className = 'scroll-table';
-  const grid = el('table');
-  const header = grid.createTHead().insertRow();
-  headings.forEach(title => header.append(el('th',title)));
-  const body = grid.createTBody();
-  rows.forEach(values => {
-    const row = body.insertRow();
-    values.forEach(value => row.insertCell().append(value ?? 'Нет данных'));
-  });
-  box.append(grid);
-  return box;
-}
-function readings(values) {
-  const grid = el('div');
-  grid.className = 'readings';
-  for (const [title,value] of values) {
-    const item = el('div',title);
-    item.className = 'reading';
-    item.append(el('strong',value));
-    grid.append(item);
-  }
-  return grid;
 }
 async function fetchData(url) {
   const response = await fetch(url,{signal:AbortSignal.timeout(48000)});
@@ -44,42 +18,6 @@ async function fetchData(url) {
   }
   return data;
 }
-let histories = {};
-function renderHistory() {
-  const out = byId('history-result');
-  out.replaceChildren();
-  for (const name of new Set([byId('skill').value,byId('second').value].filter(Boolean))) {
-    const h = histories[name];
-    out.append(el('h3',name));
-    if (h.error) {
-      out.append(el('p',h.error + ' Записей: ' + fmt(h.total_vacancies)));
-      continue;
-    }
-    out.append(readings([['Decay Index',fmt(h.decay_index)],['Записей',fmt(h.total_vacancies)],['Изменение зарплаты',fmt(h.salary_growth_rate)+' %'],['Изменение числа записей',fmt(h.demand_velocity)+' ×']]));
-    out.append(el('p','Категория по модели: '+labels[h.classification]));
-    if (h.vacancy_counts.some(count => count < 10)) out.append(el('p','Малая выборка: хотя бы за один год найдено меньше 10 записей. Индекс чувствителен к отдельным наблюдениям.'));
-    const chart = el('div');
-    chart.className = 'spark';
-    chart.setAttribute('aria-hidden','true');
-    const max = Math.max(...h.median_salaries,1);
-    h.years.forEach((year,i) => {
-      const bar = el('span');
-      bar.style.height = (100*h.median_salaries[i]/max)+'%';
-      bar.title = year+': '+fmt(h.median_salaries[i])+' USD';
-      chart.append(bar);
-    });
-    out.append(el('h3','Медианная зарплата по годам'),chart,table(['Год','Медиана, USD','Записей'],h.years.map((year,i)=>[year,fmt(h.median_salaries[i]),fmt(h.vacancy_counts[i])])));
-  }
-}
-async function loadHistory() {
-  try {
-    const data = await fetchData('/api/history');
-    histories = data.skills;
-    window.dispatchEvent(new Event('history-ready'));
-  } catch { byId('guess-question').textContent='История зарплат временно недоступна.'; }
-}
-if(byId('guess-question'))loadHistory();
-
 function vacancyLink(value) {
   try {
     const url = new URL(value);
@@ -166,3 +104,14 @@ if(typeof renderFolio==='function' && typeof measurementDate==='function'){
   readyForm.querySelector('button[type="submit"]').disabled=false;
   byId('search-status').textContent='';
 }
+
+// Search shortcuts: same form, same request path.
+const professionForm=document.getElementById('search');
+window.selectLabProfession = key => {
+  if(professionForm.querySelector('[type=submit]').disabled) return;
+  const chip=[...document.querySelectorAll('#quick-chips button')].find(b=>b.dataset.prof===key);
+  document.getElementById('profession-input').value=chip?.dataset.query || ({python:'Python-разработчик',ds:'Data Scientist',devops:'DevOps-инженер',pm:'Product Manager'})[key] || key;
+  if(chip)document.getElementById('region-select').value='113';
+  professionForm.requestSubmit();
+};
+document.querySelectorAll('#quick-chips button').forEach(b=>b.onclick=()=>window.selectLabProfession(b.dataset.prof));
