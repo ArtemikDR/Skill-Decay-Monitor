@@ -1,0 +1,104 @@
+category,skill,tag
+Languages,Swift,swift
+Platforms,iOS,ios
+Languages,SQL,sql
+Languages,Ruby,ruby
+Languages,Python,python
+Languages,JavaScript,javascript
+Databases,MySQL,mysql
+Databases,SQLite,sqlite
+Platforms,Amazon Web Services (AWS),amazon-web-services
+Languages,Java,java
+Languages,PHP,php
+Languages,R,r
+Languages,Matlab,matlab
+Databases,SQL Server,sql-server
+Databases,MongoDB,mongodb
+Databases,Redis,redis
+Platforms,Linux Desktop,linux
+Platforms,Windows Desktop,windows
+Platforms,Mac OS,macos
+Languages,Rust,rust
+Languages,Haskell,haskell
+Databases,PostgreSQL,postgresql
+Languages,C#,c#
+Platforms,Android,android
+Platforms,Microsoft Azure,azure
+Languages,Objective-C,objective-c
+Languages,C++,c++
+Languages,C,c
+Languages,Assembly,assembly
+Languages,VB.NET,vb.net
+Databases,Oracle,oracle-database
+Languages,Perl,perl
+Platforms,WordPress,wordpress
+Languages,Scala,scala
+Languages,TypeScript,typescript
+Languages,VBA,vba
+Languages,Go,go
+Languages,Dart,dart
+Languages,CSS,css
+Languages,HTML,html
+Platforms,Linux,linux
+Platforms,Firebase,firebase
+Platforms,Azure,azure
+Languages,Bash/Shell,bash
+Platforms,Windows Desktop or Server,windows
+Platforms,Heroku,heroku
+Databases,Elasticsearch,elasticsearch
+Languages,Kotlin,kotlin
+Databases,Google BigQuery,google-bigquery
+Platforms,Google Cloud Platform/App Engine,google-cloud-platform
+Platforms,MacOS,macos
+Platforms,Windows,windows
+Web,Django,django
+Web,Flask,flask
+Web,jQuery,jquery
+Web,React,reactjs
+Web,Express,express
+Web,Spring,spring
+Platforms,Google Cloud,google-cloud-platform
+Platforms,Docker,docker
+Databases,Microsoft SQL Server,sql-server
+Web,ASP.NET,asp.net
+Databases,Firebase,firebase
+Web,Vue,vue.js
+Web,Laravel,laravel
+Platforms,Kubernetes,kubernetes
+Web,Angular,angular
+Web,Angular.js,angularjs
+Web,Symfony,symfony
+Languages,Node.js,node.js
+Languages,PowerShell,powershell
+Databases,Cloud Firestore,google-cloud-firestore
+Web,Node.js,node.js
+Web,Next.js,next.js
+Languages,MATLAB,matlab
+Web,Nuxt.js,nuxt.js
+Web,Blazor,blazor
+Languages,Bash/Shell (all shells),bash
+Web,WordPress,wordpress
+Databases,BigQuery,google-bigquery
+Web,AngularJS,angularjs
+Languages,Visual Basic (.Net),vb.net
+Databases,Microsoft Access,ms-access
+Web,CodeIgniter,codeigniter
+Platforms,Gradle,gradle
+Platforms,Maven (build tool),maven
+Platforms,Terraform,terraform
+Platforms,npm,npm
+Platforms,Pip,pip
+Platforms,Webpack,webpack
+Platforms,Bun,bun
+Platforms,Ansible,ansible
+Platforms,Docker / Docker Compose,docker
+Platforms,pip,pip
+Platforms,Maven,maven
+Platforms,CMake,cmake
+IDE,Eclipse,eclipse
+IDE,IPython/Jupyter,jupyter-notebook
+IDE,IntelliJ IDEA,intellij-idea
+IDE,RStudio,rstudio
+IDE,Visual Studio Code,vs-code
+IDE,Xcode,xcode
+IDE,Jupyter Notebook/JupyterLab,jupyter-notebook

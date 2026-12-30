@@ -1,0 +1,1193 @@
+{
+  "coverage": [
+    {
+      "year": 2024,
+      "n": 167,
+      "tag": 64,
+      "tag_declines": 5,
+      "any_source": 104
+    },
+    {
+      "year": 2025,
+      "n": 117,
+      "tag": 60,
+      "tag_declines": 5,
+      "any_source": 92
+    },
+    {
+      "year": 2026,
+      "n": 153,
+      "tag": 65,
+      "tag_declines": 20,
+      "any_source": 103
+    }
+  ],
+  "base_models": 54,
+  "rules": 648,
+  "selected": {
+    "base": "base__hgb__b0.25__d1",
+    "tag": "tag__hgb__b0.25__d0.8",
+    "tag_rank": "tag_rank__hgb__b0.25__d0.8",
+    "external_control": "external_control__hgb__b0.25__d1",
+    "all_sources": "all_sources__hgb__b0.25__d0.8",
+    "all_rank": "all_rank__lr0.03__b0.25__d1",
+    "overall": "external_control__hgb__b0.25__d1"
+  },
+  "metrics": {
+    "base": {
+      "candidate": "base__hgb__b0.25__d1",
+      "development": {
+        "forecast": {
+          "n": 284,
+          "macro_f1": 0.48109062526492424,
+          "accuracy": 0.5422535211267606,
+          "declining": {
+            "found": 20,
+            "false": 46,
+            "missed": 21,
+            "recall": 0.4878048780487805,
+            "precision": 0.30303030303030304
+          },
+          "stable": {
+            "found": 105,
+            "false": 65,
+            "missed": 47,
+            "recall": 0.6907894736842105,
+            "precision": 0.6176470588235294
+          },
+          "rising": {
+            "found": 29,
+            "false": 19,
+            "missed": 62,
+            "recall": 0.31868131868131866,
+            "precision": 0.6041666666666666
+          }
+        },
+        "v32": {
+          "n": 284,
+          "macro_f1": 0.45744927022531745,
+          "accuracy": 0.5140845070422535,
+          "declining": {
+            "found": 19,
+            "false": 57,
+            "missed": 22,
+            "recall": 0.4634146341463415,
+            "precision": 0.25
+          },
+          "stable": {
+            "found": 98,
+            "false": 64,
+            "missed": 54,
+            "recall": 0.6447368421052632,
+            "precision": 0.6049382716049383
+          },
+          "rising": {
+            "found": 29,
+            "false": 17,
+            "missed": 62,
+            "recall": 0.31868131868131866,
+            "precision": 0.6304347826086957
+          }
+        }
+      },
+      "test_2026": {
+        "forecast": {
+          "n": 153,
+          "macro_f1": 0.6065192465192465,
+          "accuracy": 0.6013071895424836,
+          "declining": {
+            "found": 29,
+            "false": 33,
+            "missed": 9,
+            "recall": 0.7631578947368421,
+            "precision": 0.46774193548387094
+          },
+          "stable": {
+            "found": 39,
+            "false": 9,
+            "missed": 45,
+            "recall": 0.4642857142857143,
+            "precision": 0.8125
+          },
+          "rising": {
+            "found": 24,
+            "false": 19,
+            "missed": 7,
+            "recall": 0.7741935483870968,
+            "precision": 0.5581395348837209
+          }
+        },
+        "v32": {
+          "n": 153,
+          "macro_f1": 0.670584413102473,
+          "accuracy": 0.6797385620915033,
+          "declining": {
+            "found": 24,
+            "false": 14,
+            "missed": 14,
+            "recall": 0.631578947368421,
+            "precision": 0.631578947368421
+          },
+          "stable": {
+            "found": 57,
+            "false": 21,
+            "missed": 27,
+            "recall": 0.6785714285714286,
+            "precision": 0.7307692307692307
+          },
+          "rising": {
+            "found": 23,
+            "false": 14,
+            "missed": 8,
+            "recall": 0.7419354838709677,
+            "precision": 0.6216216216216216
+          }
+        }
+      },
+      "all": {
+        "forecast": {
+          "n": 437,
+          "macro_f1": 0.5351479224435406,
+          "accuracy": 0.562929061784897,
+          "declining": {
+            "found": 49,
+            "false": 79,
+            "missed": 30,
+            "recall": 0.620253164556962,
+            "precision": 0.3828125
+          },
+          "stable": {
+            "found": 144,
+            "false": 74,
+            "missed": 92,
+            "recall": 0.6101694915254238,
+            "precision": 0.6605504587155964
+          },
+          "rising": {
+            "found": 53,
+            "false": 38,
+            "missed": 69,
+            "recall": 0.4344262295081967,
+            "precision": 0.5824175824175825
+          }
+        },
+        "v32": {
+          "n": 437,
+          "macro_f1": 0.534724477431564,
+          "accuracy": 0.5720823798627003,
+          "declining": {
+            "found": 43,
+            "false": 71,
+            "missed": 36,
+            "recall": 0.5443037974683544,
+            "precision": 0.37719298245614036
+          },
+          "stable": {
+            "found": 155,
+            "false": 85,
+            "missed": 81,
+            "recall": 0.6567796610169492,
+            "precision": 0.6458333333333334
+          },
+          "rising": {
+            "found": 52,
+            "false": 31,
+            "missed": 70,
+            "recall": 0.4262295081967213,
+            "precision": 0.6265060240963856
+          }
+        }
+      }
+    },
+    "tag": {
+      "candidate": "tag__hgb__b0.25__d0.8",
+      "development": {
+        "forecast": {
+          "n": 284,
+          "macro_f1": 0.47152578754976826,
+          "accuracy": 0.5528169014084507,
+          "declining": {
+            "found": 15,
+            "false": 37,
+            "missed": 26,
+            "recall": 0.36585365853658536,
+            "precision": 0.28846153846153844
+          },
+          "stable": {
+            "found": 113,
+            "false": 73,
+            "missed": 39,
+            "recall": 0.743421052631579,
+            "precision": 0.6075268817204301
+          },
+          "rising": {
+            "found": 29,
+            "false": 17,
+            "missed": 62,
+            "recall": 0.31868131868131866,
+            "precision": 0.6304347826086957
+          }
+        },
+        "v32": {
+          "n": 284,
+          "macro_f1": 0.45744927022531745,
+          "accuracy": 0.5140845070422535,
+          "declining": {
+            "found": 19,
+            "false": 57,
+            "missed": 22,
+            "recall": 0.4634146341463415,
+            "precision": 0.25
+          },
+          "stable": {
+            "found": 98,
+            "false": 64,
+            "missed": 54,
+            "recall": 0.6447368421052632,
+            "precision": 0.6049382716049383
+          },
+          "rising": {
+            "found": 29,
+            "false": 17,
+            "missed": 62,
+            "recall": 0.31868131868131866,
+            "precision": 0.6304347826086957
+          }
+        }
+      },
+      "test_2026": {
+        "forecast": {
+          "n": 153,
+          "macro_f1": 0.6163651426699804,
+          "accuracy": 0.6274509803921569,
+          "declining": {
+            "found": 20,
+            "false": 17,
+            "missed": 18,
+            "recall": 0.5263157894736842,
+            "precision": 0.5405405405405406
+          },
+          "stable": {
+            "found": 52,
+            "false": 22,
+            "missed": 32,
+            "recall": 0.6190476190476191,
+            "precision": 0.7027027027027027
+          },
+          "rising": {
+            "found": 24,
+            "false": 18,
+            "missed": 7,
+            "recall": 0.7741935483870968,
+            "precision": 0.5714285714285714
+          }
+        },
+        "v32": {
+          "n": 153,
+          "macro_f1": 0.670584413102473,
+          "accuracy": 0.6797385620915033,
+          "declining": {
+            "found": 24,
+            "false": 14,
+            "missed": 14,
+            "recall": 0.631578947368421,
+            "precision": 0.631578947368421
+          },
+          "stable": {
+            "found": 57,
+            "false": 21,
+            "missed": 27,
+            "recall": 0.6785714285714286,
+            "precision": 0.7307692307692307
+          },
+          "rising": {
+            "found": 23,
+            "false": 14,
+            "missed": 8,
+            "recall": 0.7419354838709677,
+            "precision": 0.6216216216216216
+          }
+        }
+      },
+      "all": {
+        "forecast": {
+          "n": 437,
+          "macro_f1": 0.5289170506912443,
+          "accuracy": 0.5789473684210527,
+          "declining": {
+            "found": 35,
+            "false": 54,
+            "missed": 44,
+            "recall": 0.4430379746835443,
+            "precision": 0.39325842696629215
+          },
+          "stable": {
+            "found": 165,
+            "false": 95,
+            "missed": 71,
+            "recall": 0.6991525423728814,
+            "precision": 0.6346153846153846
+          },
+          "rising": {
+            "found": 53,
+            "false": 35,
+            "missed": 69,
+            "recall": 0.4344262295081967,
+            "precision": 0.6022727272727273
+          }
+        },
+        "v32": {
+          "n": 437,
+          "macro_f1": 0.534724477431564,
+          "accuracy": 0.5720823798627003,
+          "declining": {
+            "found": 43,
+            "false": 71,
+            "missed": 36,
+            "recall": 0.5443037974683544,
+            "precision": 0.37719298245614036
+          },
+          "stable": {
+            "found": 155,
+            "false": 85,
+            "missed": 81,
+            "recall": 0.6567796610169492,
+            "precision": 0.6458333333333334
+          },
+          "rising": {
+            "found": 52,
+            "false": 31,
+            "missed": 70,
+            "recall": 0.4262295081967213,
+            "precision": 0.6265060240963856
+          }
+        }
+      }
+    },
+    "tag_rank": {
+      "candidate": "tag_rank__hgb__b0.25__d0.8",
+      "development": {
+        "forecast": {
+          "n": 284,
+          "macro_f1": 0.4600377326129835,
+          "accuracy": 0.5422535211267606,
+          "declining": {
+            "found": 15,
+            "false": 36,
+            "missed": 26,
+            "recall": 0.36585365853658536,
+            "precision": 0.29411764705882354
+          },
+          "stable": {
+            "found": 112,
+            "false": 74,
+            "missed": 40,
+            "recall": 0.7368421052631579,
+            "precision": 0.6021505376344086
+          },
+          "rising": {
+            "found": 27,
+            "false": 20,
+            "missed": 64,
+            "recall": 0.2967032967032967,
+            "precision": 0.574468085106383
+          }
+        },
+        "v32": {
+          "n": 284,
+          "macro_f1": 0.45744927022531745,
+          "accuracy": 0.5140845070422535,
+          "declining": {
+            "found": 19,
+            "false": 57,
+            "missed": 22,
+            "recall": 0.4634146341463415,
+            "precision": 0.25
+          },
+          "stable": {
+            "found": 98,
+            "false": 64,
+            "missed": 54,
+            "recall": 0.6447368421052632,
+            "precision": 0.6049382716049383
+          },
+          "rising": {
+            "found": 29,
+            "false": 17,
+            "missed": 62,
+            "recall": 0.31868131868131866,
+            "precision": 0.6304347826086957
+          }
+        }
+      },
+      "test_2026": {
+        "forecast": {
+          "n": 153,
+          "macro_f1": 0.5839020568440328,
+          "accuracy": 0.5882352941176471,
+          "declining": {
+            "found": 19,
+            "false": 22,
+            "missed": 19,
+            "recall": 0.5,
+            "precision": 0.4634146341463415
+          },
+          "stable": {
+            "found": 45,
+            "false": 20,
+            "missed": 39,
+            "recall": 0.5357142857142857,
+            "precision": 0.6923076923076923
+          },
+          "rising": {
+            "found": 26,
+            "false": 21,
+            "missed": 5,
+            "recall": 0.8387096774193549,
+            "precision": 0.5531914893617021
+          }
+        },
+        "v32": {
+          "n": 153,
+          "macro_f1": 0.670584413102473,
+          "accuracy": 0.6797385620915033,
+          "declining": {
+            "found": 24,
+            "false": 14,
+            "missed": 14,
+            "recall": 0.631578947368421,
+            "precision": 0.631578947368421
+          },
+          "stable": {
+            "found": 57,
+            "false": 21,
+            "missed": 27,
+            "recall": 0.6785714285714286,
+            "precision": 0.7307692307692307
+          },
+          "rising": {
+            "found": 23,
+            "false": 14,
+            "missed": 8,
+            "recall": 0.7419354838709677,
+            "precision": 0.6216216216216216
+          }
+        }
+      },
+      "all": {
+        "forecast": {
+          "n": 437,
+          "macro_f1": 0.511055139941267,
+          "accuracy": 0.5583524027459954,
+          "declining": {
+            "found": 34,
+            "false": 58,
+            "missed": 45,
+            "recall": 0.43037974683544306,
+            "precision": 0.3695652173913043
+          },
+          "stable": {
+            "found": 157,
+            "false": 94,
+            "missed": 79,
+            "recall": 0.6652542372881356,
+            "precision": 0.6254980079681275
+          },
+          "rising": {
+            "found": 53,
+            "false": 41,
+            "missed": 69,
+            "recall": 0.4344262295081967,
+            "precision": 0.5638297872340425
+          }
+        },
+        "v32": {
+          "n": 437,
+          "macro_f1": 0.534724477431564,
+          "accuracy": 0.5720823798627003,
+          "declining": {
+            "found": 43,
+            "false": 71,
+            "missed": 36,
+            "recall": 0.5443037974683544,
+            "precision": 0.37719298245614036
+          },
+          "stable": {
+            "found": 155,
+            "false": 85,
+            "missed": 81,
+            "recall": 0.6567796610169492,
+            "precision": 0.6458333333333334
+          },
+          "rising": {
+            "found": 52,
+            "false": 31,
+            "missed": 70,
+            "recall": 0.4262295081967213,
+            "precision": 0.6265060240963856
+          }
+        }
+      }
+    },
+    "external_control": {
+      "candidate": "external_control__hgb__b0.25__d1",
+      "development": {
+        "forecast": {
+          "n": 284,
+          "macro_f1": 0.4932151248698011,
+          "accuracy": 0.5598591549295775,
+          "declining": {
+            "found": 20,
+            "false": 38,
+            "missed": 21,
+            "recall": 0.4878048780487805,
+            "precision": 0.3448275862068966
+          },
+          "stable": {
+            "found": 111,
+            "false": 67,
+            "missed": 41,
+            "recall": 0.7302631578947368,
+            "precision": 0.6235955056179775
+          },
+          "rising": {
+            "found": 28,
+            "false": 20,
+            "missed": 63,
+            "recall": 0.3076923076923077,
+            "precision": 0.5833333333333334
+          }
+        },
+        "v32": {
+          "n": 284,
+          "macro_f1": 0.45744927022531745,
+          "accuracy": 0.5140845070422535,
+          "declining": {
+            "found": 19,
+            "false": 57,
+            "missed": 22,
+            "recall": 0.4634146341463415,
+            "precision": 0.25
+          },
+          "stable": {
+            "found": 98,
+            "false": 64,
+            "missed": 54,
+            "recall": 0.6447368421052632,
+            "precision": 0.6049382716049383
+          },
+          "rising": {
+            "found": 29,
+            "false": 17,
+            "missed": 62,
+            "recall": 0.31868131868131866,
+            "precision": 0.6304347826086957
+          }
+        }
+      },
+      "test_2026": {
+        "forecast": {
+          "n": 153,
+          "macro_f1": 0.5031370449104046,
+          "accuracy": 0.49673202614379086,
+          "declining": {
+            "found": 23,
+            "false": 35,
+            "missed": 15,
+            "recall": 0.6052631578947368,
+            "precision": 0.39655172413793105
+          },
+          "stable": {
+            "found": 31,
+            "false": 16,
+            "missed": 53,
+            "recall": 0.36904761904761907,
+            "precision": 0.6595744680851063
+          },
+          "rising": {
+            "found": 22,
+            "false": 26,
+            "missed": 9,
+            "recall": 0.7096774193548387,
+            "precision": 0.4583333333333333
+          }
+        },
+        "v32": {
+          "n": 153,
+          "macro_f1": 0.670584413102473,
+          "accuracy": 0.6797385620915033,
+          "declining": {
+            "found": 24,
+            "false": 14,
+            "missed": 14,
+            "recall": 0.631578947368421,
+            "precision": 0.631578947368421
+          },
+          "stable": {
+            "found": 57,
+            "false": 21,
+            "missed": 27,
+            "recall": 0.6785714285714286,
+            "precision": 0.7307692307692307
+          },
+          "rising": {
+            "found": 23,
+            "false": 14,
+            "missed": 8,
+            "recall": 0.7419354838709677,
+            "precision": 0.6216216216216216
+          }
+        }
+      },
+      "all": {
+        "forecast": {
+          "n": 437,
+          "macro_f1": 0.5052644326978144,
+          "accuracy": 0.5377574370709383,
+          "declining": {
+            "found": 43,
+            "false": 73,
+            "missed": 36,
+            "recall": 0.5443037974683544,
+            "precision": 0.3706896551724138
+          },
+          "stable": {
+            "found": 142,
+            "false": 83,
+            "missed": 94,
+            "recall": 0.6016949152542372,
+            "precision": 0.6311111111111111
+          },
+          "rising": {
+            "found": 50,
+            "false": 46,
+            "missed": 72,
+            "recall": 0.4098360655737705,
+            "precision": 0.5208333333333334
+          }
+        },
+        "v32": {
+          "n": 437,
+          "macro_f1": 0.534724477431564,
+          "accuracy": 0.5720823798627003,
+          "declining": {
+            "found": 43,
+            "false": 71,
+            "missed": 36,
+            "recall": 0.5443037974683544,
+            "precision": 0.37719298245614036
+          },
+          "stable": {
+            "found": 155,
+            "false": 85,
+            "missed": 81,
+            "recall": 0.6567796610169492,
+            "precision": 0.6458333333333334
+          },
+          "rising": {
+            "found": 52,
+            "false": 31,
+            "missed": 70,
+            "recall": 0.4262295081967213,
+            "precision": 0.6265060240963856
+          }
+        }
+      }
+    },
+    "all_sources": {
+      "candidate": "all_sources__hgb__b0.25__d0.8",
+      "development": {
+        "forecast": {
+          "n": 284,
+          "macro_f1": 0.4637131992506498,
+          "accuracy": 0.545774647887324,
+          "declining": {
+            "found": 15,
+            "false": 33,
+            "missed": 26,
+            "recall": 0.36585365853658536,
+            "precision": 0.3125
+          },
+          "stable": {
+            "found": 113,
+            "false": 76,
+            "missed": 39,
+            "recall": 0.743421052631579,
+            "precision": 0.5978835978835979
+          },
+          "rising": {
+            "found": 27,
+            "false": 20,
+            "missed": 64,
+            "recall": 0.2967032967032967,
+            "precision": 0.574468085106383
+          }
+        },
+        "v32": {
+          "n": 284,
+          "macro_f1": 0.45744927022531745,
+          "accuracy": 0.5140845070422535,
+          "declining": {
+            "found": 19,
+            "false": 57,
+            "missed": 22,
+            "recall": 0.4634146341463415,
+            "precision": 0.25
+          },
+          "stable": {
+            "found": 98,
+            "false": 64,
+            "missed": 54,
+            "recall": 0.6447368421052632,
+            "precision": 0.6049382716049383
+          },
+          "rising": {
+            "found": 29,
+            "false": 17,
+            "missed": 62,
+            "recall": 0.31868131868131866,
+            "precision": 0.6304347826086957
+          }
+        }
+      },
+      "test_2026": {
+        "forecast": {
+          "n": 153,
+          "macro_f1": 0.5598168899373719,
+          "accuracy": 0.5620915032679739,
+          "declining": {
+            "found": 21,
+            "false": 24,
+            "missed": 17,
+            "recall": 0.5526315789473685,
+            "precision": 0.4666666666666667
+          },
+          "stable": {
+            "found": 41,
+            "false": 18,
+            "missed": 43,
+            "recall": 0.4880952380952381,
+            "precision": 0.6949152542372882
+          },
+          "rising": {
+            "found": 24,
+            "false": 25,
+            "missed": 7,
+            "recall": 0.7741935483870968,
+            "precision": 0.4897959183673469
+          }
+        },
+        "v32": {
+          "n": 153,
+          "macro_f1": 0.670584413102473,
+          "accuracy": 0.6797385620915033,
+          "declining": {
+            "found": 24,
+            "false": 14,
+            "missed": 14,
+            "recall": 0.631578947368421,
+            "precision": 0.631578947368421
+          },
+          "stable": {
+            "found": 57,
+            "false": 21,
+            "missed": 27,
+            "recall": 0.6785714285714286,
+            "precision": 0.7307692307692307
+          },
+          "rising": {
+            "found": 23,
+            "false": 14,
+            "missed": 8,
+            "recall": 0.7419354838709677,
+            "precision": 0.6216216216216216
+          }
+        }
+      },
+      "all": {
+        "forecast": {
+          "n": 437,
+          "macro_f1": 0.5076193985944359,
+          "accuracy": 0.551487414187643,
+          "declining": {
+            "found": 36,
+            "false": 57,
+            "missed": 43,
+            "recall": 0.45569620253164556,
+            "precision": 0.3870967741935484
+          },
+          "stable": {
+            "found": 154,
+            "false": 94,
+            "missed": 82,
+            "recall": 0.652542372881356,
+            "precision": 0.6209677419354839
+          },
+          "rising": {
+            "found": 51,
+            "false": 45,
+            "missed": 71,
+            "recall": 0.4180327868852459,
+            "precision": 0.53125
+          }
+        },
+        "v32": {
+          "n": 437,
+          "macro_f1": 0.534724477431564,
+          "accuracy": 0.5720823798627003,
+          "declining": {
+            "found": 43,
+            "false": 71,
+            "missed": 36,
+            "recall": 0.5443037974683544,
+            "precision": 0.37719298245614036
+          },
+          "stable": {
+            "found": 155,
+            "false": 85,
+            "missed": 81,
+            "recall": 0.6567796610169492,
+            "precision": 0.6458333333333334
+          },
+          "rising": {
+            "found": 52,
+            "false": 31,
+            "missed": 70,
+            "recall": 0.4262295081967213,
+            "precision": 0.6265060240963856
+          }
+        }
+      }
+    },
+    "all_rank": {
+      "candidate": "all_rank__lr0.03__b0.25__d1",
+      "development": {
+        "forecast": {
+          "n": 284,
+          "macro_f1": 0.47183185052062493,
+          "accuracy": 0.528169014084507,
+          "declining": {
+            "found": 23,
+            "false": 54,
+            "missed": 18,
+            "recall": 0.5609756097560976,
+            "precision": 0.2987012987012987
+          },
+          "stable": {
+            "found": 101,
+            "false": 61,
+            "missed": 51,
+            "recall": 0.6644736842105263,
+            "precision": 0.6234567901234568
+          },
+          "rising": {
+            "found": 26,
+            "false": 19,
+            "missed": 65,
+            "recall": 0.2857142857142857,
+            "precision": 0.5777777777777777
+          }
+        },
+        "v32": {
+          "n": 284,
+          "macro_f1": 0.45744927022531745,
+          "accuracy": 0.5140845070422535,
+          "declining": {
+            "found": 19,
+            "false": 57,
+            "missed": 22,
+            "recall": 0.4634146341463415,
+            "precision": 0.25
+          },
+          "stable": {
+            "found": 98,
+            "false": 64,
+            "missed": 54,
+            "recall": 0.6447368421052632,
+            "precision": 0.6049382716049383
+          },
+          "rising": {
+            "found": 29,
+            "false": 17,
+            "missed": 62,
+            "recall": 0.31868131868131866,
+            "precision": 0.6304347826086957
+          }
+        }
+      },
+      "test_2026": {
+        "forecast": {
+          "n": 153,
+          "macro_f1": 0.37394726726864785,
+          "accuracy": 0.3790849673202614,
+          "declining": {
+            "found": 22,
+            "false": 32,
+            "missed": 16,
+            "recall": 0.5789473684210527,
+            "precision": 0.4074074074074074
+          },
+          "stable": {
+            "found": 8,
+            "false": 5,
+            "missed": 76,
+            "recall": 0.09523809523809523,
+            "precision": 0.6153846153846154
+          },
+          "rising": {
+            "found": 28,
+            "false": 58,
+            "missed": 3,
+            "recall": 0.9032258064516129,
+            "precision": 0.32558139534883723
+          }
+        },
+        "v32": {
+          "n": 153,
+          "macro_f1": 0.670584413102473,
+          "accuracy": 0.6797385620915033,
+          "declining": {
+            "found": 24,
+            "false": 14,
+            "missed": 14,
+            "recall": 0.631578947368421,
+            "precision": 0.631578947368421
+          },
+          "stable": {
+            "found": 57,
+            "false": 21,
+            "missed": 27,
+            "recall": 0.6785714285714286,
+            "precision": 0.7307692307692307
+          },
+          "rising": {
+            "found": 23,
+            "false": 14,
+            "missed": 8,
+            "recall": 0.7419354838709677,
+            "precision": 0.6216216216216216
+          }
+        }
+      },
+      "all": {
+        "forecast": {
+          "n": 437,
+          "macro_f1": 0.4619541747437654,
+          "accuracy": 0.4759725400457666,
+          "declining": {
+            "found": 45,
+            "false": 86,
+            "missed": 34,
+            "recall": 0.569620253164557,
+            "precision": 0.3435114503816794
+          },
+          "stable": {
+            "found": 109,
+            "false": 66,
+            "missed": 127,
+            "recall": 0.461864406779661,
+            "precision": 0.6228571428571429
+          },
+          "rising": {
+            "found": 54,
+            "false": 77,
+            "missed": 68,
+            "recall": 0.4426229508196721,
+            "precision": 0.4122137404580153
+          }
+        },
+        "v32": {
+          "n": 437,
+          "macro_f1": 0.534724477431564,
+          "accuracy": 0.5720823798627003,
+          "declining": {
+            "found": 43,
+            "false": 71,
+            "missed": 36,
+            "recall": 0.5443037974683544,
+            "precision": 0.37719298245614036
+          },
+          "stable": {
+            "found": 155,
+            "false": 85,
+            "missed": 81,
+            "recall": 0.6567796610169492,
+            "precision": 0.6458333333333334
+          },
+          "rising": {
+            "found": 52,
+            "false": 31,
+            "missed": 70,
+            "recall": 0.4262295081967213,
+            "precision": 0.6265060240963856
+          }
+        }
+      }
+    },
+    "overall": {
+      "candidate": "external_control__hgb__b0.25__d1",
+      "development": {
+        "forecast": {
+          "n": 284,
+          "macro_f1": 0.4932151248698011,
+          "accuracy": 0.5598591549295775,
+          "declining": {
+            "found": 20,
+            "false": 38,
+            "missed": 21,
+            "recall": 0.4878048780487805,
+            "precision": 0.3448275862068966
+          },
+          "stable": {
+            "found": 111,
+            "false": 67,
+            "missed": 41,
+            "recall": 0.7302631578947368,
+            "precision": 0.6235955056179775
+          },
+          "rising": {
+            "found": 28,
+            "false": 20,
+            "missed": 63,
+            "recall": 0.3076923076923077,
+            "precision": 0.5833333333333334
+          }
+        },
+        "v32": {
+          "n": 284,
+          "macro_f1": 0.45744927022531745,
+          "accuracy": 0.5140845070422535,
+          "declining": {
+            "found": 19,
+            "false": 57,
+            "missed": 22,
+            "recall": 0.4634146341463415,
+            "precision": 0.25
+          },
+          "stable": {
+            "found": 98,
+            "false": 64,
+            "missed": 54,
+            "recall": 0.6447368421052632,
+            "precision": 0.6049382716049383
+          },
+          "rising": {
+            "found": 29,
+            "false": 17,
+            "missed": 62,
+            "recall": 0.31868131868131866,
+            "precision": 0.6304347826086957
+          }
+        }
+      },
+      "test_2026": {
+        "forecast": {
+          "n": 153,
+          "macro_f1": 0.5031370449104046,
+          "accuracy": 0.49673202614379086,
+          "declining": {
+            "found": 23,
+            "false": 35,
+            "missed": 15,
+            "recall": 0.6052631578947368,
+            "precision": 0.39655172413793105
+          },
+          "stable": {
+            "found": 31,
+            "false": 16,
+            "missed": 53,
+            "recall": 0.36904761904761907,
+            "precision": 0.6595744680851063
+          },
+          "rising": {
+            "found": 22,
+            "false": 26,
+            "missed": 9,
+            "recall": 0.7096774193548387,
+            "precision": 0.4583333333333333
+          }
+        },
+        "v32": {
+          "n": 153,
+          "macro_f1": 0.670584413102473,
+          "accuracy": 0.6797385620915033,
+          "declining": {
+            "found": 24,
+            "false": 14,
+            "missed": 14,
+            "recall": 0.631578947368421,
+            "precision": 0.631578947368421
+          },
+          "stable": {
+            "found": 57,
+            "false": 21,
+            "missed": 27,
+            "recall": 0.6785714285714286,
+            "precision": 0.7307692307692307
+          },
+          "rising": {
+            "found": 23,
+            "false": 14,
+            "missed": 8,
+            "recall": 0.7419354838709677,
+            "precision": 0.6216216216216216
+          }
+        }
+      },
+      "all": {
+        "forecast": {
+          "n": 437,
+          "macro_f1": 0.5052644326978144,
+          "accuracy": 0.5377574370709383,
+          "declining": {
+            "found": 43,
+            "false": 73,
+            "missed": 36,
+            "recall": 0.5443037974683544,
+            "precision": 0.3706896551724138
+          },
+          "stable": {
+            "found": 142,
+            "false": 83,
+            "missed": 94,
+            "recall": 0.6016949152542372,
+            "precision": 0.6311111111111111
+          },
+          "rising": {
+            "found": 50,
+            "false": 46,
+            "missed": 72,
+            "recall": 0.4098360655737705,
+            "precision": 0.5208333333333334
+          }
+        },
+        "v32": {
+          "n": 437,
+          "macro_f1": 0.534724477431564,
+          "accuracy": 0.5720823798627003,
+          "declining": {
+            "found": 43,
+            "false": 71,
+            "missed": 36,
+            "recall": 0.5443037974683544,
+            "precision": 0.37719298245614036
+          },
+          "stable": {
+            "found": 155,
+            "false": 85,
+            "missed": 81,
+            "recall": 0.6567796610169492,
+            "precision": 0.6458333333333334
+          },
+          "rising": {
+            "found": 52,
+            "false": 31,
+            "missed": 70,
+            "recall": 0.4262295081967213,
+            "precision": 0.6265060240963856
+          }
+        }
+      }
+    }
+  }
+}

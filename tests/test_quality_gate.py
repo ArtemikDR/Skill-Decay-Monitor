@@ -17,3 +17,9 @@ def test_release_requires_all_conditions_in_comparable_sample():
     assert assess(Evaluation(34,4,4,.78),BASE,independent_holdout=True)[0]
     assert not assess(Evaluation(34,4,4,.60),BASE,independent_holdout=True)[0]
     assert not assess(Evaluation(34,4,1,.78),BASE,independent_holdout=True)[0]
+
+def test_user_target_is_86_percent_in_both_dimensions():
+    base = Evaluation(50,50,50,.50)
+    assert not assess(Evaluation(85,10,15,.70),base,independent_holdout=True)[0]
+    assert not assess(Evaluation(90,16,10,.70),base,independent_holdout=True)[0]
+    assert assess(Evaluation(86,14,14,.80),base,independent_holdout=True)[0]

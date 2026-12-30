@@ -21,7 +21,7 @@ class Evaluation:
         return self.true_declines / max(1, self.true_declines + self.missed_declines)
 
 def assess(candidate: Evaluation, baseline: Evaluation, *, independent_holdout: bool,
-           minimum_precision: float = .85, minimum_recall: float = .85) -> tuple[bool, tuple[str,...]]:
+           minimum_precision: float = .86, minimum_recall: float = .86) -> tuple[bool, tuple[str,...]]:
     reasons=[]
     if not independent_holdout:
         reasons.append("Нет нового независимого контрольного периода")
