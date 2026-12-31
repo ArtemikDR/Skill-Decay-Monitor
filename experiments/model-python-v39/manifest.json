@@ -1,0 +1,22 @@
+{
+  "source": "https://sql-clickhouse.clickhouse.com",
+  "query": "SELECT project,toStartOfMonth(date) AS month,sum(count) AS downloads,uniqExact(date) AS days FROM pypi.pypi_downloads_per_day WHERE project IN ('ansible-core','azure-cosmos','azure-storage-blob','boto3','cassandra-driver','certifi','clickhouse-driver','cloudflare','couchbase','couchdb','databricks-sql-connector','django','duckdb','elasticsearch','fastapi','firebase-admin','firebird-driver','flask','google-cloud-bigquery','google-cloud-firestore','google-cloud-storage','ibm-db','idna','influxdb-client','ipython','kubernetes','mariadb','mysql-connector-python','neo4j','numpy','openstacksdk','oracledb','pandas','pip','poetry','psycopg2-binary','pymongo','pymssql','pysolr','python-dateutil','ravendb','redis','redshift-connector','requests','scipy','setuptools','six','snowflake-connector-python','spyder','supabase','urllib3','wheel') AND date >= '2019-01-01' AND date < '2026-12-01' GROUP BY project,month ORDER BY project,month FORMAT CSVWithNames",
+  "sha256": "d656fdb3b00762ef7bb429a4b48697b5da9c02b67ef8800f8bc4d69a794bef94",
+  "retrieved_utc": "2026-12-31T07:44:26.220210+00:00",
+  "rows": 4760,
+  "packages": 52,
+  "basket": [
+    "pip",
+    "setuptools",
+    "wheel",
+    "requests",
+    "urllib3",
+    "numpy",
+    "pandas",
+    "scipy",
+    "six",
+    "python-dateutil",
+    "certifi",
+    "idna"
+  ]
+}

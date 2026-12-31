@@ -1,0 +1,41 @@
+category,skill,package,proxy
+Web,Django,django,framework
+Web,Flask,flask,framework
+Web,FastAPI,fastapi,framework
+IDE,IPython,ipython,tool
+IDE,Spyder,spyder,tool
+Platforms,Poetry,poetry,tool
+Platforms,Ansible,ansible-core,tool-core
+Platforms,Kubernetes,kubernetes,client
+Platforms,OpenStack,openstacksdk,client
+Platforms,Amazon Web Services (AWS),boto3,client
+Platforms,Google Cloud,google-cloud-storage,storage-client
+Platforms,Microsoft Azure,azure-storage-blob,storage-client
+Platforms,Cloudflare,cloudflare,client
+Platforms,Firebase,firebase-admin,client
+Databases,Amazon Redshift,redshift-connector,client
+Databases,BigQuery,google-cloud-bigquery,client
+Databases,Cassandra,cassandra-driver,client
+Databases,Clickhouse,clickhouse-driver,client
+Databases,Cloud Firestore,google-cloud-firestore,client
+Databases,Cosmos DB,azure-cosmos,client
+Databases,Couch DB,couchdb,client
+Databases,Couchbase,couchbase,client
+Databases,Databricks SQL,databricks-sql-connector,client
+Databases,DuckDB,duckdb,library
+Databases,Elasticsearch,elasticsearch,client
+Databases,Firebird,firebird-driver,client
+Databases,IBM DB2,ibm-db,client
+Databases,InfluxDB,influxdb-client,client
+Databases,MariaDB,mariadb,client
+Databases,Microsoft SQL Server,pymssql,client
+Databases,MongoDB,pymongo,client
+Databases,MySQL,mysql-connector-python,client
+Databases,Neo4J,neo4j,client
+Databases,Oracle,oracledb,client
+Databases,PostgreSQL,psycopg2-binary,client
+Databases,Redis,redis,client
+Databases,RavenDB,ravendb,client
+Databases,Snowflake,snowflake-connector-python,client
+Databases,Solr,pysolr,client
+Databases,Supabase,supabase,client
