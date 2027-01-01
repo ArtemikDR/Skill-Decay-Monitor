@@ -1,0 +1,56 @@
+name: PIR ML executor
+run-name: PIR ${{ inputs.job_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        required: true
+        type: string
+      kind:
+        required: true
+        type: choice
+        options: [search, train]
+      model:
+        required: true
+        type: choice
+        options: [v32, v32+, v35, v37, v38, v40]
+      dataset:
+        required: true
+        type: choice
+        options: [new, existing]
+permissions:
+  contents: read
+concurrency:
+  group: pir-ml-executor
+  cancel-in-progress: false
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PIR_JOB_ID: ${{ inputs.job_id }}
+      PIR_KIND: ${{ inputs.kind }}
+      PIR_MODEL: ${{ inputs.model }}
+      PIR_DATASET: ${{ inputs.dataset }}
+      PYTHONUNBUFFERED: "1"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - name: Checkout executor
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Search and validate data
+        run: python scripts/pir_ml_runner.py prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Fit and evaluate model
+        run: python scripts/pir_ml_runner.py train
+      - name: Publish aggregate metrics
+        if: always()
+        run: python scripts/pir_ml_runner.py report
