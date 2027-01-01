@@ -77,3 +77,7 @@
 ## Изменение весов по решению владельца
 
 ML/decay_score.py, ML/forecast_v32.py и ML/data/forecast_2027_v32.csv — выпуск по весам 1/99/0. dashboard/services/forecast.py, profession.py и weekly_reports.py — контроль, резервный расчёт и оговорка в письмах. dashboard/static/index.html и js/folio.js — формула и разделение замеров. Dockerfile и .dockerignore — модуль расчёта. Обновлены tests/test_forecast_v25.py, test_forecast_v27.py, test_weekly_reports.py и test_decline_alerts.py. Прежние выпуски и исследовательские сравнения сохранены. docs/product/METRICS.md и WEIGHTS.md — уточнение действующих весов.
+
+## Версия 1.5 · Излом с v32+
+
+За основу взят «Излом» из `izlom-backup` (`c1d3b11`). В `version-1.5` перенесён выпуск `a06ff1b` с моделью v32+ и прогнозами на 2027 год для 303 технологий. Предыдущая версия «Среза» доступна в истории по коммиту `905c11c`. Результаты и команды проверки приведены в [METRICS.md](METRICS.md).
