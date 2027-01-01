@@ -1,0 +1,21 @@
+@media(max-width:1060px){header .nav-links{display:none}}
+@media(max-width:510px){
+  header .brand-name{font-size:clamp(14px,4vw,17px)}
+  header .brand{gap:6px;min-width:0;flex-shrink:1}
+  header .brand-name{white-space:normal;line-height:1.15}
+  header .brand-mark{width:24px;height:24px}
+  header .nav-actions{margin-left:10px}
+  #nav-market-btn{padding:7px 12px;min-height:40px}
+  #nav-market-btn svg{display:none}
+  #analytics .workspace-panel{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+#saved-searches p{flex-wrap:wrap;overflow-wrap:anywhere}
+#saved-searches button{min-height:44px}
+#di-summary .pay-groups{border-top:1px solid #bcae9a;margin:16px 0;padding-top:12px;font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+#di-summary .pay-groups summary{cursor:pointer;color:#75203a;padding:8px 0}
+#di-summary .pay-groups p{margin:6px 0 16px}

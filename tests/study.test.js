@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const gaps=require('../dashboard/static/js/study.js');
+const rows=[{}, {technologies:['SQL','SQL']},{technologies:['SQL','Python']},{technologies:['Python','SQL','Git']},{technologies:[]}];
+const a=gaps(rows,new Set(['SQL']));
+assert.equal(a.total,3);
+assert.equal(a.counts.get('SQL'),3);
+assert.deepEqual(a.covered,[1]);
+assert.deepEqual([...a.gaps],[['Python',[2]]]);
+const b=gaps(rows,new Set(['SQL','Python']));
+assert.deepEqual(b.covered,[1,2]);
+assert.deepEqual(b.gaps.get('Git'),[3]);
+assert.equal(gaps([],new Set()).total,0);

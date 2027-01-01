@@ -38,6 +38,27 @@ def connect():
             user_id INTEGER NOT NULL REFERENCES users(id), skill TEXT NOT NULL,
             PRIMARY KEY(user_id, skill)
         );
+        CREATE TABLE IF NOT EXISTS report_contacts (
+            user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+            email TEXT NOT NULL, verified_at INTEGER, code_hash TEXT, deadline INTEGER,
+            requested INTEGER
+        );
+        CREATE UNIQUE INDEX IF NOT EXISTS confirmed_mail
+            ON report_contacts(email COLLATE NOCASE) WHERE verified_at IS NOT NULL;
+        CREATE TABLE IF NOT EXISTS report_skills (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL
+                REFERENCES report_contacts(user_id) ON DELETE CASCADE,
+            query TEXT NOT NULL, area TEXT NOT NULL, skill TEXT NOT NULL,
+            query_key TEXT NOT NULL, skill_key TEXT NOT NULL,
+            added INTEGER NOT NULL, last_week INTEGER, last_count INTEGER,
+            last_total INTEGER, last_index REAL,
+            UNIQUE(user_id,query_key,area,skill_key)
+        );
+        CREATE TABLE IF NOT EXISTS report_deliveries (
+            user_id INTEGER NOT NULL REFERENCES report_contacts(user_id) ON DELETE CASCADE,
+            week INTEGER NOT NULL, status TEXT NOT NULL, updated INTEGER NOT NULL,
+            PRIMARY KEY(user_id,week)
+        );
         CREATE TABLE IF NOT EXISTS attempts (
             bucket TEXT PRIMARY KEY, start INTEGER NOT NULL, total INTEGER NOT NULL
         );

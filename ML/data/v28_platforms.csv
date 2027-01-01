@@ -1,0 +1,149 @@
+source_year,category,skill,topic,median,n
+2023,Platforms,Netlify,netlify,-0.024450784869660923,2
+2023,Platforms,Amazon Web Services (AWS),aws,-0.04286465676773041,10
+2023,Platforms,Vercel,vercel,0.14835873631930205,3
+2023,Platforms,OpenStack,openstack,,0
+2023,Platforms,Google Cloud,google-cloud,0.0990959168778913,1
+2023,Platforms,VMware,vmware,,0
+2023,Platforms,Vultr,vultr,,0
+2023,Platforms,Heroku,heroku,-0.7004949631512987,2
+2023,Platforms,Cloudflare,cloudflare,0.1252467590216652,1
+2023,Platforms,Firebase,firebase,-0.12256787292002608,7
+2023,Platforms,Digital Ocean,digitalocean,,0
+2023,Platforms,Fly.io,fly.io,,0
+2023,Platforms,Microsoft Azure,azure,-0.07627261900475052,6
+2023,Platforms,Render,render,,0
+2023,Platforms,Hetzner,hetzner,,0
+2023,Platforms,OpenShift,openshift,-0.10527184817943437,1
+2023,Platforms,OVH,ovh,,0
+2023,Platforms,Managed Hosting,managed hosting,,0
+2023,Platforms,Oracle Cloud Infrastructure (OCI),oracle-cloud,,0
+2023,Platforms,"Linode, now Akamai","linode, now akamai",,0
+2023,Platforms,Colocation,colocation,,0
+2023,Platforms,Scaleway,scaleway,,0
+2023,Platforms,IBM Cloud Or Watson,ibm-cloud,,0
+2024,Platforms,Heroku,heroku,-0.7258804766429092,1
+2024,Platforms,Netlify,netlify,-0.6169031185875997,2
+2024,Platforms,Amazon Web Services (AWS),aws,-0.2964190231581507,12
+2024,Platforms,Google Cloud,google-cloud,-0.41735417041225553,1
+2024,Platforms,Fly.io,fly.io,,0
+2024,Platforms,Cloudflare,cloudflare,-0.04059611544895496,1
+2024,Platforms,Firebase,firebase,-0.4498129355802274,6
+2024,Platforms,Vercel,vercel,-0.14370596208517183,3
+2024,Platforms,Digital Ocean,digitalocean,,0
+2024,Platforms,VMware,vmware,,0
+2024,Platforms,Hetzner,hetzner,,0
+2024,Platforms,Microsoft Azure,azure,-0.2684753423082874,6
+2024,Platforms,Databricks,databricks,,0
+2024,Platforms,Oracle Cloud Infrastructure (OCI),oracle-cloud,,0
+2024,Platforms,PythonAnywhere,pythonanywhere,,0
+2024,Platforms,Render,render,-0.4539313786967924,1
+2024,Platforms,Supabase,supabase,-0.01956238838466639,1
+2024,Platforms,Managed Hosting,managed hosting,,0
+2024,Platforms,OpenShift,openshift,-0.27022165795236286,2
+2024,Platforms,OVH,ovh,,0
+2024,Platforms,IBM Cloud Or Watson,ibm-cloud,,0
+2024,Platforms,Vultr,vultr,,0
+2024,Platforms,Alibaba Cloud,alibaba cloud,,0
+2024,Platforms,Colocation,colocation,,0
+2024,Platforms,"Linode, now Akamai","linode, now akamai",,0
+2024,Platforms,Scaleway,scaleway,,0
+2024,Platforms,OpenStack,openstack,,0
+2025,Platforms,Google Cloud,google-cloud,-0.24372001469701438,1
+2025,Platforms,Firebase,firebase,-0.4290315390506459,5
+2025,Platforms,Cloudflare,cloudflare,0.09127019127131317,1
+2025,Platforms,Amazon Web Services (AWS),aws,-0.22392552644175118,11
+2025,Platforms,Gradle,gradle,-0.22025127504520478,2
+2025,Platforms,Maven (build tool),maven (build tool),,0
+2025,Platforms,Terraform,terraform,-0.18606986697113773,8
+2025,Platforms,Kubernetes,kubernetes,-0.23628659693270965,17
+2025,Platforms,Homebrew,homebrew,-0.13768285645159806,1
+2025,Platforms,Datadog,datadog,0.01892575455189207,2
+2025,Platforms,Docker,docker,-0.2154190582442947,30
+2025,Platforms,npm,npm,-0.26131864883463163,4
+2025,Platforms,pnpm,pnpm,,0
+2025,Platforms,MSBuild,msbuild,,0
+2025,Platforms,APT,apt,,0
+2025,Platforms,Make,make,,0
+2025,Platforms,NuGet,nuget,,0
+2025,Platforms,Pip,pip,,0
+2025,Platforms,Microsoft Azure,azure,-0.22700290188679476,6
+2025,Platforms,Webpack,webpack,-0.5255633101749625,1
+2025,Platforms,Splunk,splunk,,0
+2025,Platforms,Vite,vite,-0.10179637927149388,12
+2025,Platforms,Bun,bun,0.10044456754735433,1
+2025,Platforms,Prometheus,prometheus,-0.2676038617663625,3
+2025,Platforms,Digital Ocean,digitalocean,,0
+2025,Platforms,Railway,railway,,0
+2025,Platforms,Poetry,poetry,,0
+2025,Platforms,Podman,podman,,0
+2025,Platforms,Supabase,supabase,0.25215376348201607,2
+2025,Platforms,Yandex Cloud,yandex cloud,,0
+2025,Platforms,Chocolatey,chocolatey,,0
+2025,Platforms,Vercel,vercel,-0.2159122871475956,3
+2025,Platforms,Ninja,ninja,,0
+2025,Platforms,Yarn,yarn,,0
+2025,Platforms,New Relic,new relic,,0
+2025,Platforms,Netlify,netlify,-0.425746080610623,2
+2025,Platforms,Heroku,heroku,-0.4271232373617099,1
+2025,Platforms,Ansible,ansible,-0.23992084068277827,5
+2025,Platforms,Cargo,cargo,,0
+2025,Platforms,Composer,composer,,0
+2025,Platforms,Pacman,pacman,,0
+2025,Platforms,IBM Cloud,ibm-cloud,,0
+2026,Platforms,Vite,vite,0.18220089046141497,13
+2026,Platforms,Firebase,firebase,-0.11413623585245158,4
+2026,Platforms,Cloudflare,cloudflare,0.2869469061954137,1
+2026,Platforms,Webpack,webpack,-0.2845231527904751,1
+2026,Platforms,npm,npm,0.03092981514477728,4
+2026,Platforms,pnpm,pnpm,,0
+2026,Platforms,Yarn,yarn,,0
+2026,Platforms,Oracle Cloud Infrastructure (OCI),oracle-cloud,,0
+2026,Platforms,Supabase,supabase,0.9152078147846731,2
+2026,Platforms,Docker / Docker Compose,docker,0.09197597650288886,33
+2026,Platforms,NuGet,nuget,,0
+2026,Platforms,Gradle,gradle,-0.1163234262934155,2
+2026,Platforms,Chocolatey,chocolatey,,0
+2026,Platforms,Vercel,vercel,0.4004288599524067,3
+2026,Platforms,pip,pip,,0
+2026,Platforms,Microsoft Azure,azure,-0.16583757509242075,6
+2026,Platforms,DigitalOcean,digitalocean,,0
+2026,Platforms,Terraform,terraform,0.02499963368044738,10
+2026,Platforms,uv,uv,,0
+2026,Platforms,APT,apt,,0
+2026,Platforms,Winget,winget,,0
+2026,Platforms,Amazon Web Services (AWS),aws,-0.06765863033740471,11
+2026,Platforms,Poetry,poetry,,0
+2026,Platforms,Podman,podman,,0
+2026,Platforms,Maven,maven,0.005653507484575368,4
+2026,Platforms,Google Cloud,google-cloud,0.1483286084146479,1
+2026,Platforms,Kubernetes,kubernetes,-0.06006387213266081,17
+2026,Platforms,MSBuild,msbuild,,0
+2026,Platforms,Helm,helm,-0.009996879296672312,4
+2026,Platforms,Pacman,pacman,,0
+2026,Platforms,CMake,cmake,0.03452590842071887,2
+2026,Platforms,Homebrew,homebrew,0.3140606622061551,1
+2026,Platforms,Ansible,ansible,-0.1277969062561556,5
+2026,Platforms,OpenTofu,opentofu,,0
+2026,Platforms,Make,make,,0
+2026,Platforms,Cargo,cargo,,0
+2026,Platforms,Composer,composer,,0
+2026,Platforms,Vultr,vultr,,0
+2026,Platforms,OVHcloud,ovhcloud,,0
+2026,Platforms,Hetzner Cloud,hetzner cloud,,0
+2026,Platforms,Pulumi,pulumi,,0
+2026,Platforms,RubyGems / Bundler,rubygems / bundler,,0
+2026,Platforms,Netlify,netlify,-0.0932578227796416,2
+2026,Platforms,Bazel,bazel,-0.19982457371484239,1
+2026,Platforms,Railway,railway,,0
+2026,Platforms,Bun,bun,0.6465069026900653,2
+2026,Platforms,Scaleway,scaleway,,0
+2026,Platforms,Fly.io,fly.io,,0
+2026,Platforms,Nix,nix,-0.1459304786409737,2
+2026,Platforms,Conda,conda,,0
+2026,Platforms,Ninja,ninja,,0
+2026,Platforms,Rancher,rancher,,0
+2026,Platforms,Heroku,heroku,,0
+2026,Platforms,OpenShift,openshift,-0.15023310673933282,1
+2026,Platforms,Render,render,0.7325608788394102,1
+2026,Platforms,IBM Cloud,ibm-cloud,,0
