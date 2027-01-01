@@ -19,15 +19,8 @@ from statistics import mean
 from typing import Any
 
 from dashboard.services import forecast
-from ML.decay_score import score
 
-FILE = Path(__file__).resolve().parents[2] / "ML/data/sdm_indices_2027.csv"
 FIELDS = ("adoption_index", "momentum_index", "loyalty_index", "decay_index")
-WEIGHTS = (.15, .55, .30)
-ALIASES = {"js": "JavaScript", "ts": "TypeScript", "postgres": "PostgreSQL", "postgresql": "PostgreSQL",
-           "reactjs": "React", "react.js": "React", "vue.js": "Vue", "nodejs": "Node.js", "golang": "Go",
-           "bash": "Bash/Shell (all shells)", "mssql": "Microsoft SQL Server", "html": "HTML/CSS", "css": "HTML/CSS"}
-EXTRA = ("Docker", "Kubernetes", "Git", "Linux", "Jenkins", "Terraform", "Kafka", "Ansible", "CI/CD", "AWS")
 
 
 def key(name: str) -> str:
@@ -104,30 +97,6 @@ def _ambiguous(text: str, match: re.Match[str]) -> bool:
     return False
 
 
-# Состав каталога 2027 фиксирован. Числа могут обновляться отдельно.
-CATALOG_KEYS = "9a597bb587e2b175e4a42b78080b290bcf774935a11cc21f13554a6b94e6e2d7"
-
-
-def read_catalog() -> dict[str, dict[str, str]]:
-    """Не используем частично загруженный справочник для подсчёта доли вакансий."""
-    result = {}
-    with FILE.open(encoding="utf-8-sig", newline="") as stream:
-        for row in csv.DictReader(stream, strict=True):
-            name = key(row.get("skill") or "")
-            values = [number(row.get(field)) for field in FIELDS]
-            if (not name or name in result or not row.get("category") or None in row
-                    or row.get("predicted_status") not in forecast.LABELS
-                    or number(row.get("momentum_growth_pct")) is None
-                    or any(v is None or not 0 <= v <= 100 for v in values)
-                    or abs(values[-1]-sum(w*(100-v) for w,v in zip(WEIGHTS,values))) > .02):
-                raise ValueError("Повреждён каталог индексов")
-            result[name] = row
-    keys = "\n".join(sorted(row["category"]+"\t"+row["skill"] for row in result.values()))
-    if sha256(keys.encode()).hexdigest() != CATALOG_KEYS:
-        raise ValueError("Изменился состав каталога индексов")
-    return result
-
-
 VOCABULARY = Path(__file__).with_name("technologies.csv")
 VOCABULARY_SHA = "2f98cf794042c4635797fd1827f847a1b667690ea2599732f25d2ef5a542a6a4"
 
@@ -171,42 +140,22 @@ def read_vocabulary():
 
 def analyse(items: list[dict[str, Any]], vacancies: list[dict[str, Any]], query: str = "") -> dict[str, Any]:
     warning = None
-    directions = {}
     try:
-        # Идентификаторы платформ в опросе и краткие названия в вакансиях различаются.
         vocabulary, pattern, exact, size = read_vocabulary()
-        catalog = {key(vocabulary[key(row["skill"])]): row for row in forecast.current()}
-        if len(catalog) != forecast.CATALOG_SIZE:
-            raise ValueError("Дублирование технологий v32")
-        directions = {(row["category"], row["skill"]): row["status"] for row in catalog.values()}
-        model, momentum = forecast.CURRENT_VERSION, forecast.NUMERIC_VERSION
-        complete = True
     except (OSError, KeyError, TypeError, csv.Error, ValueError):
-        complete = False
-        warning = "Выпуск v32 недоступен. "
+        warning = "Словарь технологий недоступен. Прогноз временно отключён."
+        vocabulary, pattern, exact, size = {}, re.compile(r"(?!)"), {}, 0
+    catalog = {}
+    if vocabulary:
         try:
-            catalog = read_catalog()
-        except (OSError, KeyError, ValueError, csv.Error):
+            catalog = {key(vocabulary[key(row["skill"])]): row for row in forecast.current()}
+            if len(catalog) != forecast.CATALOG_SIZE:
+                raise ValueError("Повтор технологий в каталоге")
+        except (OSError, KeyError, TypeError, csv.Error, ValueError):
             catalog = {}
-            warning += "Таблица индексов недоступна."
-        if catalog:
-            try:
-                directions = forecast.directions(catalog)
-                warning += "Показан резервный прогноз v25 и индексы CatBoost."
-            except (OSError, KeyError, TypeError, csv.Error, ValueError):
-                warning += "Модель v25 недоступна. Для направления использован резервный прогноз CatBoost."
-        model = forecast.VERSION if directions else "CatBoost" if catalog else None
-        momentum = "CatBoost" if catalog else None
-        try:
-            vocabulary, pattern, exact, size = read_vocabulary()
-        except (OSError, KeyError, ValueError, csv.Error):
-            warning += " Расширенный словарь недоступен. Частоты могут быть неполными."
-            vocabulary = {k: v["skill"] for k,v in catalog.items()}
-            vocabulary.update({key(x): x for x in EXTRA})
-            vocabulary.update({k: v for k,v in ALIASES.items() if key(v) in catalog})
-            pattern = _compile(vocabulary)
-            exact = {k: vocabulary[k] for k in ("r", "c", "go") if k in vocabulary}
-            size = len(set(vocabulary.values()))
+            warning = "Прогноз v32+ временно недоступен. Показаны только упоминания навыков."
+    complete = bool(catalog)
+    model = forecast.CURRENT_VERSION if complete else None
     counts = Counter()
     display = {}
     for raw, vacancy in zip(items, vacancies):
@@ -263,12 +212,10 @@ def analyse(items: list[dict[str, Any]], vacancies: list[dict[str, Any]], query:
     technologies = []
     for s,n in counts.most_common():
         row = catalog.get(s,{})
-        if row and not complete:
-            row = dict(row, decay_index=score(row))
         values = [number(row.get(f)) for f in FIELDS]
         valid = bool(row)
         # Направление и числовой прогноз для Momentum проверяются отдельно.
-        label = directions.get((row.get("category"), row.get("skill"))) if directions else row.get("predicted_status")
+        label = row.get("status")
         technologies.append(dict(name=display[s], count=n, valid=valid, forecast=label if valid else None,
                                  decline_alert=complete and label == "DECLINING" and row.get("decline_alert") == "1",
                                  experimental=row.get("category") in forecast.EXTENSION,
@@ -282,7 +229,7 @@ def analyse(items: list[dict[str, Any]], vacancies: list[dict[str, Any]], query:
     query_skill = vocabulary.get(key(_without_version(query))) if query else None
     return dict(means=means, technologies=technologies, matched=len(matched), total=len(counts), warning=warning,
                 query_skill=query_skill,
-                catalog_ready=bool(catalog) and complete, vocabulary_size=size, index_count=len(catalog),
-                forecast_model=model, forecast_year=2027, momentum_model=momentum,
+                catalog_ready=complete, vocabulary_size=size, index_count=len(catalog),
+                forecast_model=model, forecast_year=2027, momentum_model=model,
                 history_year=2026 if history is not None else None,
                 coverage=100*len(matched)/len(counts) if counts else 0)

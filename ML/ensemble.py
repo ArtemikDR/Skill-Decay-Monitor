@@ -1,18 +1,14 @@
 # =============================================================================
-# Модуль: ML/forecast_v25.py
+# Модуль: ML/ensemble.py
 # Назначение: Воспроизведение ансамбля v12 и поправки median1 из опыта v25.
-# Входные данные: Годовые агрегаты опросов, просмотров и GitHub из ML/data/v25.
+# Входные данные: Годовые агрегаты опросов, просмотров и GitHub из ML/data/sources.
 # Выходные данные: Статусы технологий на 2027 год для сайта и контроль прошлых лет.
 # Зависимости: NumPy, pandas, SciPy, scikit-learn, threadpoolctl.
 # Версия: 1.0
 # =============================================================================
 """Прогноз направления изменения доли пользователей. Формулы индексов не затрагиваются."""
 
-import argparse
-from hashlib import sha256
-import os
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 
 import numpy as np
 import pandas as pd
@@ -21,15 +17,12 @@ from scipy.stats import norm
 from sklearn.ensemble import ExtraTreesClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import f1_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
 DATA = Path(__file__).resolve().parent / "data"
-SOURCE = DATA / "v25"
-RELEASE = "f4cd2459a61fdf35d4a8d02e2398bb83c1f301b69cab960a5e4ea9fabe3ffc35"
-OUTPUT = DATA / "status_2027_v25.csv"
+SOURCE = DATA / "sources"
 KEYS = ["source_year", "category", "skill"]
 LABELS = np.array(["DECLINING", "STABLE", "RISING"])
 BASE = ["loyalty", "ratio", "balance", "logshare", "prev"]
@@ -255,10 +248,6 @@ def apply_geography(result, year, source=SOURCE):
     return result
 
 
-def predict(year, source=SOURCE):
-    return apply_geography(base_predictions(year, source), year, source)
-
-
 # Размеры исходных и сопоставимых выборок зафиксированы до повторной проверки.
 SAMPLES = {2024: (117, 111, 23, 23), 2025: (120, 92, 27, 10), 2026: (100, 100, 42, 33)}
 PAIR = ["category", "skill"]
@@ -286,65 +275,3 @@ def verify_archive(year, result, reference):
             or not checked.status.equals(checked.median1)):
         raise ValueError(f"{year} — расхождение с архивом v25")
     return checked
-
-
-def report_score(year, model, observed, predicted, size):
-    score = f1_score(observed, predicted, average="macro", labels=LABELS, zero_division=0)
-    correct = ((observed == "DECLINING") & (predicted == "DECLINING")).sum()
-    print(f"{year}  {model}  n={len(observed)}/{size}  Macro F1={score:.4%}  "
-          f"accuracy={(observed == predicted).mean():.4%}  declining={correct}/{(observed == 'DECLINING').sum()}  "
-          f"false alarms={(predicted == 'DECLINING').sum()-correct}", flush=True)
-
-
-def backtest():
-    reference = pd.read_csv(SOURCE / "reference.csv")
-    waves = pd.read_csv(SOURCE / "survey.csv")
-    if len(reference) != sum(counts[1] for counts in SAMPLES.values()):
-        raise ValueError("Неполный контрольный набор v25")
-    for year, sizes in SAMPLES.items():
-        base = base_predictions(year)
-        result = apply_geography(base, year)
-        # На платформах проверяем только исходный ансамбль, без поправки GitHub.
-        candidates = base.loc[base.category == "Platforms"]
-        platform = observed(year, candidates, waves)
-        common = observed(year, result, waves)
-        if (len(result), len(common), len(candidates), len(platform)) != sizes:
-            raise ValueError(f"{year} — изменился охват проверки")
-        checked = verify_archive(year, common, reference)
-        report_score(year, "v25", checked.observed, checked.status, len(result))
-        report_score(year, "Platforms v12", platform.observed, platform.forecast, len(candidates))
-
-
-def publish_local(result):
-    indices = pd.read_csv(DATA / "sdm_indices_2027.csv")
-    catalog = pd.MultiIndex.from_frame(indices[["category", "skill"]])
-    predicted = pd.MultiIndex.from_frame(result[["category", "skill"]])
-    if not predicted.is_unique or not catalog.is_unique or set(predicted) != set(catalog):
-        raise ValueError("Прогноз не совпадает с каталогом Вехи")
-    fields = KEYS + ["target_year", "DECLINING", "STABLE", "RISING", "forecast", "n", "status"]
-    body = result[fields].sort_values(["category", "skill"]).to_csv(index=False, lineterminator="\n")
-    # Не подменяем уже проверенный выпуск при расхождении окружения или исходных данных.
-    if sha256(body.encode()).hexdigest() != RELEASE:
-        raise ValueError("Результат не совпадает с зафиксированной версией 2027. Таблица сайта сохранена.")
-    if OUTPUT.exists() and OUTPUT.read_text(encoding="utf-8") == body:
-        print("Прогноз уже актуален.")
-        return
-    with NamedTemporaryFile(dir=DATA, mode="w", encoding="utf-8", newline="", delete=False) as handle:
-        handle.write(body)
-    os.replace(handle.name, OUTPUT)
-    print(OUTPUT)
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Проверить прошлые годы перед пересчётом")
-    args = parser.parse_args()
-    if args.check:
-        backtest()
-    result = predict(2027)
-    print("2027", result.status.value_counts().to_dict(), flush=True)
-    publish_local(result)
-
-
-if __name__ == "__main__":
-    main()

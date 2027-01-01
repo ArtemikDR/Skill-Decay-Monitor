@@ -1,7 +1,7 @@
 # =============================================================================
 # Модуль: ML/loyalty_index.py
 # Назначение: Рассчитывает Loyalty Index и объединяет его с данными о распространённости технологий.
-# Входные данные: ML/data/forecast_2027.csv и результат расчёта Adoption Index.
+# Входные данные: Промежуточный CSV и результат расчёта Adoption Index.
 # Выходные данные: Таблица с показателями Adoption и Loyalty в каталоге ML/data.
 # Зависимости: pandas, NumPy, модуль adoption_index.py и стандартная библиотека Python.
 # Автор: Мешков Артём | Дата: 2026 | Версия: 0.9
@@ -12,18 +12,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-if __package__:
-    from .adoption_index import calculate_adoption
-else:
-    from adoption_index import calculate_adoption
+from .adoption_index import calculate_adoption
+from .decay_score import score
 
 
-BASE = Path(__file__).resolve().parent
-DATA = BASE / "data"
-SOURCE = DATA / "forecast_2027.csv"
-
-
-def main(source=SOURCE, output_dir=DATA, base_year=2026):
+def main(source, output_dir, base_year=2026):
     source, output_dir = Path(source), Path(output_dir)
 
     # Получаем Adoption Index
@@ -146,36 +139,8 @@ def main(source=SOURCE, output_dir=DATA, base_year=2026):
     ).round(2)
 
     # =================================
-    # 3. FINAL DECAY INDEX
-    # =================================
-
-    # Больший DI означает
-    # более выраженные признаки
-    # потенциального устаревания.
-    #
-    # Adoption: 15%
-    # Momentum: 55%
-    # Loyalty: 30%
-
-    df["decay_index"] = (
-        0.15 * (
-            100 - df["adoption_index"]
-        )
-        + 0.55 * (
-            100 - df["momentum_index"]
-        )
-        + 0.30 * (
-            100 - df["loyalty_index"]
-        )
-    ).round(2)
-
-    # Если Loyalty неизвестна,
-    # Decay Index остаётся пустым.
-    # Не подставляем фиктивный ноль.
-
-    # =================================
-    # 4. SAVE
-    # =================================
+    # Веса выпуска применяются к округлённым компонентам.
+    df["decay_index"] = df.apply(score, axis=1)
 
     columns = [
         "category",
@@ -189,53 +154,4 @@ def main(source=SOURCE, output_dir=DATA, base_year=2026):
         "decay_index",
     ]
 
-    for col in (
-        "needs_review",
-        "audit_flags",
-    ):
-        if col in df.columns:
-            columns.append(col)
-
-    df[columns].to_csv(
-        output_dir / f"sdm_indices_{base_year + 1}.csv",
-        index=False,
-        encoding="utf-8-sig",
-    )
-
-    print("=" * 50)
-    print("SKILL DECAY MONITOR")
-    print("FINAL INDEX CALCULATION")
-    print("=" * 50)
-
-    print(
-        "Всего технологий:",
-        len(df),
-    )
-
-    print(
-        "Decay Index рассчитан:",
-        df["decay_index"].notna().sum(),
-    )
-
-    print(
-        "Средний Decay Index:",
-        round(df["decay_index"].mean(), 2),
-    )
-
-    print(
-        "\nСозданы файлы:"
-    )
-
-    print(
-        str(output_dir / f"adoption_index_{base_year}.csv")
-    )
-
-    print(
-        str(output_dir / f"sdm_indices_{base_year + 1}.csv")
-    )
-
     return df[columns]
-
-
-if __name__ == "__main__":
-    main()

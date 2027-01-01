@@ -17,7 +17,7 @@ def example():
          "skill": "Python", "skill_key": "python", "last_week": week-weekly.WEEK,
          "last_total": 120, "last_count": 48, "last_index": 42.0},
     ]
-    samples = {("аналитик данных", "1"): {"total": 120, "model": "v32", "skills": {
+    samples = {("аналитик данных", "1"): {"total": 120, "model": "v32+", "skills": {
         "sql": {"count": 72, "valid": True, "decay_index": 49.54},
         "python": {"count": 45, "valid": True, "decay_index": 42.0},
     }}}

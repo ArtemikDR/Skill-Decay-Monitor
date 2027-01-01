@@ -1,9 +1,9 @@
 # =============================================================================
-# Модуль: ML/forecast_v29.py
+# Модуль: ML/intent.py
 # Назначение: Перепроверка слабых сигналов роста по планам разработчиков.
 # Входные данные: Прогноз v28, текущая и предыдущая доступные волны опроса.
 # Выходные данные: Направления v29 и неизменённые числовые показатели v28.
-# Зависимости: requirements-ml.txt, forecast_v25.py, forecast_v27.py, forecast_v28.py.
+# Зависимости: requirements-ml.txt, ensemble.py, momentum.py, platforms.py.
 # Версия: 1.0
 # =============================================================================
 """Контроль ложных сигналов роста. Числовой прогноз и индексы сохраняются."""
@@ -11,15 +11,9 @@
 import numpy as np
 import pandas as pd
 
-if __package__:
-    from . import forecast_v25 as base, forecast_v27 as evaluation, forecast_v28 as previous
-else:
-    import forecast_v25 as base
-    import forecast_v27 as evaluation
-    import forecast_v28 as previous
+from . import ensemble as base, momentum as evaluation, platforms as previous
 
 
-OUTPUT = previous.DATA / "forecast_2027_v29.csv"
 
 
 def confirm_growth(year: int, issued: pd.DataFrame, waves: pd.DataFrame) -> pd.DataFrame:
@@ -54,7 +48,3 @@ def predict(year: int, votes=None) -> pd.DataFrame:
     issued = previous.predict(year, votes=votes)
     waves = pd.read_csv(base.SOURCE / "survey.csv")
     return confirm_growth(year, issued, waves)
-
-
-if __name__ == "__main__":
-    evaluation.main(predictor=predict, output=OUTPUT)

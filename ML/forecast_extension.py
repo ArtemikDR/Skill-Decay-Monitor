@@ -3,7 +3,7 @@
 # Назначение: Перенос годового прогноза на новые категории инструментов.
 # Входные данные: Дополнительные агрегаты опросов, исходные обучающие переходы.
 # Выходные данные: Индексы по исходным формулам, проверка переноса на редакторах.
-# Зависимости: requirements-ml.txt, ML.forecast_v25, ML.forecast_v27, ML.forecast_v29.
+# Зависимости: requirements-ml.txt, ML.ensemble, ML.momentum, ML.intent.
 # Версия: 1.0
 # =============================================================================
 """Дополнительные категории не меняют обучающие выборки и ранги прежних технологий."""
@@ -18,15 +18,10 @@ import pandas as pd
 from sklearn.ensemble import ExtraTreesRegressor
 from threadpoolctl import threadpool_limits
 
-if __package__:
-    from . import forecast_v25 as base, forecast_v27 as evaluation, forecast_v29 as previous
-else:
-    import forecast_v25 as base
-    import forecast_v27 as evaluation
-    import forecast_v29 as previous
+from . import ensemble as base, momentum as evaluation, intent as previous
 
 
-SOURCE = base.DATA / "v30_extra.csv"
+SOURCE = base.DATA / "extra.csv"
 # Не выдаём индекс отдельного продукта за результат группы ответов.
 SKIP = {
     "IDE": {"Jupyter Notebook/JupyterLab"},

@@ -142,8 +142,8 @@ def test_failed_catalog_preserves_week(delivery, monkeypatch, tmp_path, damage):
         assert tuple(db.execute("SELECT last_week,last_total,last_count,last_index FROM report_skills").fetchone()) == (previous,1,1,39.45)
 
 
-def test_absent_legacy_model_keeps_weekly_count(delivery, monkeypatch, tmp_path):
-    monkeypatch.setattr(forecast, "FILE", tmp_path / "missing.csv")
+def test_absent_backtest_keeps_weekly_count(delivery, monkeypatch, tmp_path):
+    monkeypatch.setattr(forecast, "HISTORY", tmp_path / "missing.csv")
     monkeypatch.setattr(HHApiClient, "search_vacancies", lambda *args: {"items": [{"snippet": {"requirement": "SQL"}}]})
     assert weekly.run(NOW) == 1
     assert "SQL — 1 из 1 вакансий (100,00%)" in delivery.call_args.args[-1]

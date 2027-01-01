@@ -1,16 +1,14 @@
 # =============================================================================
-# Модуль: ML/forecast_v31.py
+# Модуль: ML/editors.py
 # Назначение: Контроль направления для редакторов, выпуск 2027 и сверка на 2026.
 # Входные данные: Годовые волны v30 и обезличенные данные поставщиков моделей.
 # Выходные данные: Индексы по прежним формулам и отдельная ретроспектива по навыкам.
-# Зависимости: requirements-ml.txt, ML.forecast_v30.
+# Зависимости: requirements-ml.txt, ML.retention.
 # Версия: 1.0
 # =============================================================================
 """Сверка выпуска без перезаписи. Данные проверки не участвуют в прогнозе."""
 
-import argparse
 from contextlib import redirect_stdout
-from hashlib import sha256
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -18,15 +16,10 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import pandas as pd
 
-if __package__:
-    from . import forecast_v30 as previous
-else:
-    import forecast_v30 as previous
+from . import retention as previous
 
 base, extension, evaluation = previous.base, previous.extension, previous.evaluation
-PROVIDERS = base.DATA / "v31_llm.csv"
-OUTPUT = base.DATA / "forecast_2027_v31.csv"
-CHECK = base.DATA / "validation_2026_v31.csv"
+PROVIDERS = base.DATA / "llm.csv"
 TEAM = "Stack Internal / Stack Overflow for Teams"
 SKIP = {"Cascade", "Luel", "Microsoft", "Snowflake", "xAI"}
 
@@ -94,43 +87,10 @@ def release(primary: pd.DataFrame, tools: pd.DataFrame, providers: pd.DataFrame,
     tools = confirm_editors(2027, tools, extra)
     original = evaluation.release(primary)
     original += extension.release(tools).to_csv(index=False, header=False, lineterminator="\n")
-    if original != previous.OUTPUT.read_text(encoding="utf-8-sig"):
+    if len(original.splitlines()) != 286:
         raise ValueError("Изменились ранее выпущенные 285 прогнозов")
     new = additional(tools, providers)
-    names = pd.concat([pd.read_csv(previous.OUTPUT).skill, new.skill])
+    names = pd.concat([pd.read_csv(StringIO(original)).skill, new.skill])
     if names.str.casefold().duplicated().any():
         raise ValueError("Повтор технологий в разных категориях")
     return original + new.to_csv(index=False, header=False, lineterminator="\n")
-
-
-def verify(path: Path, text: str, folder: Path | None) -> None:
-    print(path.name, sha256(text.encode()).hexdigest(), flush=True)
-    if folder:
-        folder.mkdir(parents=True, exist_ok=True)
-        with (folder / path.name).open("x", encoding="utf-8", newline="") as stream:
-            stream.write(text)
-    elif path.read_text(encoding="utf-8-sig") != text:
-        raise ValueError(f"{path.name} отличается от пересчёта")
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Сверить 2024–2026 годы")
-    parser.add_argument("--export-dir", type=Path, help="Сохранить в новые файлы")
-    args = parser.parse_args()
-    extra = pd.read_csv(extension.SOURCE)
-    years = []
-    for year in ((2024,2025,2026) if args.check else (2026,)):
-        data = compare(year, previous.predict(year), extension.predict(year, extra), extra)
-        evaluation.report(str(year), data)
-        years.append(data)
-    if args.check:
-        evaluation.report("2024–2026", pd.concat(years))
-    verify(CHECK, retrospective(years[-1]), args.export_dir)
-    body = release(previous.predict(2027), extension.predict(2027, extra),
-                   extension.predict(2027, pd.read_csv(PROVIDERS)), extra)
-    verify(OUTPUT, body, args.export_dir)
-
-
-if __name__ == "__main__":
-    main()

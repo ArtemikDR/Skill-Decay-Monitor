@@ -2,8 +2,8 @@
 # Модуль: scripts/build_platform_geography.py
 # Назначение: Сверка динамики GitHub для платформ по состоянию на год выдачи.
 # Входные данные: Выпуски Innovation Graph в папках по хешу и агрегаты опросов.
-# Выходные данные: Проверка совпадения всех строк ML/data/v28_platforms.csv.
-# Зависимости: pandas, numpy, ML.forecast_v28.
+# Выходные данные: Проверка совпадения всех строк ML/data/platforms.csv.
+# Зависимости: pandas, numpy, ML.platforms.
 # Версия: 1.0
 # =============================================================================
 """Сверка локальных срезов github/innovationgraph. К сети скрипт не обращается."""
@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from ML import forecast_v25 as m, forecast_v28 as model
+from ML import ensemble as m, platforms as model
 
 SNAPSHOTS = {
     2024: "df08f35529346988283f6f3c4df3b6ef17a64b48",

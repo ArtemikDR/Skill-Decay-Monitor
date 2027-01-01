@@ -1,31 +1,23 @@
 # =============================================================================
-# Модуль: ML/forecast_v32.py
+# Модуль: ML/signals.py
 # Назначение: Сверка слабых направлений с историей категории с весами 1/99/0.
 # Входные данные: Волны и модели v31. Данные результатов присоединяются после выдачи.
 # Выходные данные: Выпуск 2027, ретроспектива 2026 и парные сравнения 2024–2026.
-# Зависимости: requirements-ml.txt, ML.forecast_v31.
+# Зависимости: requirements-ml.txt, ML.editors.
 # Версия: 1.0
 # =============================================================================
 """Контроль ложных тревог при слабом числовом изменении, без обучения при поиске."""
 
-import argparse
 import csv
 from io import StringIO
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-if __package__:
-    from .decay_score import score
-    from . import forecast_v31 as previous
-else:
-    from decay_score import score
-    import forecast_v31 as previous
+from .decay_score import score
+from . import editors as previous, retention
 
 base, extension, evaluation = previous.base, previous.extension, previous.evaluation
-OUTPUT = base.DATA / "forecast_2027_v32.csv"
-CHECK = base.DATA / "validation_2026_v32.csv"
 
 
 def confirm_history(year: int, rows: pd.DataFrame, waves: pd.DataFrame) -> pd.DataFrame:
@@ -81,7 +73,7 @@ def decline_alerts(year: int, rows: pd.DataFrame, counts: pd.DataFrame, views: d
 
 def assess(year: int, data: pd.DataFrame) -> pd.DataFrame:
     """Строгий сигнал рассчитывается до присоединения фактического результата."""
-    counts = pd.read_csv(previous.previous.COUNTS)
+    counts = pd.read_csv(retention.COUNTS)
     _, _, views = base.observations(year)
     result = data.copy()
     result["decline_alert"] = decline_alerts(year, result, counts, views)
@@ -108,57 +100,3 @@ def release(rows: pd.DataFrame, waves: pd.DataFrame, original: str) -> str:
     if count != 303 or directions or len(data) != 167:
         raise ValueError("Не все категории выпуска совпали с базовой моделью")
     return stream.getvalue()
-
-
-def audit(year: int, rows: pd.DataFrame, tools: pd.DataFrame, extra: pd.DataFrame,
-          waves: pd.DataFrame) -> pd.DataFrame:
-    candidate = assess(year, confirm_history(year, rows, waves))
-    updated = previous.compare(year, candidate, tools, extra)
-    reference = previous.compare(year, rows, tools, extra)
-    if not updated[base.PAIR + ["observed", "predicted_growth"]].equals(
-            reference[base.PAIR + ["observed", "predicted_growth"]]):
-        raise ValueError("Разные выборки или изменена численная оценка")
-    updated = updated.copy()
-    updated["decline_alert"] = updated.decline_alert.eq(True)
-    updated["v31"] = reference.status
-    return updated
-
-
-def report(label: str, data: pd.DataFrame) -> None:
-    actual, signal = data.observed.eq("DECLINING"), data.decline_alert
-    print(label, "строгие предупреждения", int(signal.sum()), "верно", int((signal & actual).sum()),
-          "ложно", int((signal & ~actual).sum()), "пропущено", int((~signal & actual).sum()), flush=True)
-    old = data.v31.eq(data.observed)
-    new = data.status.eq(data.observed)
-    evaluation.report(label+" v31", data.assign(status=data.v31))
-    evaluation.report(label+" v32", data)
-    print("Исправлено", int((~old & new).sum()), "потеряно", int((old & ~new).sum()), flush=True)
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Проверить все годы и пересчитать v31")
-    parser.add_argument("--export-dir", type=Path, help="Сохранить в новые файлы")
-    args = parser.parse_args()
-    waves = pd.read_csv(base.SOURCE / "survey.csv")
-    extra = pd.read_csv(extension.SOURCE)
-    years = []
-    for year in ((2024,2025,2026) if args.check else (2026,)):
-        data = audit(year, previous.previous.predict(year), extension.predict(year, extra), extra, waves)
-        report(str(year), data)
-        years.append(data)
-    if args.check:
-        report("2024–2026", pd.concat(years))
-    previous.verify(CHECK, previous.retrospective(years[-1]), args.export_dir)
-    rows = previous.previous.predict(2027)
-    original = previous.OUTPUT.read_text(encoding="utf-8-sig")
-    if args.check:
-        rebuilt = previous.release(rows, extension.predict(2027, extra),
-                                   extension.predict(2027, pd.read_csv(previous.PROVIDERS)), extra)
-        if rebuilt != original:
-            raise ValueError("Не совпал исходный выпуск v31")
-    previous.verify(OUTPUT, release(rows, waves, original), args.export_dir)
-
-
-if __name__ == "__main__":
-    main()

@@ -1,16 +1,16 @@
 # =============================================================================
 # Модуль: scripts/validation_names.py
 # Назначение: Проверка прогнозов v30 с учётом переименований в смежных опросах.
-# Входные данные: Выпущенные прогнозы, ежегодные агрегаты ML/data/v25.
+# Входные данные: Выпущенные прогнозы, ежегодные агрегаты ML/data/sources.
 # Выходные данные: Две сопоставимые оценки, исходная и с уточнёнными названиями.
-# Зависимости: requirements-ml.txt, ML.forecast_v25, ML.forecast_v27, ML.forecast_v30.
+# Зависимости: requirements-ml.txt, ML.ensemble, ML.momentum, ML.retention.
 # Версия: 1.0
 # =============================================================================
 """Сопоставление после выдачи прогноза. Обучение и официальный архив не меняются."""
 
 import pandas as pd
 
-from ML import forecast_v25 as base, forecast_v27 as evaluation, forecast_v30 as active
+from ML import ensemble as base, momentum as evaluation, retention as active
 
 
 # Ключ включает год ответа и категорию. Пары с расширением вопроса не объединяем.

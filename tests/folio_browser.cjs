@@ -110,7 +110,7 @@ print(json.dumps(reply.get_json(),ensure_ascii=True))
     if(group.length){await q(`${selector} summary`).click();assert.equal(await q(`${selector} li`).count(),group.length);await q(`${selector} summary`).click();}
   }
   await q('.risk-sources details summary').first().click();assert((await q('.risk-detail').first().innerText()).includes('Что делать:'));await q('.risk-sources details button').first().click();assert(await q('#vac-dossier').isVisible());await q('#vac-dossier button').first().click();
-  await q('.result-method>summary').click();assert(await q('.result-method').innerText().then(s=>s.includes('Точность оценки профессии пока не измерена')));
+  await q('.result-method>summary').click();assert(await q('.result-method').innerText().then(s=>s.includes('Точность оценки профессии пока не измерена')&&s.includes('v32+')&&s.includes('106 из 153')));
   await q('.pay-groups summary').click();assert((await q('.pay-groups').innerText()).includes('Без суммы'));await q('.pay-groups summary').click();await q('.result-method>summary').click();
   await q('.measure-save').click();assert((await q('.measurement-feedback').innerText()).includes('сохранён'));
   await q('#saved-searches summary').click();page.once('dialog',d=>d.accept());await q('#saved-searches button').last().click();

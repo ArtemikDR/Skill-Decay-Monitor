@@ -68,7 +68,7 @@ Languages,Gleam,RISING,RISING,13.09
 Languages,Go,STABLE,STABLE,1.46
 Languages,Groovy,STABLE,DECLINING,-19.83
 Languages,HTML/CSS,STABLE,STABLE,-5.19
-Languages,Java,DECLINING,STABLE,-5.6
+Languages,Java,STABLE,STABLE,-5.6
 Languages,JavaScript,STABLE,STABLE,-5.34
 Languages,Kotlin,STABLE,STABLE,1.36
 Languages,Lisp,RISING,RISING,10.86
@@ -77,7 +77,7 @@ Languages,MATLAB,STABLE,STABLE,-5.21
 Languages,MicroPython,RISING,RISING,20.81
 Languages,Mojo,RISING,RISING,28.63
 Languages,OCaml,RISING,STABLE,2.26
-Languages,PHP,DECLINING,STABLE,-5.51
+Languages,PHP,STABLE,STABLE,-5.51
 Languages,Perl,STABLE,STABLE,0.72
 Languages,PowerShell,STABLE,STABLE,7.14
 Languages,Prolog,STABLE,DECLINING,-13.19

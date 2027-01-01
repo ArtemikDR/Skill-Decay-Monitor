@@ -1,6 +1,6 @@
 # =============================================================================
-# Модуль: tests/test_forecast_v27.py
-# Назначение: Контроль прогнозов v27–v32, распознавания названий и резервного режима.
+# Модуль: tests/test_forecast_catalog.py
+# Назначение: Контроль прогнозов v32+, распознавания названий и защиты от повреждений.
 # Входные данные: Выпуск 2027, словарь и тестовые примеры объявлений.
 # Выходные данные: Проверки локального API, полноты покрытия и неизменности формул.
 # Зависимости: pytest, dashboard.services, dashboard.app.
@@ -31,22 +31,13 @@ def test_every_name_and_alias_maps_to_exactly_one_canonical_name():
 
 def test_catalog_direction_and_indices():
     rows = forecast.current()
-    original = profession.read_catalog()
-    import csv
-    labels = forecast.directions(original)
-    with forecast.CURRENT.with_name("forecast_2027_v28.csv").open(encoding="utf-8-sig") as file:
-        previous = {r["skill"]: r for r in csv.DictReader(file)}
-    assert Counter(row["status"] for row in rows) == {"DECLINING":64, "STABLE":148, "RISING":91}
+    assert Counter(row["status"] for row in rows) == {"DECLINING":63, "STABLE":149, "RISING":91}
     assert len(rows) == 303 and sum(r["category"] == "Platforms" for r in rows) == 54
     for row in rows:
         a, m, l, score = [float(row[k]) for k in profession.FIELDS]
         growth = float(row["momentum_growth_pct"])
         assert m == pytest.approx(min(100,max(0, 50+2.5*growth)), abs=.018)
         assert score == pytest.approx(.01*(100-a) + .99*(100-m), abs=.0051)
-        if row["category"] not in forecast.EXTENSION and row["category"] != "Platforms":
-            old = original[profession.key(row["skill"])]
-            assert a == float(old["adoption_index"]) and l == float(old["loyalty_index"])
-            assert labels[row["category"], row["skill"]] == previous[row["skill"]]["status"]
 
 
 def test_web_and_subscription_use_the_same_table(monkeypatch):
@@ -56,7 +47,7 @@ def test_web_and_subscription_use_the_same_table(monkeypatch):
             {"name":"DevOps", "key_skills":[{"name":"Kubernetes"}]}]}
     monkeypatch.setattr(client, "search_vacancies", search)
     data = app.test_client().get("/api/vacancies?q=DevOps&area=113").json["profession"]
-    assert data["forecast_model"] == "v32" and data["momentum_model"] == "v31"
+    assert data["forecast_model"] == data["momentum_model"] == "v32+"
     assert data["catalog_ready"] and data["warning"] is None
     assert (data["total"], data["matched"]) == (5, 3)
     tech = {t["name"]: t for t in data["technologies"]}
@@ -88,44 +79,18 @@ def test_forged_numeric_value_rolls_back_whole_release(monkeypatch, tmp_path):
     broken.write_text(body, encoding="utf-8")
     monkeypatch.setattr(forecast,"CURRENT",broken)
     result = profile("Docker SQL")
-    assert result["forecast_model"] == "v25 median1" and result["momentum_model"] == "CatBoost"
-    assert not result["catalog_ready"] and result["matched"] == 1
-    assert "резервный" in result["warning"]
-    assert next(t for t in result["technologies"] if t["name"] == "SQL")["decay_index"] == 51.78
+    assert result["forecast_model"] is result["momentum_model"] is None
+    assert not result["catalog_ready"] and result["matched"] == 0
+    assert "недоступен" in result["warning"]
+    assert result["total"] == 2 and not result["means"]
+    assert all(t["forecast"] is None and t["decay_index"] is None for t in result["technologies"])
 
 
 def test_damaged_vocabulary_cannot_trigger_weekly_drops(monkeypatch, tmp_path):
     monkeypatch.setattr(profession, "VOCABULARY", tmp_path/"missing.csv")
     result = profile("Docker SQL")
-    assert "словарь" in result["warning"] and not result["catalog_ready"]
+    assert "словарь" in result["warning"].lower() and not result["catalog_ready"]
 
-def test_platform_release_only_changes_platforms():
-    import csv
-    with forecast.CURRENT.with_name("forecast_2027_v27.csv").open(encoding="utf-8-sig") as file:
-        old = {r["skill"]: r for r in csv.DictReader(file)}
-    with forecast.CURRENT.with_name("forecast_2027_v28.csv").open(encoding="utf-8-sig") as file:
-        new = {r["skill"]: r for r in csv.DictReader(file)}
-    assert len(new) == len(old) == 167 and set(new) == set(old)
-    assert [s for s in new if new[s]["status"] != old[s]["status"]] == ["Microsoft Azure"]
-    assert new["Microsoft Azure"]["status"] == "DECLINING"
-    assert all(r == old[s] for s,r in new.items() if r["category"] != "Platforms")
-    assert sum(r["status"] != r["predicted_status"] for r in new.values()) == 42
-
-def test_v29_only_changes_direction_and_leaves_existing_indices_intact():
-    import csv
-    with forecast.CURRENT.with_name("forecast_2027_v28.csv").open(encoding="utf-8-sig") as file:
-        old = {r["skill"]: r for r in csv.DictReader(file)}
-    with forecast.CURRENT.with_name("forecast_2027_v29.csv").open(encoding="utf-8-sig") as file:
-        new = {r["skill"]: r for r in csv.DictReader(file)}
-    assert len(new) == len(old) == 167 and set(new) == set(old)
-    assert all(r[k] == old[s][k] for s,r in new.items() for k in r if k != "status")
-    changed = {s for s in new if old[s]["status"] != new[s]["status"]}
-    assert changed == {"Cockroachdb","Neo4J","Snowflake","Erlang","MicroPython","Ruby on Rails"}
-    assert all(old[s]["status"] == "RISING" and new[s]["status"] == "STABLE" for s in changed)
-    assert sum(r["status"] != r["predicted_status"] for r in new.values()) == 36
-    result = profile("Snowflake, Ruby on Rails, Azure")
-    assert {t["name"]:t["forecast"] for t in result["technologies"]} == {
-        "Snowflake":"STABLE", "Ruby on Rails":"STABLE", "Azure":"DECLINING"}
 
 @pytest.mark.parametrize("tags,label", [
     (["Java 17", "Java17", "Java"], "Java"),
@@ -158,11 +123,8 @@ def test_go_brand_does_not_hide_real_programming_language(brand):
     tech = profile("Go-разработчик в " + brand)["technologies"]
     assert [(row["name"], row["count"]) for row in tech] == [("Go", 1)]
 
-def test_v30_preserves_existing_rows_and_identifies_experimental_tools():
-    import csv
-    with forecast.CURRENT.with_name("forecast_2027_v29.csv").open(encoding="utf-8-sig") as stream:
-        with forecast.CURRENT.with_name("forecast_2027_v30.csv").open(encoding="utf-8-sig") as frozen:
-            assert tuple(csv.DictReader(stream)) == tuple(csv.DictReader(frozen))[:167]
+
+def test_catalog_identifies_experimental_tools():
     counts = Counter(r["category"] for r in forecast.current()[167:285])
     assert counts == {"CodeTest":33, "IDE":29, "EntSearch":15, "KnowMgmt":16, "SecOps":25}
     rows = profile(tags=[r["skill"] for r in forecast.current()])

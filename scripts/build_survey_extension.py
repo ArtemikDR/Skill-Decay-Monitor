@@ -1,9 +1,9 @@
 # =============================================================================
 # Модуль: scripts/build_survey_extension.py
 # Назначение: Сверка таблиц v30 и v31 с исходными годовыми анкетами Stack Overflow.
-# Входные данные: ML/raw/2021.txt … 2026.txt, исходный состав ML/data/v25/survey.csv.
+# Входные данные: ML/raw/2021.txt … 2026.txt, исходный состав ML/data/sources/survey.csv.
 # Выходные данные: Обезличенные агрегаты по технологиям. Существующие файлы сохраняются.
-# Зависимости: requirements-ml.txt, ML.survey, ML.forecast_v25.
+# Зависимости: requirements-ml.txt, ML.survey, ML.ensemble.
 # Версия: 1.0
 # =============================================================================
 """По умолчанию сравнить агрегаты, при --export-dir записать в пустую папку."""
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from ML import survey, forecast_v25 as base
+from ML import survey, ensemble as base
 
 FIELDS = ("source_year", "category", "skill", "adoption", "wanted", "loyalty",
           "new_interest", "log_mentions", "log_answered")
@@ -97,9 +97,9 @@ def build(raw: Path) -> dict[str, str]:
                 retained.append((year, item.category, item.skill, round(count), raw_row["answered"]))
         print(year, "проверено", flush=True)
     data = {}
-    for filename, headers, rows in (("v30_extra.csv", FIELDS, extra),
-                                    ("v31_llm.csv", FIELDS, providers),
-                                    ("v30_retained.csv", base.KEYS + ["loyal","answered"], retained)):
+    for filename, headers, rows in (("extra.csv", FIELDS, extra),
+                                    ("llm.csv", FIELDS, providers),
+                                    ("retained.csv", base.KEYS + ["loyal","answered"], retained)):
         s = StringIO()
         writer = csv.writer(s, lineterminator="\n")
         writer.writerow(headers)

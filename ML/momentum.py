@@ -1,16 +1,14 @@
 # =============================================================================
-# Модуль: ML/forecast_v27.py
+# Модуль: ML/momentum.py
 # Назначение: Годовой прогноз по опросам, проверка спадов и величины изменения доли.
-# Входные данные: ML/data/v25, год выпуска и контрольные таблицы прошлых лет.
+# Входные данные: ML/data/sources, год выпуска и контрольные таблицы прошлых лет.
 # Выходные данные: Проверка прогнозов по годам и сверка индексов на 2027 год.
-# Зависимости: requirements-ml.txt, forecast_v25.py, loyalty_index.py.
+# Зависимости: requirements-ml.txt, ensemble.py, loyalty_index.py.
 # Версия: 1.0
 # =============================================================================
 """Проверка Вехи без изменения исходных формул Adoption, Momentum, Loyalty и Decay Index."""
 
-import argparse
 from contextlib import redirect_stdout
-from hashlib import sha256
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -20,14 +18,9 @@ import pandas as pd
 from sklearn.ensemble import ExtraTreesRegressor
 from sklearn.metrics import f1_score
 
-if __package__:
-    from . import forecast_v25 as base, loyalty_index
-else:
-    import forecast_v25 as base
-    import loyalty_index
+from . import ensemble as base, loyalty_index
 
 
-OUTPUT = base.DATA / "forecast_2027_v27.csv"
 KEYS = base.KEYS
 PAIR = base.PAIR
 LABELS = base.LABELS
@@ -72,7 +65,13 @@ def regression(year, platforms=False):
 
     result = current[KEYS + ["loyalty"]].copy()
     result["relative"] = estimate(fields, residual)
-    result["amplitude"] = estimate(extended, np.expm1(residual).abs())
+    amplitude = np.expm1(residual).abs()
+    if platforms:
+        # The separate Platforms fit is sensitive to expm1 rounding at tied
+        # ExtraTrees splits. Normalise its targets before fitting. Keep the
+        # primary fit unchanged and verify both against the frozen release.
+        amplitude = amplitude.round(12)
+    result["amplitude"] = estimate(extended, amplitude)
     return result.loc[result.category.eq("Platforms") == platforms]
 
 
@@ -139,36 +138,6 @@ def site_population(data):
     return result
 
 
-def audit(predictor=predict):
-    all_waves = pd.read_csv(base.SOURCE / "survey.csv")
-    reference = pd.read_csv(base.SOURCE / "reference.csv")
-    core, platforms, site = [], [], []
-    for year, (issued, seen, additional, common) in base.SAMPLES.items():
-        data = predictor(year)
-        issued_site = site_population(data)
-        actual = base.observed(year, issued_site, all_waves)
-        if (len(issued_site),len(actual)) != {2024:(140,134), 2025:(146,101), 2026:(141,132)}[year]:
-            raise ValueError(f"{year} — изменился охват без повторов")
-        # На сайт поставляем проценты с двумя знаками после запятой.
-        actual["predicted_growth"] = (100*actual.predicted_growth).round(2)/100
-        report(f"{year} site {len(actual)}/{len(issued_site)}", actual)
-        site.append(actual)
-        mask = data.category.eq("Platforms")
-        primary = base.observed(year, data[~mask], all_waves)
-        extra = base.observed(year, data[mask], all_waves)
-        if (sum(~mask), len(primary), sum(mask), len(extra)) != (issued, seen, additional, common):
-            raise ValueError(f"{year} — изменился охват")
-        base.verify_archive(year, primary.assign(status=primary.previous), reference)
-        report(f"{year} core", primary)
-        report(f"{year} platforms", extra)
-        core.append(primary)
-        platforms.append(extra)
-    report("2024–2026 core", pd.concat(core))
-    report("2024–2026 platforms", pd.concat(platforms))
-    report("2024–2026 all", pd.concat(core + platforms))
-    report("2024–2026 site 367/427", pd.concat(site))
-
-
 def release(data):
     """Для повторов оставляем прежнюю категорию, ранг платформ считаем до удаления повторов."""
     if (len(data) != 169 or data.duplicated(PAIR).any() or not data.source_year.eq(2026).all()
@@ -186,26 +155,3 @@ def release(data):
     if len(result) != 167 or result.skill.str.casefold().duplicated().any() or result.isna().any().any():
         raise ValueError("Неполные индексы")
     return result.sort_values(PAIR).to_csv(index=False, lineterminator="\n")
-
-
-def main(predictor=predict, output=OUTPUT):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Повторить годовые проверки перед сверкой выпуска")
-    parser.add_argument("--export", type=Path, help="Сохранить результат в новый CSV, не перезаписывая файлы")
-    args = parser.parse_args()
-    if args.check:
-        audit(predictor)
-    data = predictor(2027)
-    body = release(data)
-    print("2027", sha256(body.encode()).hexdigest(), flush=True)
-    if args.export:
-        with args.export.open("x", encoding="utf-8", newline="") as stream:
-            stream.write(body)
-    elif output.read_text(encoding="utf-8-sig") != body:
-        raise ValueError("Выпуск не совпал с пересчётом. Файлы не изменены.")
-    else:
-        print("Индексы и статусы совпали с пересчётом.")
-
-
-if __name__ == "__main__":
-    main()

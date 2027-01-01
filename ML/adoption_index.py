@@ -1,7 +1,7 @@
 # =============================================================================
 # Модуль: ML/adoption_index.py
 # Назначение: Рассчитывает Adoption Index по распространённости технологий внутри их категорий.
-# Входные данные: ML/data/forecast_2027.csv с прогнозными долями технологий.
+# Входные данные: Промежуточный CSV с прогнозными долями технологий.
 # Выходные данные: Таблица с рассчитанным Adoption Index в каталоге ML/data.
 # Зависимости: pandas и стандартная библиотека Python.
 # Автор: Мешков Артём | Дата: 2026 | Версия: 0.9
@@ -10,12 +10,7 @@
 from pathlib import Path
 import pandas as pd
 
-BASE = Path(__file__).resolve().parent
-DATA = BASE / "data"
-SOURCE = DATA / "forecast_2027.csv"
-
-
-def calculate_adoption(source=SOURCE, output_dir=DATA, base_year=2026):
+def calculate_adoption(source, output_dir, base_year=2026):
     source, output_dir = Path(source), Path(output_dir)
     if not source.exists():
         raise FileNotFoundError(
@@ -86,23 +81,4 @@ def calculate_adoption(source=SOURCE, output_dir=DATA, base_year=2026):
         ]
     ]
 
-    result.to_csv(
-        output_dir / f"adoption_index_{base_year}.csv",
-        index=False,
-        encoding="utf-8-sig",
-    )
-
     return result
-
-
-if __name__ == "__main__":
-    result = calculate_adoption()
-
-    print(
-        f"Adoption рассчитан "
-        f"для {len(result)} технологий"
-    )
-
-    print(
-        "Файл: ML/data/adoption_index_2026.csv"
-    )

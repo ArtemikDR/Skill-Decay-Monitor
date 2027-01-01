@@ -59,25 +59,17 @@ function renderOutlook(profile,total){
 function renderForecastMethod(profile){
   const all=trendTechnologies(profile),note=el('div');
   note.className='forecast-method';
-  note.append(el('p','Модель: '+profile.forecast_model+'. Изменение в пределах ±10% от уровня 2026 года считается стабильностью.'),
-    el('p',profile.forecast_model==='v32'
-      ?'Направление и величина изменения для Momentum рассчитываются отдельно. При слабом согласии прогнозов числовая оценка ближе к нулю.'
-      :'Направление оценивает модель классификации. Величину изменения для индекса оценивает CatBoost. Оценки могут различаться.'));
-  if(profile.forecast_model==='v32'){
-    if(profile.history_year===2026){
-      const checked=all.filter(t=>t.backtest),misses=checked.filter(t=>t.backtest.predicted!==t.backtest.observed);
-      note.append(el('p',checked.length?'Проверка за 2026 год: '+(checked.length-misses.length)+' из '+checked.length+' совпадений направления в этой выборке.':'Нет сопоставимых данных для проверки этой выборки за два года.'));
-      if(misses.length)note.append(el('p','Ошибки: '+misses.map(t=>t.name).join(', ')+'.'));
-      if(checked.length<all.length)note.append(el('p','Без проверки за 2026 год: '+(all.length-checked.length)+' из '+all.length+'.'));
-      note.append(el('p','Прогноз по данным до конца 2025 года сравнивался с опросом 2026 года для технологий нынешней выборки. Прошлые данные также использовались для выбора модели.'));
-    }
-    note.append(el('p','В 437 проверках за 2024–2026 годы модель выявила 43 из 79 спадов и ошибочно указала на спад 71 раз. Точность оценки профессии пока не измерена.'));
+  note.append(el('p','Публичная бета · '+profile.forecast_model+'. Изменение доли пользователей в пределах ±10% от уровня 2026 года считается стабильностью.'),
+    el('p','Направление и величина изменения для Momentum рассчитываются отдельно. При слабом согласии прогнозов числовая оценка ближе к нулю.'));
+  if(profile.history_year===2026){
+    const checked=all.filter(t=>t.backtest),misses=checked.filter(t=>t.backtest.predicted!==t.backtest.observed);
+    note.append(el('p',checked.length?'Проверка за 2026 год: '+(checked.length-misses.length)+' из '+checked.length+' совпадений направления в этой выборке.':'Нет сопоставимых данных для проверки этой выборки за два года.'));
+    if(misses.length)note.append(el('p','Ошибки: '+misses.map(t=>t.name).join(', ')+'.'));
+    if(checked.length<all.length)note.append(el('p','Без проверки за 2026 год: '+(all.length-checked.length)+' из '+all.length+'.'));
+    note.append(el('p','Прогноз по данным до конца 2025 года сравнивался с опросом 2026 года для технологий нынешней выборки. Прошлые данные также использовались для выбора модели.'));
   }
-  if(profile.forecast_model==='v32'){
-    note.append(el('p','Для предупреждения нужны согласие двух числовых оценок со снижением более чем на 10%, сокращение постоянной аудитории и снижение активности на GitHub или просмотров в Википедии.'),
-      el('p','При подборе фильтра прошли три сигнала по двум технологиям. Все три совпали с результатом, 76 спадов фильтр пропустил. Для оценки надёжности нужна новая волна опроса.'));
-  }
-  if(profile.forecast_model==='v25 median1')note.append(el('p','За 2024–2026 годы выявлено 27 из 44 спадов. Из 86 предупреждений 59 были ложными. В 2026 году выявлено 17 из 25 спадов, 9 из 26 предупреждений были ложными. Эти данные использовались для выбора модели. Точность оценки профессии пока не измерена.'));
+  note.append(el('p','На исторических данных Stack Overflow за 2026 год v32+ верно определила 106 из 153 статусов и нашла 24 из 38 спадов. В 12 случаях прогноз спада не подтвердился. Точность оценки профессии пока не измерена. Результатов за 2027 год пока нет.'),
+    el('p','Для строгого предупреждения нужны две оценки снижения более чем на 10%, сокращение постоянной аудитории и снижение активности на GitHub или просмотров в Википедии. Это дополнительный сигнал, который может пропустить спад.'));
   return note;
 }
 function renderFolio(d) {
@@ -224,8 +216,7 @@ function renderFolio(d) {
     }else if(p.history_year===2026)detail.append(el('p','Нет сопоставимых данных для проверки за 2026 год.'));
     if(t.provider)detail.append(el('p','Опрос объединяет модели одного поставщика. У отдельной модели динамика может отличаться.'));
     if(t.experimental)detail.append(el('p','Предварительный индекс. Доли пользователей и лояльность взяты из опроса 2026 года. Для новых категорий прогноз проверяли только на редакторах.'));
-    if(p.momentum_model==='v31' && t.forecast!==t.momentum_status)detail.append(el('p','Направление и числовой прогноз для индекса расходятся.'));
-    if(p.momentum_model==='CatBoost' && ((t.forecast==='RISING' && t.growth<0) || (t.forecast==='DECLINING' && t.growth>0)))detail.append(el('p','Модели расходятся в направлении изменения. Процент CatBoost используется только для расчёта индекса.'));
+    if(t.forecast!==t.momentum_status)detail.append(el('p','Направление и числовой прогноз для индекса расходятся.'));
     tech.append(detail);
   }
   if(vacancyMapResize)vacancyMapResize.disconnect();
