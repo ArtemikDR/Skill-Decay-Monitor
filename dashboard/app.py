@@ -23,6 +23,7 @@ from dashboard.profile import profile, report_offer
 from dashboard.services.data import ROOT, history_catalog
 from dashboard.services.survey import survey_catalog
 from dashboard.services.profession import analyse
+from dashboard.services import pir_activity
 from src.analytics.hh_analyzer import HHAnalyzer
 from src.parsers.hh_api_client import HHApiClient
 
@@ -181,6 +182,12 @@ def survey() -> Any:
         return jsonify(error='Опрос временно недоступен.'), 503
 
 
+@app.get("/api/pir/activity")
+def pir_activity_feed() -> Any:
+    if not public.public_mode() or not pir_activity.authorized(request.headers.get("Authorization", "")):
+        return jsonify(error="Недоступно."), 404
+    return jsonify(pir_activity.snapshot())
+
 @app.get("/api/vacancies")
 def vacancies() -> Any:
     query = request.args.get("q", "").strip()
@@ -188,7 +195,9 @@ def vacancies() -> Any:
     if not 1 <= len(query) <= 120 or area not in {"113", "1", "2"}:
         return jsonify(error="Введите запрос до 120 символов и выберите регион."), 400
     if public.public_mode():
+        g.pir_event = pir_activity.start(query, area)
         data = app.extensions["guest_search"].run(client.search_vacancies, query, area)
+        g.pir_search_data = data
     else:
         data = client.search_vacancies(query, area)
     if "error" in data:

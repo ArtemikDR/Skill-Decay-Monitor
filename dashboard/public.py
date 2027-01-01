@@ -23,14 +23,14 @@ from urllib.parse import urlsplit
 from flask import Flask, current_app, g, jsonify, redirect, request
 from werkzeug.exceptions import HTTPException
 
-from dashboard.services import forecast, profession
+from dashboard.services import forecast, profession, pir_activity
 
 
 STATIC = frozenset({
     "brand/vekha.svg", "brand/izlom-glass.webp", "brand/izlom-user.glb", "brand/izlom-user-fallback.webp", "brand/izlom-logo.png", "css/editorial.css", "css/folio.css", "css/archive.css",
     "js/folio.js", "js/analytics.js", "js/izlom-loader.js", "images/vacancy-map-02.webp",
 })
-ROUTES = frozenset({"home","health_check","ready","vacancies","privacy","robots","sitemap","model_data"})
+ROUTES = frozenset({"home","health_check","ready","vacancies","privacy","robots","sitemap","model_data","pir_activity_feed"})
 PROFILE_ASSETS = frozenset({"js/account.js", "css/account.css"})
 PROFILE_POST = frozenset({"profile.register", "profile.login", "profile.logout", "profile.email_contact",
                           "profile.request_code", "profile.verify_email", "profile.edit_reports", "profile.delete_account"})
@@ -220,6 +220,7 @@ def install(app: Flask) -> None:
             if request.endpoint == "vacancies":
                 elapsed = round(1000 * (monotonic() - getattr(g,"started",monotonic())))
                 app.logger.info("search status=%d duration_ms=%d",response.status_code,elapsed)
+                pir_activity.finish(getattr(g,"pir_event",None),response.status_code,getattr(g,"pir_search_data",None))
         return response
 
     @app.errorhandler(Exception)
