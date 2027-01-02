@@ -12,7 +12,7 @@ import urllib.parse
 import urllib.request
 from urllib.error import URLError
 
-ROOT = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / ("pir-ml-" + os.environ.get("PIR_JOB_ID", "local-test"))
+ROOT = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / ("pir-ml-" + (os.environ.get("PIR_JOB_ID", "local-test") if re.fullmatch(r"[A-Za-z0-9_-]{5,80}",os.environ.get("PIR_JOB_ID","local-test")) else "invalid-job"))
 STATE = ROOT / "state.json"
 RESULT = ROOT / "result.json"
 MODEL = os.environ.get("PIR_MODEL", "v32+")
@@ -297,7 +297,10 @@ def transform_source():
         result('blocked','Для выбранного источника пока нет проверенного адаптера либо отсутствуют исходные метки. Исходные данные не изменены.',scope=MODEL_NEEDS[MODEL]);return
     with out.open(encoding='utf-8',newline='') as f:rn=sum(1 for _ in csv.reader(f))-1
     if rn<1:raise RuntimeError('Преобразование не создало ни одной строки')
-    sha=hashlib.sha256(out.read_bytes()).hexdigest()
+    data=out.read_bytes();sha=hashlib.sha256(data).hexdigest()
+    artifact_dir=Path(os.environ.get("RUNNER_TEMP","/tmp"))/"pir-prepared-artifact";artifact_dir.mkdir(exist_ok=True);(artifact_dir/"prepared.csv").write_bytes(data)
+    provenance={"telegram-v35":"alekseevpavel04/ru-it-vacancies, CC BY 4.0, "+TELEGRAM_FILE,"survey-2016":"Stack Overflow Developer Survey 2016, ODbL 1.0 / DbCL 1.0; https://github.com/StackExchange/Survey/tree/main/packages/archive/2016","npm-react":"npm Downloads API, https://api.npmjs.org/downloads/","so-python":"Stack Exchange API, https://api.stackexchange.com/docs/questions"}[SOURCE]
+    (artifact_dir/"README.txt").write_text(provenance+"\n"+detail+"\nSHA256: "+sha+"\n",encoding="utf-8")
     result('completed',f'Преобразовано {rn} агрегированных строк. {detail}',scope=MODEL_NEEDS[MODEL],dataset_info=f'{rn} строк; SHA256 {sha}. Артефакт prepared.csv в запуске Actions; обучение не выполнялось.')
 
 def prepare():
