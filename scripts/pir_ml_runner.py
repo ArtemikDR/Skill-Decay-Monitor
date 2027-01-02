@@ -19,6 +19,10 @@ MODEL = os.environ.get("PIR_MODEL", "v32+")
 KIND = os.environ.get("PIR_KIND", "search")
 DATASET = os.environ.get("PIR_DATASET", "new")
 JOB = os.environ.get("PIR_JOB_ID", "local-test")
+SOURCE = os.environ.get("PIR_SOURCE", "auto")
+ADAPTER = Path(__file__).resolve().parent / "pir_telegram_backtest.py"
+TELEGRAM_FILE = "https://huggingface.co/datasets/alekseevpavel04/ru-it-vacancies/resolve/c522c3654cdf9dbef49b8095bc5344447dc3234f/aggregates/telegram_weekly.parquet"
+TELEGRAM_SHA = "c3477f9a42a4ea24d22a181fc5e097340960a7c4ffdbd091d6c8ff61f16a5612"
 REPO = "https://github.com/ArtemikDR/Izlom"
 PINS = {
     "v32":"f0a5186e69b12511661340ba5ab5c266a65ef0d0",
@@ -31,7 +35,7 @@ PINS = {
 ROOT.mkdir(exist_ok=True, parents=True)
 
 def result(state, message, **data):
-    payload=dict(id=JOB,model=MODEL,kind=KIND,dataset=DATASET,state=state,message=message,**data)
+    payload=dict(id=JOB,model=MODEL,kind=KIND,dataset=DATASET,source=SOURCE,state=state,message=message,**data)
     RESULT.write_text(json.dumps(payload,ensure_ascii=False),encoding="utf-8")
     print("PIR stage:",state,flush=True)
 
@@ -226,9 +230,88 @@ def download_pinned(url,dest,expected):
             f.write(b);h.update(b)
     if h.hexdigest()!=expected:raise RuntimeError("SHA256 исходного архива не совпадает")
 
+def prepare_telegram():
+    work=ROOT/'telegram';work.mkdir(exist_ok=True)
+    download_pinned(TELEGRAM_FILE,ROOT/'telegram.parquet',TELEGRAM_SHA)
+    run([sys.executable,'-m','venv',ROOT/'venv'],ROOT,60,'venv')
+    py=ROOT/'venv/bin/python'
+    run([py,'-m','pip','install','--disable-pip-version-check','numpy==2.3.5','pandas==2.2.3','scikit-learn==1.8.0','pyarrow==25.0.1','catboost==1.2.10'],ROOT,480,'dependencies')
+    STATE.write_text(json.dumps({'work':str(work),'python':str(py),'adapter':'telegram'}),encoding='utf-8')
+
+def transform_source():
+    # Manual only. Prepare aggregate files, never publish raw respondent/vacancy records.
+    out=ROOT/'prepared.csv'
+    if SOURCE=='telegram-v35' and MODEL=='v35':
+        prepare_telegram();st=json.loads(STATE.read_text());py=st['python']
+        code="import sys,pandas as pd; sys.path.insert(0,sys.argv[1]); from pir_telegram_backtest import build; x=build(pd.read_parquet(sys.argv[2])); x.to_csv(sys.argv[3],index=False); print(len(x))"
+        run([py,'-c',code,ADAPTER.parent,ROOT/'telegram.parquet',out],ROOT,180,'transform-telegram-aggregates')
+        (ROOT/'telegram.parquet').unlink(missing_ok=True)
+        detail='Месячная панель Telegram: интервалы долей при подавленных малых счётчиках, признаки и наблюдаемые метки. Отдельный эксперимент v35, не HH.'
+    elif SOURCE=='survey-2016' and MODEL in ('v32','v32+'):
+        from collections import Counter
+        raw=ROOT/'survey-2016.csv'
+        download_pinned('https://media.githubusercontent.com/media/StackExchange/Survey/main/packages/archive/2016/results.csv',raw,'8d7d0682039a0d5f5a59794def3271648e8cc36f6a85ed9e65d34a3a3ecc5cff')
+        used=Counter();wanted=Counter();loyal=Counter();n=0
+        try:
+            with raw.open(encoding='utf-8-sig',newline='') as f:
+                reader=csv.DictReader(f)
+                if not {'tech_do','tech_want'}<=set(reader.fieldnames or []):raise RuntimeError('Не совпала официальная схема 2016')
+                for row in reader:
+                    def split(v):return {x.strip() for x in (v or '').split(';') if x.strip() and x.strip().lower() not in ('na','n/a','null')}
+                    a,b=split(row.get('tech_do')),split(row.get('tech_want'))
+                    if not a or not b:continue
+                    n+=1;used.update(a);wanted.update(b);loyal.update(a&b)
+            if n<100 or len(used)<10:raise RuntimeError('Недостаточно сопоставимых ответов или другой разделитель')
+            with out.open('w',encoding='utf-8',newline='') as f:
+                w=csv.writer(f);w.writerow(['year','raw_skill','joint_respondents','used','wanted','both','usage_share','wanted_share','retention'])
+                for k in sorted(used.keys()|wanted.keys()):w.writerow([2016,k,n,used[k],wanted[k],loyal[k],used[k]/n,wanted[k]/n,loyal[k]/used[k] if used[k] else ''])
+        finally:raw.unlink(missing_ok=True)
+        detail=f'Официальный опрос 2016 SHA256 проверен: {n} совместных ответов, агрегаты долей и пересечений. Сырые названия навыков; анкета и знаменатели отличаются, требуется сопоставление с 2017 перед обучением; это не независимый тест. ODbL/DbCL, Stack Overflow Developer Survey.'
+    elif SOURCE=='npm-react' and MODEL=='v37':
+        from datetime import date,timedelta
+        end=date.today().replace(day=1)-timedelta(days=1);start=(end.replace(day=1)-timedelta(days=1)).replace(day=1)
+        start=(start-timedelta(days=1)).replace(day=1)
+        data=req_json(f'https://api.npmjs.org/downloads/range/{start}:{end}/react');rows=data.get('downloads') or []
+        expect={(start+timedelta(days=i)).isoformat() for i in range((end-start).days+1)}
+        if len(rows)!=len(expect) or {r.get('day') for r in rows if type(r.get('downloads')) is int and r['downloads']>=0}!=expect:raise RuntimeError('Неполное дневное покрытие npm')
+        months={}
+        for r in rows:months[r['day'][:7]]=months.get(r['day'][:7],0)+r['downloads']
+        with out.open('w',encoding='utf-8',newline='') as f:
+            w=csv.writer(f);w.writerow(['month','package','downloads']);w.writerows((m,'react',n) for m,n in sorted(months.items()))
+        detail='Дневные счётчики React сведены в месячные суммы. Один пакет; без новых годовых меток SO не обучаем.'
+    elif SOURCE=='so-python' and MODEL=='v38':
+        from datetime import date,datetime,timedelta,timezone
+        end=date.today().replace(day=1);months=[]
+        for _ in range(3):
+            start=(end-timedelta(days=1)).replace(day=1)
+            ts=lambda d:int(datetime(d.year,d.month,d.day,tzinfo=timezone.utc).timestamp())
+            url='https://api.stackexchange.com/2.3/questions?'+urllib.parse.urlencode({'site':'stackoverflow','tagged':'python','fromdate':ts(start),'todate':ts(end)-1,'filter':'total'})
+            data=req_json(url);count=data.get('total')
+            if type(count) is not int or count<0:raise RuntimeError('Нет подтверждённого счётчика вопросов')
+            months.append((start.strftime('%Y-%m'),'python',count));end=start
+            if data.get('backoff'):raise RuntimeError('API запросил паузу; повторите позже')
+        with out.open('w',encoding='utf-8',newline='') as f:
+            w=csv.writer(f);w.writerow(['month','tag','questions']);w.writerows(sorted(months))
+        detail='Три месячных счётчика вопросов python. Один тег; без годовых меток и знаменателя не обучаем.'
+    else:
+        result('blocked','Для выбранного источника пока нет проверенного адаптера либо отсутствуют исходные метки. Исходные данные не изменены.',scope=MODEL_NEEDS[MODEL]);return
+    with out.open(encoding='utf-8',newline='') as f:rn=sum(1 for _ in csv.reader(f))-1
+    if rn<1:raise RuntimeError('Преобразование не создало ни одной строки')
+    sha=hashlib.sha256(out.read_bytes()).hexdigest()
+    result('completed',f'Преобразовано {rn} агрегированных строк. {detail}',scope=MODEL_NEEDS[MODEL],dataset_info=f'{rn} строк; SHA256 {sha}. Артефакт prepared.csv в запуске Actions; обучение не выполнялось.')
+
 def prepare():
-    if not re.fullmatch(r"[a-zA-Z0-9_-]{5,80}",JOB) or MODEL not in PINS or KIND not in ("search","train") or DATASET not in ("new","existing"):
+    if not re.fullmatch(r"[a-zA-Z0-9_-]{5,80}",JOB) or MODEL not in PINS or KIND not in ("search","train","transform") or DATASET not in ("new","existing") or SOURCE not in ("auto","telegram-v35","djinni-v40","survey-2016","npm-react","so-python","candidate"):
         raise ValueError("Invalid job parameters")
+    if KIND=="transform":
+        transform_source();return
+    if KIND=="train" and SOURCE=='telegram-v35':
+        if MODEL!='v35':raise ValueError('Источник не относится к модели')
+        prepare_telegram();return
+    if KIND=="train" and SOURCE=='djinni-v40':
+        if MODEL!='v40' or DATASET!='existing':raise ValueError('Это известный архив v40')
+    elif KIND=="train" and SOURCE!='auto':
+        result('blocked','Выбранный источник требует отдельного преобразования и независимых меток; автоматическая подстановка запрещена.',scope=MODEL_NEEDS[MODEL]);return
     if KIND=="search" or DATASET=="new":
         sources=find_sources(None if KIND=="search" else MODEL)
         if KIND=="search":
@@ -275,6 +358,12 @@ def train():
     if RESULT.exists():return
     if not STATE.exists():raise RuntimeError("Подготовка не завершена")
     st=json.loads(STATE.read_text());work=Path(st["work"]);py=st["python"]
+    if st.get('adapter')=='telegram':
+        try:
+            run([py,ADAPTER,ROOT/'telegram.parquet',ROOT/'telegram-metrics.json','--catboost'],work,1080,'telegram-v35-proxy-backtest')
+            x=json.loads((ROOT/'telegram-metrics.json').read_text());m=x['all'][x['selected']]['test'];metrics={k:m[k] for k in ('n','tp','fp','fn','macro_f1','accuracy')}
+        finally:(ROOT/'telegram.parquet').unlink(missing_ok=True)
+        result('completed',f'Повторён отдельный эксперимент Telegram: {x["selected"]}, {m["unresolved"]} неопределённых меток. Это не исходная модель HH и не новый независимый тест.',scope='Telegram РФ · доля постов · 2025–09.2026; ранее проверенный архив',metrics=metrics,dataset_info='Закреплённый агрегат 494 недели, 473 навыка; не вакансии HH. Артефакт модели для Render не создан.',sources=[telegram_probe()]);return
     if MODEL in ("v32","v32+"):
         mod="ML.forecast_v32_plus" if MODEL=="v32+" else "ML.forecast_v32"
         run([py,"-B","-m",mod,"--check"],work,1080,"reproduce-frozen-model")
