@@ -9,11 +9,15 @@ on:
       kind:
         required: true
         type: choice
-        options: [search, train]
+        options: [search, train, transform]
       model:
         required: true
         type: choice
         options: [v32, v32+, v35, v37, v38, v40]
+      source:
+        required: false
+        type: string
+        default: auto
       dataset:
         required: true
         type: choice
@@ -32,6 +36,7 @@ jobs:
       PIR_KIND: ${{ inputs.kind }}
       PIR_MODEL: ${{ inputs.model }}
       PIR_DATASET: ${{ inputs.dataset }}
+      PIR_SOURCE: ${{ inputs.source }}
       PYTHONUNBUFFERED: "1"
       OMP_NUM_THREADS: "2"
       OPENBLAS_NUM_THREADS: "2"
@@ -54,3 +59,11 @@ jobs:
       - name: Publish aggregate metrics
         if: always()
         run: python scripts/pir_ml_runner.py report
+      - name: Store prepared aggregate only
+        if: inputs.kind == 'transform'
+        uses: actions/upload-artifact@v4
+        with:
+          name: prepared-${{ inputs.job_id }}
+          path: ${{ runner.temp }}/pir-ml-${{ inputs.job_id }}/prepared.csv
+          if-no-files-found: ignore
+          retention-days: 7
