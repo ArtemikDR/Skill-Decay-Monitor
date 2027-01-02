@@ -18,6 +18,10 @@ on:
         required: false
         type: string
         default: auto
+      threshold:
+        required: false
+        type: string
+        default: "0"
       dataset:
         required: true
         type: choice
@@ -37,6 +41,7 @@ jobs:
       PIR_MODEL: ${{ inputs.model }}
       PIR_DATASET: ${{ inputs.dataset }}
       PIR_SOURCE: ${{ inputs.source }}
+      PIR_THRESHOLD: ${{ inputs.threshold }}
       PYTHONUNBUFFERED: "1"
       OMP_NUM_THREADS: "2"
       OPENBLAS_NUM_THREADS: "2"
