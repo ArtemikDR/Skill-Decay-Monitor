@@ -64,6 +64,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: prepared-${{ inputs.job_id }}
-          path: ${{ runner.temp }}/pir-ml-${{ inputs.job_id }}/prepared.csv
+          path: |
+            ${{ runner.temp }}/pir-prepared-artifact/prepared.csv
+            ${{ runner.temp }}/pir-prepared-artifact/README.txt
           if-no-files-found: ignore
           retention-days: 7
